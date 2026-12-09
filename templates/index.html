@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261209n" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261210a" />
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">{{ json_ld | safe }}</script>
@@ -161,7 +161,20 @@
           <div class="pillars-grid" id="pillars-grid">
             <article class="pillar-card" data-jump-cat="paper-straw">
               <div class="pillar-img-wrap">
-                <img src="/static/images/cg/cg_paper_straw.png" alt="台灣旺萊 專利無膠紙吸管 3D CG 插畫" loading="lazy" />
+                <video
+                  id="pillar-straw-video"
+                  src="/static/videos/cg_straw_8h.mp4"
+                  poster="/static/images/cg/cg_paper_straw.png"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+                <button type="button" class="pillar-video-sound-btn video-sound-toggle" data-video-target="pillar-straw-video" aria-label="切換無膠紙吸管影片語音" title="點擊開啟無膠紙吸管 8 小時實測語音介紹">
+                  <span class="sound-icon">🔇</span>
+                  <span class="sound-label">語音</span>
+                </button>
               </div>
               <div class="pillar-body">
                 <span class="pillar-tag">6mm · 8mm · 12/13mm</span>
@@ -238,6 +251,133 @@
                 <p>一起醉台灣清酒、強蒡威士忌與澤爾多維奇物理液體醇化。</p>
               </div>
             </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.5 Flagship Video Showcase: 8h Endurance & 100% Home Compostable -->
+      <div class="section-block straw-spotlight-section">
+        <div class="container">
+          <div class="straw-spotlight-card">
+            <div class="straw-spotlight-head">
+              <span class="pillar-tag">Bossway 專利單張熱壓技術 × 影音實測</span>
+              <h2 class="straw-spotlight-title">喝珍珠奶茶最怕紙吸管泡不到 30 分鐘就軟爛、滿口紙漿味？</h2>
+              <p class="straw-spotlight-lead">台灣旺萊生技（Taiwan Wang Lai Biotech）獨家 <strong>Bossway 專利單張熱壓技術</strong>，徹底顛覆您對紙吸管的印象！</p>
+            </div>
+
+            <div class="straw-videos-grid">
+              <figure class="straw-video-card">
+                <div class="straw-video-wrap">
+                  <video
+                    id="spotlight-8h-video"
+                    src="/static/videos/cg_straw_8h.mp4"
+                    poster="/static/images/cg/cg_paper_straw.png"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                  ></video>
+                  <span class="straw-video-badge">🧋 09:00–17:00 實測耐泡 8 小時+</span>
+                  <button type="button" class="hero-video-sound-btn video-sound-toggle" data-video-target="spotlight-8h-video" aria-label="切換8小時耐泡實測影片語音" title="點擊開啟 8 小時耐泡實測語音">
+                    <span class="sound-icon">🔇</span>
+                    <span class="sound-label">開啟影片語音</span>
+                  </button>
+                </div>
+                <figcaption>
+                  <strong>12mm 珍奶強化斜口・從早喝到晚依然挺立</strong>
+                  <span>一戳即破封膜、珍珠不卡管，實測耐泡 8 小時以上不軟化、不散開。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="straw-video-card">
+                <div class="straw-video-wrap">
+                  <video
+                    id="spotlight-compost-video"
+                    src="/static/videos/cg_straw_compost.mp4"
+                    poster="/static/images/cg/cg_certifications.png"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                  ></video>
+                  <span class="straw-video-badge eco">🌱 100% 家庭堆肥分解</span>
+                  <button type="button" class="hero-video-sound-btn video-sound-toggle" data-video-target="spotlight-compost-video" aria-label="切換家庭堆肥分解影片語音" title="點擊開啟環保分解語音介紹">
+                    <span class="sound-icon">🔇</span>
+                    <span class="sound-label">開啟影片語音</span>
+                  </button>
+                </div>
+                <figcaption>
+                  <strong>0% 化學白膠・0% 塑膠淋膜・0% PFAS</strong>
+                  <span>通過 OK compost HOME、FLUSTIX 等國際環保認證，回歸大地不留半點負擔。</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="straw-features-grid">
+              <div class="straw-feature-item">
+                <span class="sf-check">✅</span>
+                <div>
+                  <strong>實測耐泡 8 小時以上</strong>
+                  <p>從早喝到晚依然挺立、不軟化、不散開</p>
+                </div>
+              </div>
+              <div class="straw-feature-item">
+                <span class="sf-check">✅</span>
+                <div>
+                  <strong>0% 化學白膠、0% 塑膠淋膜、0% PFAS</strong>
+                  <p>單張食品級原紙一體成型，無紙味更安心</p>
+                </div>
+              </div>
+              <div class="straw-feature-item">
+                <span class="sf-check">✅</span>
+                <div>
+                  <strong>12mm 強化斜口設計</strong>
+                  <p>專為珍珠奶茶打造，一戳即破封膜、珍珠不卡管</p>
+                </div>
+              </div>
+              <div class="straw-feature-item">
+                <span class="sf-check">✅</span>
+                <div>
+                  <strong>國際環保認證</strong>
+                  <p>通過 OK compost HOME、FLUSTIX 等多項認證，100% 家庭堆肥分解</p>
+                </div>
+              </div>
+              <div class="straw-feature-item wide">
+                <span class="sf-check">✅</span>
+                <div>
+                  <strong>全規格供應</strong>
+                  <p>6mm（咖啡／果汁）、8mm（手搖茶飲／冰沙）、12mm（珍珠奶茶），支援 18cm / 21cm 與平口／斜口客製</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="straw-spotlight-cta">
+              <div class="straw-cta-text">
+                <strong>📩 連鎖餐飲採購、企業 ESG 減塑、海外代理與免費樣品實測申請</strong>
+                <span>歡迎直接線上提交詢價單，或加入台灣旺萊生技官方 LINE 由專人即時服務。</span>
+              </div>
+              <div class="straw-cta-buttons">
+                <a href="/rfq" class="btn btn-primary" data-spa-route="/rfq">📩 申請免費樣品 / 線上詢價</a>
+                <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="btn btn-line">
+                  <svg class="line-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                  官方 LINE {{ company.line_id }}
+                </a>
+              </div>
+            </div>
+
+            <div class="straw-hashtag-row" aria-label="產品關鍵標籤">
+              <span class="tag-pill">#台灣旺萊生技</span>
+              <span class="tag-pill">#無膠紙吸管</span>
+              <span class="tag-pill">#一體成型紙吸管</span>
+              <span class="tag-pill">#珍奶吸管</span>
+              <span class="tag-pill">#環保紙吸管</span>
+              <span class="tag-pill">#手搖飲必備</span>
+              <span class="tag-pill">#PFASFree</span>
+              <span class="tag-pill">#ESG永續</span>
+              <span class="tag-pill">#台灣專利</span>
+            </div>
           </div>
         </div>
       </div>
@@ -638,6 +778,14 @@
                 <strong><a href="{{ company.website }}" target="_blank" rel="noopener">{{ company.website_display }}</a></strong>
               </div>
               <div class="info-row">
+                <span class="info-lbl" data-i18n="info_line">{{ ui.info_line }}</span>
+                <strong>
+                  <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="line-inline-link">
+                    <span class="line-dot-badge">LINE</span> 台灣旺萊生技（{{ company.line_id }}）↗
+                  </a>
+                </strong>
+              </div>
+              <div class="info-row">
                 <span class="info-lbl" data-i18n="info_hq">{{ ui.info_hq }}</span>
                 <strong id="info-hq-val">{{ company.address[lang] }}</strong>
               </div>
@@ -785,6 +933,15 @@
                 <h3 data-i18n="rfq_cart_title">{{ ui.rfq_cart_title }}</h3>
               </div>
               <div id="rfq-cart-list" class="rfq-cart-list"></div>
+              <div class="rfq-line-box">
+                <div class="rfq-line-info">
+                  <strong>💬 官方 LINE 即時諮詢與樣品申請</strong>
+                  <span>加入台灣旺萊生技官方帳號 <code>{{ company.line_id }}</code>，專員線上回覆採購、代工與代理需求。</span>
+                </div>
+                <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="btn btn-line btn-sm btn-block">
+                  加入官方 LINE（{{ company.line_id }}）↗
+                </a>
+              </div>
             </div>
 
             <form id="rfq-form" class="rfq-form-card" enctype="multipart/form-data">
@@ -873,6 +1030,11 @@
       </form>
     </div>
 
+    <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="line-fab" aria-label="台灣旺萊生技官方 LINE @742mmdwz" title="加入台灣旺萊生技官方 LINE（@742mmdwz）">
+      <svg class="line-fab-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      <span class="line-fab-label">官LINE</span>
+    </a>
+
     <button type="button" class="ai-fab" id="ai-fab" aria-label="Open AI Assistant">
       <img src="/static/images/cg/cg_avatar.png" alt="旺萊寶 AI Assistant" class="ai-fab-img" />
       <span class="ai-fab-pulse"></span>
@@ -895,7 +1057,7 @@
         </div>
         <p class="footer-meta">
           統編 {{ company.tax_id }} ｜ {{ company.phone }} ｜ {{ company.email }}<br />
-          {{ company.address['zh-TW'] }}
+          {{ company.address['zh-TW'] }} ｜ <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="footer-line-link">官方 LINE：{{ company.line_id }}</a>
         </p>
       </div>
       <div class="footer-links">
@@ -904,6 +1066,7 @@
         <a href="/tools" data-spa-route="/tools" data-i18n="nav_tools">{{ ui.nav_tools }}</a>
         <a href="/certifications" data-spa-route="/certifications" data-i18n="nav_certs">{{ ui.nav_certs }}</a>
         <a href="/rfq" data-spa-route="/rfq" data-i18n="nav_rfq">{{ ui.nav_rfq }}</a>
+        <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="footer-line-pill">LINE {{ company.line_id }}</a>
         <a href="/admin" data-i18n="nav_admin">{{ ui.nav_admin }}</a>
       </div>
     </div>

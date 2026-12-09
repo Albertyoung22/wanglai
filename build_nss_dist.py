@@ -546,10 +546,10 @@ def build_index_and_frontend():
     if (!q) return;
     appendChatMsg(q, "user");
     const low = q.toLowerCase();
-    const contactKw = ["電話","手機","地址","聯絡","信箱","展示中心","董事長","統編","contact","phone","address","email","連絡","연락"];
+    const contactKw = ["電話","手機","地址","聯絡","信箱","展示中心","董事長","統編","line","官方line","官line","contact","phone","address","email","連絡","연락"];
     if (contactKw.some((k) => low.includes(k))) {
       const c = DATA.company;
-      appendChatMsg(`📞 ${c.name[state.lang]}\\n• ${c.contact_person[state.lang]}\\n• ${c.mobile} | ${c.phone}\\n• ${c.email}\\n• ${c.address[state.lang]}`, "bot");
+      appendChatMsg(`📞 ${c.name[state.lang]}\\n• ${c.contact_person[state.lang]}\\n• LINE: ${c.line_id} (${c.line_url})\\n• ${c.mobile} | ${c.phone}\\n• ${c.email}\\n• ${c.address[state.lang]}`, "bot");
       return;
     }
     let bestFaq = null, bestScore = 0;

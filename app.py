@@ -14,6 +14,7 @@ import hashlib
 import hmac
 import json
 import os
+import random
 import threading
 import time
 import uuid
@@ -56,17 +57,30 @@ app.config.from_object(Config)
 # Startup Cloud Restore & Background Keep-Alive
 # ---------------------------------------------------------------------------
 _startup_initialized = False
+_last_keep_alive_at = ""
+_last_keep_alive_status = "idle"
 
 
 def _keep_alive_loop():
+    global _last_keep_alive_at, _last_keep_alive_status
     url = Config.KEEP_ALIVE_URL
-    interval = max(60, Config.KEEP_ALIVE_INTERVAL)
+    interval = max(60, min(Config.KEEP_ALIVE_INTERVAL, 780))  # Always stay under Render's 15-min spin-down
+    # Small staggered startup delay so multiple gunicorn workers don't ping at the exact same instant
+    time.sleep(25 + random.randint(0, 20))
     while url:
-        time.sleep(interval)
+        ping_endpoint = f"{url.rstrip('/')}/ping"
         try:
-            requests.get(f"{url.rstrip('/')}/api/health", timeout=10)
-        except Exception:
-            pass
+            resp = requests.get(
+                ping_endpoint,
+                timeout=15,
+                headers={"User-Agent": "Wanglai-KeepAlive/1.0"},
+            )
+            _last_keep_alive_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            _last_keep_alive_status = f"ok ({resp.status_code})"
+        except Exception as exc:
+            _last_keep_alive_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            _last_keep_alive_status = f"error: {type(exc).__name__}"
+        time.sleep(interval)
 
 
 def bootstrap_services():
@@ -383,6 +397,11 @@ def route_admin():
 # ---------------------------------------------------------------------------
 # Public API Endpoints (Health, TTS, AI Chat, RFQ Submit)
 # ---------------------------------------------------------------------------
+@app.route("/ping", methods=["GET", "HEAD"])
+def api_ping():
+    return Response("pong", status=200, mimetype="text/plain")
+
+
 @app.route("/api/health", methods=["GET"])
 def api_health():
     return jsonify({
@@ -394,6 +413,9 @@ def api_health():
         "last_backup_at": backup_service.last_backup_at,
         "last_backup_status": backup_service.last_backup_status,
         "keep_alive_enabled": bool(Config.KEEP_ALIVE_URL),
+        "keep_alive_interval_sec": Config.KEEP_ALIVE_INTERVAL,
+        "last_keep_alive_at": _last_keep_alive_at,
+        "last_keep_alive_status": _last_keep_alive_status,
     })
 
 

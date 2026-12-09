@@ -36,9 +36,12 @@ class Config:
     GOOGLE_SHEETS_CREDENTIALS_JSON = os.environ.get("GOOGLE_SHEETS_CREDENTIALS_JSON", "").strip()
     GOOGLE_SHEETS_ID = os.environ.get("GOOGLE_SHEETS_ID", "").strip()
 
-    # Keep-Alive self-ping
-    KEEP_ALIVE_URL = os.environ.get("KEEP_ALIVE_URL", "").strip()
-    KEEP_ALIVE_INTERVAL = int(os.environ.get("KEEP_ALIVE_INTERVAL", "600"))  # 10 min
+    # Keep-Alive self-ping (auto-detects Render's built-in RENDER_EXTERNAL_URL)
+    KEEP_ALIVE_URL = (
+        os.environ.get("KEEP_ALIVE_URL", "").strip()
+        or os.environ.get("RENDER_EXTERNAL_URL", "").strip()
+    )
+    KEEP_ALIVE_INTERVAL = int(os.environ.get("KEEP_ALIVE_INTERVAL", "480"))  # 8 min (< Render 15 min idle timeout)
 
     # Site canonical URL
     SITE_URL = os.environ.get("SITE_URL", "https://www.tw0909.com").rstrip("/")

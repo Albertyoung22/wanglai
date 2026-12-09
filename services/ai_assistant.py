@@ -16,12 +16,13 @@ def answer_user_query(query: str, lang: str = "zh-TW") -> Dict[str, Any]:
         return {"reply": "", "suggestions": []}
 
     # 1. Contact / Address / Showroom intent
-    contact_kw = ["電話", "手機", "地址", "聯絡", "信箱", "展示中心", "董事長", "統編", "contact", "phone", "address", "email", "showroom", "連絡", "住所", "연락", "주소", "전화"]
+    contact_kw = ["電話", "手機", "地址", "聯絡", "信箱", "展示中心", "董事長", "統編", "line", "官方line", "官line", "contact", "phone", "address", "email", "showroom", "連絡", "住所", "연락", "주소", "전화"]
     if any(k in q for k in contact_kw):
         replies = {
             "zh-TW": (
                 f"📞 台灣旺萊生技聯絡資訊：\n"
                 f"• 聯絡人：{COMPANY_INFO['contact_person']['zh-TW']}\n"
+                f"• 官方 LINE：{COMPANY_INFO['line_id']} ({COMPANY_INFO['line_url']})\n"
                 f"• 手機：{COMPANY_INFO['mobile']} ｜ 電話：{COMPANY_INFO['phone']}\n"
                 f"• 信箱：{COMPANY_INFO['email']} ｜ 統編：{COMPANY_INFO['tax_id']}\n"
                 f"• 公司地址：{COMPANY_INFO['address']['zh-TW']}\n"
@@ -30,6 +31,7 @@ def answer_user_query(query: str, lang: str = "zh-TW") -> Dict[str, Any]:
             "en": (
                 f"📞 Contact Taiwan Wang Lai Biotech:\n"
                 f"• Contact: {COMPANY_INFO['contact_person']['en']}\n"
+                f"• Official LINE: {COMPANY_INFO['line_id']} ({COMPANY_INFO['line_url']})\n"
                 f"• Mobile: {COMPANY_INFO['mobile']} | Tel: {COMPANY_INFO['phone']}\n"
                 f"• Email: {COMPANY_INFO['email']} | Tax ID: {COMPANY_INFO['tax_id']}\n"
                 f"• HQ: {COMPANY_INFO['address']['en']}\n"
@@ -38,6 +40,7 @@ def answer_user_query(query: str, lang: str = "zh-TW") -> Dict[str, Any]:
             "ja": (
                 f"📞 台湾旺萊生技 お問い合わせ先：\n"
                 f"• 代表者：{COMPANY_INFO['contact_person']['ja']}\n"
+                f"• 公式 LINE：{COMPANY_INFO['line_id']} ({COMPANY_INFO['line_url']})\n"
                 f"• 携帯：{COMPANY_INFO['mobile']} ｜ 電話：{COMPANY_INFO['phone']}\n"
                 f"• メール：{COMPANY_INFO['email']}\n"
                 f"• 本社：{COMPANY_INFO['address']['ja']}\n"
@@ -46,6 +49,7 @@ def answer_user_query(query: str, lang: str = "zh-TW") -> Dict[str, Any]:
             "ko": (
                 f"📞 대만 왕라이 바이오텍 연락처:\n"
                 f"• 대표자: {COMPANY_INFO['contact_person']['ko']}\n"
+                f"• 공식 LINE: {COMPANY_INFO['line_id']} ({COMPANY_INFO['line_url']})\n"
                 f"• 휴대전화: {COMPANY_INFO['mobile']} | 전화: {COMPANY_INFO['phone']}\n"
                 f"• 이메일: {COMPANY_INFO['email']}\n"
                 f"• 본사: {COMPANY_INFO['address']['ko']}\n"
