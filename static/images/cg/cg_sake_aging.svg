@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="sakeBg" cx="50%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </radialGradient>
+    <linearGradient id="sakeBottle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="whiskyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="60%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <radialGradient id="vortexGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.15"/>
+    </radialGradient>
+    <radialGradient id="mascotBody" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </radialGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f766e" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" rx="28" fill="url(#sakeBg)"/>
+  <circle cx="140" cy="110" r="65" fill="#ffffff" opacity="0.6"/>
+  <circle cx="660" cy="120" r="80" fill="#fef3c7" opacity="0.65"/>
+
+  <!-- Frosted Taiwanese Rice Sake Bottle -->
+  <g filter="url(#drop)" transform="translate(120,125)">
+    <rect x="46" y="0" width="38" height="26" rx="6" fill="#065f46"/>
+    <rect x="49" y="24" width="32" height="64" rx="8" fill="#f1f5f9"/>
+    <path d="M36,88 C16,112 14,155 16,320 C16,342 30,352 65,352 C100,352 114,342 114,320 C116,155 114,112 94,88 Z" fill="url(#sakeBottle)" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="28" y="162" width="74" height="118" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/>
+    <circle cx="65" cy="202" r="18" fill="#10b981" opacity="0.18"/>
+    <circle cx="65" cy="202" r="10" fill="#059669"/>
+    <rect x="42" y="236" width="46" height="6" rx="3" fill="#065f46" opacity="0.65"/>
+    <rect x="48" y="250" width="34" height="5" rx="2.5" fill="#94a3b8"/>
+    <path d="M30,118 L30,318" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Crystal Vortex Liquid Aging Device (Centerpiece) -->
+  <g filter="url(#drop)" transform="translate(300,130)">
+    <!-- Metallic sleek base -->
+    <ellipse cx="115" cy="336" rx="105" ry="26" fill="#0f172a"/>
+    <ellipse cx="115" cy="326" rx="98" ry="22" fill="#334155"/>
+    <ellipse cx="115" cy="324" rx="76" ry="14" fill="#34d399" opacity="0.85"/>
+    <!-- Crystal carafe -->
+    <path d="M84,26 L146,26 L138,98 C182,136 206,198 198,278 C194,310 162,326 115,326 C68,326 36,310 32,278 C24,198 48,136 92,98 Z" fill="#ffffff" fill-opacity="0.65" stroke="#94a3b8" stroke-width="3"/>
+    <!-- Golden swirling vortex inside -->
+    <ellipse cx="115" cy="238" rx="72" ry="62" fill="url(#vortexGlow)"/>
+    <path d="M62,216 C85,192 145,192 168,216 C182,235 152,258 115,258 C82,258 68,242 84,228 C100,214 134,218 136,232 C138,242 118,246 112,240" stroke="#f59e0b" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M74,264 C100,282 140,280 158,262" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- Sparkles -->
+    <circle cx="96" cy="175" r="5" fill="#fbbf24"/>
+    <circle cx="144" cy="162" r="4" fill="#34d399"/>
+    <circle cx="152" cy="202" r="3.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Burdock Whisky Bottle + Cute Mascot Sommelier -->
+  <g filter="url(#drop)" transform="translate(555,195)">
+    <rect x="44" y="0" width="38" height="24" rx="6" fill="#451a03"/>
+    <rect x="48" y="22" width="30" height="44" rx="6" fill="#fef3c7" opacity="0.8"/>
+    <rect x="14" y="64" width="98" height="210" rx="22" fill="url(#whiskyGrad)"/>
+    <rect x="28" y="128" width="70" height="78" rx="10" fill="#fffbeb"/>
+    <circle cx="63" cy="160" r="14" fill="#b45309" opacity="0.2"/>
+    <rect x="40" y="182" width="46" height="6" rx="3" fill="#78350f"/>
+    <path d="M28,84 L28,248" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- Cute Mini Pineapple Mascot waving -->
+  <g filter="url(#drop)" transform="translate(530,340)">
+    <path d="M62,28 C52,4 44,12 52,36 Z M76,24 C76,-2 88,-2 86,26 Z M94,30 C106,6 116,14 102,38 Z" fill="#16a34a"/>
+    <ellipse cx="78" cy="84" rx="46" ry="50" fill="url(#mascotBody)"/>
+    <circle cx="62" cy="78" r="7" fill="#1e293b"/>
+    <circle cx="94" cy="78" r="7" fill="#1e293b"/>
+    <circle cx="60" cy="75" r="2.5" fill="#ffffff"/>
+    <circle cx="92" cy="75" r="2.5" fill="#ffffff"/>
+    <ellipse cx="48" cy="88" rx="7" ry="4" fill="#fb7185" opacity="0.55"/>
+    <ellipse cx="108" cy="88" rx="7" ry="4" fill="#fb7185" opacity="0.55"/>
+    <path d="M70,92 Q78,102 86,92" stroke="#7c2d12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

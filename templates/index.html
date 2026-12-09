@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="meta-title">{{ page_title }}</title>
+  <meta id="meta-desc" name="description" content="{{ page_desc }}" />
+  <link id="meta-canonical" rel="canonical" href="{{ canonical_url }}" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{ page_title }}" />
+  <meta property="og:description" content="{{ page_desc }}" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <meta property="og:image" content="{{ canonical_url.split('/')[0] }}//{{ canonical_url.split('/')[2] if canonical_url.startswith('http') else 'www.tw0909.com' }}/static/images/cg/hero_mascot.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/static/css/style.css?v=20261209n" />
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">{{ json_ld | safe }}</script>
+</head>
+<body data-initial-section="{{ initial_section }}">
+  <!-- Sticky Glass Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" data-spa-route="/">
+        <img src="/static/images/cg/cg_avatar.png" alt="旺萊寶 Mascot" class="brand-mascot" />
+        <div class="brand-text">
+          <span class="brand-name" data-company-short>{{ company.short_name[lang] }}</span>
+          <span class="brand-sub">TAIWAN WANG LAI BIOTECH</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
+        <a href="/" class="nav-link" data-spa-route="/" data-i18n="nav_home">{{ ui.nav_home }}</a>
+        <a href="/products" class="nav-link" data-spa-route="/products" data-i18n="nav_products">{{ ui.nav_products }}</a>
+        <a href="/tools" class="nav-link" data-spa-route="/tools" data-i18n="nav_tools">{{ ui.nav_tools }}</a>
+        <a href="/certifications" class="nav-link" data-spa-route="/certifications" data-i18n="nav_certs">{{ ui.nav_certs }}</a>
+        <a href="/about" class="nav-link" data-spa-route="/about" data-i18n="nav_about">{{ ui.nav_about }}</a>
+        <a href="/rfq" class="nav-link nav-rfq-pill" data-spa-route="/rfq">
+          <span data-i18n="nav_rfq">{{ ui.nav_rfq }}</span>
+          <span class="rfq-badge" id="nav-rfq-count">0</span>
+        </a>
+        <a href="/admin" class="nav-link nav-admin-link" data-i18n="nav_admin">{{ ui.nav_admin }}</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-voice-mini" id="header-tts-btn" title="Edge TTS Voice Guide">
+          <span class="voice-dot"></span>
+          <span data-i18n="btn_voice_guide">{{ ui.btn_voice_guide }}</span>
+        </button>
+
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn" data-lang="zh-TW">繁中</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- ==================== SECTION: HOME ==================== -->
+    <section id="view-home" class="spa-view" data-view="home">
+      <!-- 1. Airy, Focused Hero -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow-pill" data-i18n="hero_eyebrow">{{ ui.hero_eyebrow }}</div>
+            <h1 class="hero-title" data-i18n-html="hero_title">{{ ui.hero_title | safe }}</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">{{ ui.hero_subtitle }}</p>
+
+            <div class="hero-cta-row">
+              <a href="/products" class="btn btn-primary" data-spa-route="/products" data-i18n="hero_cta_products">{{ ui.hero_cta_products }}</a>
+              <a href="/rfq" class="btn btn-gold" data-spa-route="/rfq" data-i18n="hero_cta_rfq">{{ ui.hero_cta_rfq }}</a>
+              <button type="button" class="btn btn-outline-voice" id="hero-tts-btn">
+                🔊 <span data-i18n="btn_voice_guide">{{ ui.btn_voice_guide }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-cinema-frame" id="hero-cinema-frame">
+              <!-- Real 3D Animated Mascot Intro Video (Autoplay muted loop + 1-click voice toggle) -->
+              <video
+                id="hero-mascot-video"
+                class="hero-cinema-video"
+                src="/static/videos/hero_mascot.mp4"
+                poster="/static/images/cg/hero_mascot.png?v=20261209f"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+              ></video>
+              <button type="button" class="hero-video-sound-btn video-sound-toggle" id="hero-video-sound-btn" data-video-target="hero-mascot-video" aria-label="切換影片語音" title="點擊開啟旺萊寶語音介紹">
+                <span class="sound-icon">🔇</span>
+                <span class="sound-label">開啟影片語音</span>
+              </button>
+              <div class="hero-sun-sweep"></div>
+
+              <!-- Animated drifting sparkles, eco-leaves & bubbles -->
+              <span class="cinema-particle p1">✨</span>
+              <span class="cinema-particle p2">🌿</span>
+              <span class="cinema-particle p3">✨</span>
+              <span class="cinema-particle p4">🌱</span>
+              <span class="cinema-bubble b1"></span>
+              <span class="cinema-bubble b2"></span>
+              <span class="cinema-bubble b3"></span>
+
+              <!-- Real Wang Lai Seamless Straw Spotlight Pill (Click to zoom real product) -->
+              <div class="cinema-real-pill" data-lightbox-src="/static/images/original/about-us_54_bossway_paper_straws.jpg" data-lightbox-cap="台灣旺萊 Bossway 一體成型無接縫原色／純白雷射打標紙吸管實品">
+                <img src="/static/images/original/home_56_wanglai_paper_straws_image.png" alt="本公司無接縫紙吸管實品" class="pill-spin-straw" />
+                <div>
+                  <strong>本公司無膠實品</strong>
+                  <span>原色／純白・8h+ 不軟化</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Unified Metric Strip -->
+        <div class="container">
+          <div class="hero-metrics-bar">
+            <div class="metric-item">
+              <span class="metric-num">8h+</span>
+              <span class="metric-txt">無膠紙吸管耐浸泡實測</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num" data-i18n="stat_1_val">{{ ui.stat_1_val }}</span>
+              <span class="metric-txt" data-i18n="stat_1_lbl">{{ ui.stat_1_lbl }}</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num" data-i18n="stat_3_val">{{ ui.stat_3_val }}</span>
+              <span class="metric-txt" data-i18n="stat_3_lbl">{{ ui.stat_3_lbl }}</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num" data-i18n="stat_2_val">{{ ui.stat_2_val }}</span>
+              <span class="metric-txt" data-i18n="stat_2_lbl">{{ ui.stat_2_lbl }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Four Core Business Pillars (Clean Editorial Grid) -->
+      <div class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="sec_pillars_title">{{ ui.sec_pillars_title }}</h2>
+            <p class="section-sub" data-i18n="sec_pillars_sub">{{ ui.sec_pillars_sub }}</p>
+          </div>
+          <div class="pillars-grid" id="pillars-grid">
+            <article class="pillar-card" data-jump-cat="paper-straw">
+              <div class="pillar-img-wrap">
+                <img src="/static/images/cg/cg_paper_straw.png" alt="台灣旺萊 專利無膠紙吸管 3D CG 插畫" loading="lazy" />
+              </div>
+              <div class="pillar-body">
+                <span class="pillar-tag">6mm · 8mm · 12/13mm</span>
+                <h3 data-cat-label="paper-straw">專利無膠紙吸管</h3>
+                <p>單張紙一體成型，0% 膠水、0% 塑膠，耐浸泡 8 小時以上。</p>
+              </div>
+            </article>
+            <article class="pillar-card" data-jump-cat="machinery">
+              <div class="pillar-img-wrap">
+                <video
+                  id="pillar-machine-video"
+                  src="/static/videos/cg_machine.mp4"
+                  poster="/static/images/cg/cg_machine.png"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+                <button type="button" class="pillar-video-sound-btn video-sound-toggle" data-video-target="pillar-machine-video" aria-label="切換成型機影片語音" title="點擊開啟 1200W 成型機語音介紹">
+                  <span class="sound-icon">🔇</span>
+                  <span class="sound-label">語音</span>
+                </button>
+              </div>
+              <div class="pillar-body">
+                <span class="pillar-tag">1200W · 700×150cm</span>
+                <h3 data-cat-label="machinery">成型機與整廠輸出</h3>
+                <p>100% 食品級不鏽鋼、節省 75% 電耗，支援全球專利授權。</p>
+              </div>
+            </article>
+            <article class="pillar-card" data-jump-cat="agro-food">
+              <div class="pillar-img-wrap">
+                <video
+                  id="pillar-noodles-video"
+                  src="/static/videos/cg_noodles.mp4"
+                  poster="/static/images/cg/cg_noodles_vinegar.svg"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+                <button type="button" class="pillar-video-sound-btn video-sound-toggle" data-video-target="pillar-noodles-video" aria-label="切換日曬麵影片語音" title="點擊開啟關廟日曬麵語音介紹">
+                  <span class="sound-icon">🔇</span>
+                  <span class="sound-label">語音</span>
+                </button>
+              </div>
+              <div class="pillar-body">
+                <span class="pillar-tag">五道日曬 · 24個月純釀</span>
+                <h3 data-cat-label="agro-food">農產加工與養生食品</h3>
+                <p>關廟竹托盤日曬蕎麥麵與六大產地鮮果 24 個月純釀果醋。</p>
+              </div>
+            </article>
+            <article class="pillar-card" data-jump-cat="beverage-tech">
+              <div class="pillar-img-wrap">
+                <video
+                  id="pillar-aging-video"
+                  src="/static/videos/cg_sake_aging.mp4"
+                  poster="/static/images/cg/cg_sake_aging.svg"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+                <button type="button" class="pillar-video-sound-btn video-sound-toggle" data-video-target="pillar-aging-video" aria-label="切換醇化科技影片語音" title="點擊開啟醇化科技與果醋語音介紹">
+                  <span class="sound-icon">🔇</span>
+                  <span class="sound-label">語音</span>
+                </button>
+              </div>
+              <div class="pillar-body">
+                <span class="pillar-tag">147香米 · Spinning Sufi</span>
+                <h3 data-cat-label="beverage-tech">職人酒品與醇化科技</h3>
+                <p>一起醉台灣清酒、強蒡威士忌與澤爾多維奇物理液體醇化。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Interactive Single-Focus Highlight Showcase (Tabbed — Zero Clutter!) -->
+      <div class="section-block section-tinted">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">核心專利數據與在地工藝亮點</h2>
+            <p class="section-sub">點選下方分頁，一次專注瀏覽一項實測對比與原站實拍</p>
+          </div>
+
+          <div class="highlight-tabs" id="home-highlight-tabs">
+            <button type="button" class="hl-tab active" data-hl="straw">🧋 紙吸管 8 小時實測</button>
+            <button type="button" class="hl-tab" data-hl="machine">⚙️ 1200W 成型機對比</button>
+            <button type="button" class="hl-tab" data-hl="noodles">🍜 關廟日曬麵 5 道工藝</button>
+            <button type="button" class="hl-tab" data-hl="vinegar">🍍 六大果醋 ＆ 醇化科技</button>
+          </div>
+
+          <div class="hl-stage">
+            <div class="hl-panel active" data-hl-panel="straw">
+              <div class="hl-panel-grid">
+                <div>
+                  <span class="pillar-tag">Bossway 專利單張熱壓</span>
+                  <h3 class="hl-title">旺萊一體成型紙吸管 vs. 市售傳統紙吸管</h3>
+                  <table class="compare-table">
+                    <thead>
+                      <tr><th>比較項目</th><th>傳統螺旋紙吸管</th><th class="win-col">旺萊專利紙吸管</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>耐浸泡時間</td><td>約 30 分鐘軟化散開</td><td class="win-col"><strong>8 小時以上挺立</strong></td></tr>
+                      <tr><td>黏著劑與口感</td><td>需化學白膠、有紙味</td><td class="win-col"><strong>0% 膠水、無異味</strong></td></tr>
+                      <tr><td>紙材結構</td><td>3 條紙帶多層纏繞</td><td class="win-col"><strong>1 張食品級原紙</strong></td></tr>
+                      <tr><td>耐熱與保存</td><td>耐溫低、易受潮</td><td class="win-col"><strong>耐熱 60°C · 保存 2 年</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="hl-visual">
+                  <img src="/static/images/original/eco-friendly-paper-straws-the-sustainable-choice-for-a-better-planet_22_paper_straws_comparison_en.png" alt="Paper Straw Comparison" data-lightbox-src="/static/images/original/eco-friendly-paper-straws-the-sustainable-choice-for-a-better-planet_22_paper_straws_comparison_en.png" data-lightbox-cap="旺萊一體成型紙吸管 vs. 傳統紙吸管實測對比（點擊放大）" loading="lazy" />
+                  <p class="hl-img-hint">🔍 點擊實拍圖可放大檢視細節</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hl-panel" data-hl-panel="machine">
+              <div class="hl-panel-grid">
+                <div>
+                  <span class="pillar-tag">整廠輸出・全球專利授權</span>
+                  <h3 class="hl-title">1200W 超節能一體成型機 vs. 傳統 5000W 捲管機</h3>
+                  <table class="compare-table">
+                    <thead>
+                      <tr><th>設備規格</th><th>傳統螺旋纏繞機</th><th class="win-col">旺萊專利成型機</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>額定功率</td><td>&gt; 5,000 W 高耗電</td><td class="win-col"><strong>僅 1,200 W (省75%)</strong></td></tr>
+                      <tr><td>佔地面積</td><td>&gt; 700 × 500 cm</td><td class="win-col"><strong>700 × 150 cm (省70%)</strong></td></tr>
+                      <tr><td>機身材質</td><td>非全食品級不鏽鋼</td><td class="win-col"><strong>100% 食品級不鏽鋼</strong></td></tr>
+                      <tr><td>安全與定型</td><td>需膠水槽與烘乾</td><td class="win-col"><strong>免膠熱壓＋冷卻定型</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="hl-visual">
+                  <img src="/static/images/original/eco-friendly-paper-straw-production-machine_44_Bossway_one-piece_formed_paper_straws_ma.png" alt="1200W Forming Machine" data-lightbox-src="/static/images/original/eco-friendly-paper-straw-production-machine_44_Bossway_one-piece_formed_paper_straws_ma.png" data-lightbox-cap="台灣旺萊 1200W 一體成型無膠紙吸管製造機實拍" loading="lazy" />
+                  <p class="hl-img-hint">🔍 點擊實拍圖可放大檢視機台</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hl-panel" data-hl-panel="noodles">
+              <div class="hl-panel-grid">
+                <div>
+                  <span class="pillar-tag">日本蕎麥工藝 × 台南關廟日曬</span>
+                  <h3 class="hl-title">關廟日曬養生蕎麥麵・五道古法工藝</h3>
+                  <ol class="craft-steps">
+                    <li><strong>1. 手工揉麵</strong>：依當日溫濕度精準調配水份比例。</li>
+                    <li><strong>2. 多道壓延</strong>：無油炸卻擁有滑順 Q 彈拉麵口感。</li>
+                    <li><strong>3. 手工折扇</strong>：摺成扇形擺上竹托盤，均勻通風受光。</li>
+                    <li><strong>4. 溫室日曬 2 天</strong>：防塵防蟲紗網溫室自然低溫風乾。</li>
+                    <li><strong>5. 精準秤重包裝</strong>：原味、薑黃、3Q 綜合（火龍果／薑黃／抹茶）。</li>
+                  </ol>
+                </div>
+                <div class="hl-visual">
+                  <img src="/static/images/original/buckwheat-noodles_05_0908-noodle-sun-drying-opt.jpg" alt="Sun drying noodles" data-lightbox-src="/static/images/original/buckwheat-noodles_05_0908-noodle-sun-drying-opt.jpg" data-lightbox-cap="台南關廟竹托盤溫室日曬實拍" loading="lazy" />
+                  <p class="hl-img-hint">🔍 點擊檢視關廟竹托盤日曬實景</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hl-panel" data-hl-panel="vinegar">
+              <div class="hl-panel-grid">
+                <div>
+                  <span class="pillar-tag">24 個月陳釀生醋 × 物理醇化</span>
+                  <h3 class="hl-title">六大鮮果純釀果醋 ＆ Spinning Sufi 醇化科技</h3>
+                  <p class="muted-text" style="margin-bottom:1rem;">嚴選台灣當季水果古法三階段發酵陳釀逾 24 個月；同時以澤爾多維奇旋轉動能原理柔化清酒與威士忌酒體。</p>
+                  <div class="vinegar-flavors-grid">
+                    <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_10_fruit-vinegar_1_Pineapple.png" data-lightbox-cap="24個月純釀鳳梨果醋">
+                      <img src="/static/images/original/fruit-vinegar_10_fruit-vinegar_1_Pineapple.png" alt="Pineapple" loading="lazy" /><span>鳳梨</span>
+                    </div>
+                    <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_11_fruit-vinegar_2_Mango.png" data-lightbox-cap="24個月純釀芒果果醋">
+                      <img src="/static/images/original/fruit-vinegar_11_fruit-vinegar_2_Mango.png" alt="Mango" loading="lazy" /><span>芒果</span>
+                    </div>
+                    <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_12_fruit-vinegar_3_Lychee.png" data-lightbox-cap="24個月純釀荔枝果醋">
+                      <img src="/static/images/original/fruit-vinegar_12_fruit-vinegar_3_Lychee.png" alt="Lychee" loading="lazy" /><span>荔枝</span>
+                    </div>
+                    <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_13_fruit-vinegar_4_Apple.png" data-lightbox-cap="24個月純釀蘋果果醋">
+                      <img src="/static/images/original/fruit-vinegar_13_fruit-vinegar_4_Apple.png" alt="Apple" loading="lazy" /><span>蘋果</span>
+                    </div>
+                    <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_14_fruit-vinegar_5_Orange.png" data-lightbox-cap="24個月純釀柳橙果醋">
+                      <img src="/static/images/original/fruit-vinegar_14_fruit-vinegar_5_Orange.png" alt="Orange" loading="lazy" /><span>柳橙</span>
+                    </div>
+                    <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_15_fruit-vinegar_6_Pear.png" data-lightbox-cap="24個月純釀水梨果醋">
+                      <img src="/static/images/original/fruit-vinegar_15_fruit-vinegar_6_Pear.png" alt="Pear" loading="lazy" /><span>水梨</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="hl-visual" style="display:grid;grid-template-columns:1fr 1.25fr;gap:0.85rem;align-items:center;">
+                  <div style="text-align:center;">
+                    <img src="/static/images/original/liquid-aging-device_00_spinning_sufi_product.jpg" alt="BOSSWAY 旋轉蘇菲醇化系統" data-lightbox-src="/static/images/original/liquid-aging-device_00_spinning_sufi_product.jpg" data-lightbox-cap="BOSSWAY 旋轉蘇菲醇化系統（Energy Harmonizing System）— 旋轉之間，氣場自成" loading="lazy" style="max-height:320px;margin:0 auto;object-fit:contain;" />
+                    <p class="hl-img-hint">🔍 旋轉蘇菲醇化系統實品</p>
+                  </div>
+                  <div style="text-align:center;">
+                    <img src="/static/images/original/liquid-aging-device_01_Pre-and-Post-Treatment-Data-Comparison-s.png" alt="Spinning Sufi Lab Data" data-lightbox-src="/static/images/original/liquid-aging-device_01_Pre-and-Post-Treatment-Data-Comparison-s.png" data-lightbox-cap="Spinning Sufi 液體醇化裝置實驗數據前後對比報告" loading="lazy" />
+                    <p class="hl-img-hint">🔍 實驗室數據前後對比圖</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Calm Certifications & Real Gallery CTA Banner -->
+      <div class="section-block">
+        <div class="container">
+          <div class="cert-banner-card">
+            <div class="cert-banner-art">
+              <video
+                id="home-cert-video"
+                src="/static/videos/cg_certifications.mp4"
+                poster="/static/images/cg/cg_certifications.png"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+              ></video>
+              <button type="button" class="pillar-video-sound-btn video-sound-toggle" data-video-target="home-cert-video" aria-label="切換國際認證影片語音" title="點擊開啟國際認證語音介紹">
+                <span class="sound-icon">🔇</span>
+                <span class="sound-label">語音</span>
+              </button>
+            </div>
+            <div class="cert-banner-text">
+              <h2 data-i18n="sec_certs_title">{{ ui.sec_certs_title }}</h2>
+              <p data-i18n="sec_certs_sub">{{ ui.sec_certs_sub }}</p>
+              <div class="cert-chip-list">
+                {% for cert in certifications %}
+                <span class="cert-chip">{{ cert.icon }} {{ cert.code }}</span>
+                {% endfor %}
+              </div>
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <a href="/certifications" class="btn btn-primary" data-spa-route="/certifications" data-i18n="nav_certs">{{ ui.nav_certs }}</a>
+                <a href="/products" class="btn btn-outline-voice" data-spa-route="/products" data-i18n="hero_cta_products">{{ ui.hero_cta_products }}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: PRODUCTS ==================== -->
+    <section id="view-products" class="spa-view" data-view="products">
+      <div class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="sec_products_title">{{ ui.sec_products_title }}</h2>
+            <p class="section-sub" data-i18n="sec_products_sub">{{ ui.sec_products_sub }}</p>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="category-tabs" id="category-tabs"></div>
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="product-search" data-i18n-placeholder="search_placeholder" placeholder="{{ ui.search_placeholder }}" />
+            </div>
+          </div>
+
+          <div class="products-grid" id="products-grid">
+            <!-- SSR fallback cards (hydrated dynamically by app.js) -->
+            {% for p in products %}
+            <article class="product-card">
+              <div class="product-img-wrap">
+                <img src="{{ p.image }}" alt="{{ p.name[lang] }}" loading="lazy" />
+                <span class="product-badge">{{ p.badge[lang] }}</span>
+              </div>
+              <div class="product-body">
+                <div class="product-sku">{{ p.sku }}</div>
+                <h3 class="product-title">{{ p.name[lang] }}</h3>
+                <p class="product-summary">{{ p.summary[lang] }}</p>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+
+          <!-- Synchronized Category Real Product & Factory Photo Showcase -->
+          <div class="section-head" style="margin-top:4rem;">
+            <h2 class="section-title" id="product-showcase-heading">產品實景與製程特寫</h2>
+            <p class="section-sub">隨上方產品分類同步切換實拍圖集，點擊任一照片可放大檢視細節</p>
+          </div>
+          <div class="photo-gallery-grid" id="product-real-gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: SMART TOOLS / CALCULATOR ==================== -->
+    <section id="view-tools" class="spa-view" data-view="tools">
+      <div class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="sec_tools_title">{{ ui.sec_tools_title }}</h2>
+            <p class="section-sub" data-i18n="sec_tools_sub">{{ ui.sec_tools_sub }}</p>
+          </div>
+
+          <div class="calc-layout">
+            <div class="calc-form-card">
+              <div class="calc-mascot-header">
+                <img src="/static/images/cg/cg_paper_straw.png" alt="台灣旺萊 專利無膠紙吸管 旺萊寶 CG" class="calc-mini-cg" />
+                <div>
+                  <h3 data-i18n="calc_straw_size">{{ ui.calc_straw_size }}</h3>
+                  <p class="muted-text">OK compost HOME · FLUSTIX · PFAS-Free</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-diameter" data-i18n="calc_straw_size">{{ ui.calc_straw_size }}</label>
+                <select id="calc-diameter" class="form-control">
+                  <option value="6">Ø 6mm — Coffee / Juice (0.42 TWD/pc base)</option>
+                  <option value="8" selected>Ø 8mm — Tea / Smoothie (0.55 TWD/pc base)</option>
+                  <option value="12">Ø 12mm — Bubble Tea / Boba Beveled (0.78 TWD/pc base)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-length" data-i18n="calc_length">{{ ui.calc_length }}</label>
+                <select id="calc-length" class="form-control">
+                  <option value="150">150 mm (Short / Cocktail)</option>
+                  <option value="190">190 mm (Medium Cup)</option>
+                  <option value="210" selected>210 mm (Standard 500–700ml)</option>
+                  <option value="230">230 mm (XL Tall Cup)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-packing" data-i18n="calc_packing">{{ ui.calc_packing }}</label>
+                <select id="calc-packing" class="form-control">
+                  <option value="bulk" data-i18n="calc_pack_bulk">{{ ui.calc_pack_bulk }}</option>
+                  <option value="wrap" data-i18n="calc_pack_wrap">{{ ui.calc_pack_wrap }}</option>
+                  <option value="laser" data-i18n="calc_pack_laser">{{ ui.calc_pack_laser }}</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-qty">
+                  <span data-i18n="calc_qty">{{ ui.calc_qty }}</span>:
+                  <strong id="calc-qty-display">100,000</strong>
+                </label>
+                <input type="range" id="calc-qty-range" min="30000" max="1000000" step="10000" value="100000" class="range-slider" />
+                <input type="number" id="calc-qty" min="10000" max="10000000" step="10000" value="100000" class="form-control" style="margin-top: 8px;" />
+              </div>
+            </div>
+
+            <div class="calc-result-card">
+              <h3 class="calc-result-title" data-i18n="calc_result_title">{{ ui.calc_result_title }}</h3>
+              <div class="calc-metrics-grid">
+                <div class="metric-box">
+                  <span class="metric-label" data-i18n="calc_est_unit">{{ ui.calc_est_unit }}</span>
+                  <strong class="metric-value" id="res-unit-price">NT$ 0.52</strong>
+                </div>
+                <div class="metric-box highlight">
+                  <span class="metric-label" data-i18n="calc_est_total">{{ ui.calc_est_total }}</span>
+                  <strong class="metric-value" id="res-total-price">NT$ 52,000</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label" data-i18n="calc_cartons">{{ ui.calc_cartons }}</span>
+                  <strong class="metric-value" id="res-cartons">20 箱</strong>
+                </div>
+                <div class="metric-box eco">
+                  <span class="metric-label" data-i18n="calc_plastic_saved">{{ ui.calc_plastic_saved }}</span>
+                  <strong class="metric-value" id="res-plastic-saved">85.0 kg</strong>
+                </div>
+                <div class="metric-box eco wide">
+                  <span class="metric-label" data-i18n="calc_co2_saved">{{ ui.calc_co2_saved }}</span>
+                  <strong class="metric-value" id="res-co2-saved">212.5 kg CO₂e</strong>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-block" id="btn-apply-calc" data-i18n="calc_btn_apply">
+                {{ ui.calc_btn_apply }}
+              </button>
+            </div>
+          </div>
+
+          <!-- FAQ Knowledge Base -->
+          <div class="faq-wrapper">
+            <div class="section-head" style="margin-top: 4rem;">
+              <h2 class="section-title" data-i18n="sec_faq_title">{{ ui.sec_faq_title }}</h2>
+            </div>
+            <div class="faq-list" id="faq-list"></div>
+          </div>
+
+          <!-- Industry Insights & Sourcing Guides -->
+          <div class="section-head" style="margin-top: 4rem;">
+            <h2 class="section-title">產業知識與採購指南專欄</h2>
+            <p class="section-sub">深入解析無膠紙吸管製程、口徑與長度選購、PFAS-Free 國際法規及整廠設備投資評估</p>
+          </div>
+          <div class="articles-grid" id="original-articles-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: CERTIFICATIONS ==================== -->
+    <section id="view-certifications" class="spa-view" data-view="certifications">
+      <div class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="sec_certs_title">{{ ui.sec_certs_title }}</h2>
+            <p class="section-sub" data-i18n="sec_certs_sub">{{ ui.sec_certs_sub }}</p>
+          </div>
+          <div class="certs-hero-cg">
+            <video
+              id="page-cert-video"
+              src="/static/videos/cg_certifications.mp4"
+              poster="/static/images/cg/cg_certifications.png"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+            ></video>
+            <button type="button" class="hero-video-sound-btn video-sound-toggle" data-video-target="page-cert-video" aria-label="切換國際認證影片語音" title="點擊開啟國際認證語音介紹">
+              <span class="sound-icon">🔇</span>
+              <span class="sound-label">開啟影片語音</span>
+            </button>
+          </div>
+          <div class="certs-grid" id="certs-grid"></div>
+
+          <!-- Real Patent & Certification Scans -->
+          <div class="section-head" style="margin-top:3.5rem;">
+            <h2 class="section-title">國際檢驗報告與各國專利證書</h2>
+            <p class="section-sub">點擊任一證書可放大檢視高解析正本（ISO 22000、HACCP、美國／台灣／中國發明與新型專利、PEFC、FDA、PFAS-Free、BIO 堆肥檢測）</p>
+          </div>
+          <div class="photo-gallery-grid" id="cert-scans-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: ABOUT ==================== -->
+    <section id="view-about" class="spa-view" data-view="about">
+      <div class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="sec_about_title">{{ ui.sec_about_title }}</h2>
+            <p class="section-sub" data-i18n="sec_about_sub">{{ ui.sec_about_sub }}</p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-story-card">
+              <img src="/static/images/cg/hero_mascot.png" alt="Wang Lai Biotech Mascot" class="about-cg-banner" />
+              <h3 data-company-full>{{ company.name[lang] }}</h3>
+              <p class="about-story-text" data-i18n="about_story">{{ ui.about_story }}</p>
+              <button type="button" class="btn btn-outline-voice" id="about-tts-btn">
+                🔊 <span data-i18n="btn_voice_guide">{{ ui.btn_voice_guide }}</span>
+              </button>
+            </div>
+
+            <div class="company-info-card">
+              <div class="info-row">
+                <span class="info-lbl" data-i18n="info_chairman">{{ ui.info_chairman }}</span>
+                <strong id="info-chairman-val">{{ company.contact_person[lang] }}</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-lbl" data-i18n="info_tax_id">{{ ui.info_tax_id }}</span>
+                <strong>{{ company.tax_id }}</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-lbl" data-i18n="info_mobile">{{ ui.info_mobile }}</span>
+                <strong><a href="tel:0975929905">{{ company.mobile }}</a></strong>
+              </div>
+              <div class="info-row">
+                <span class="info-lbl" data-i18n="info_phone_fax">{{ ui.info_phone_fax }}</span>
+                <strong>{{ company.phone }} ／ {{ company.fax }}</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-lbl" data-i18n="info_email">{{ ui.info_email }}</span>
+                <strong><a href="mailto:{{ company.email }}">{{ company.email }}</a></strong>
+              </div>
+              <div class="info-row">
+                <span class="info-lbl" data-i18n="info_website">{{ ui.info_website }}</span>
+                <strong><a href="{{ company.website }}" target="_blank" rel="noopener">{{ company.website_display }}</a></strong>
+              </div>
+              <div class="info-row">
+                <span class="info-lbl" data-i18n="info_hq">{{ ui.info_hq }}</span>
+                <strong id="info-hq-val">{{ company.address[lang] }}</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-lbl" data-i18n="info_showroom">{{ ui.info_showroom }}</span>
+                <strong id="info-showroom-val">{{ company.showroom[lang] }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Founder's Story (Editorial Feature) -->
+          <article class="founder-story-section">
+            <div class="founder-story-head">
+              <span class="founder-story-eyebrow">創辦人的故事 · 2019.10.11</span>
+              <h2 class="founder-story-title">良心，是所有發明的起點。</h2>
+              <p class="founder-story-lead">在台灣旺萊的每一項產品背後，都有一段與時間、信念與生命經驗交織而成的故事。</p>
+            </div>
+
+            <div class="founder-timeline">
+              <div class="ft-node">
+                <span class="ft-year">1988</span>
+                <p>31 歲因誤飲劣質酒視力受損，種下「酒為何傷害人」的研究起點</p>
+              </div>
+              <div class="ft-node">
+                <span class="ft-year">1994</span>
+                <p>投入製酒探索，赴台灣菸酒公司、日本與比利時研習多元釀造工藝</p>
+              </div>
+              <div class="ft-node">
+                <span class="ft-year">1998</span>
+                <p>民國八十七年受農委會邀請，協助輔導成立四家農村酒莊與品質制度</p>
+              </div>
+              <div class="ft-node">
+                <span class="ft-year">至今</span>
+                <p>以「對人體安全、對環境友善」成功研發無黏膠、一體成形環保紙吸管</p>
+              </div>
+            </div>
+
+            <div class="founder-story-body">
+              <div class="founder-story-col">
+                <p>這個故事，始於一次幾乎改變人生方向的意外。</p>
+                <p>1988 年，年僅 31 歲的黃淇笙，因誤飲含有高劑量雜醇的劣質酒，視力受到嚴重損害，被緊急送往三軍總醫院治療。手術後，右眼僅能辨光，左眼因青光眼僅剩下極為有限的視野。醫師坦言，即使手術順利，未來數年後仍可能完全失明。</p>
+                <p>面對這樣的結果，他沒有選擇退縮，而是反覆思索一個問題：<strong>酒，本應是文化，是品味，是生活的一部分，為何卻會成為傷害人的來源？</strong>這個疑問，成為往後數十年不曾停止的研究起點。</p>
+                <p>1994 年起，黃淇笙開始投入製酒技術的探索，從最基礎的米酒釀造開始，一步一步深入發酵、製麴、熟成與品質控制的細節。他不僅自學相關理論，更四處請益當時的釀造前輩——曾向台灣菸酒公司鄭老師學習製麴與高粱釀造，遠赴日本學習清酒與啤酒工藝，並前往比利時研習葡萄酒釀造技術。</p>
+                <p>不同文化的釀造方法，在長年的反覆實驗與體會之中，逐漸形成屬於他自己的理解。民國八十七年，政府推動農村酒莊政策期間，他受農委會邀請，協助輔導成立四家農村酒莊，建立釀造流程與品質制度。多年來，許多酒廠與研究單位慕名前來交流學習，也使他在業界逐漸累積深厚的聲譽。</p>
+              </div>
+
+              <div class="founder-story-col">
+                <blockquote class="founder-quote">
+                  「經歷過劣質酒帶來的傷害，他始終相信，能入口的東西，必須對得起良心。」
+                </blockquote>
+                <p>然而，在他心中，製酒從來不只是技術。這樣的信念，成為日後創立台灣旺萊最重要的起點。</p>
+                <p>公司成立後，除了持續投入酒類研發，他更將<strong>「對人體安全、對環境友善」</strong>視為產品開發的基本原則。當看見塑膠與黏著材料對環境造成長期負擔時，他開始思考，是否能用更單純、更安全的方式去製造日常用品。</p>
+                <p>經過多年研究，公司成功開發出無黏膠、一體成形的環保紙吸管技術，這項發明，不只是技術突破，更是一種對環境與未來的責任。</p>
+                <p>從製酒到發明，從受傷到堅持，一路走來，他始終記得當年的那場意外帶來的提醒——<strong>做產品，不能只求完成，必須對得起人，對得起土地，也對得起自己的良心。</strong></p>
+                <p class="founder-story-closing">今天的台灣旺萊，不僅是一家製造產品的公司，更是一種相信技術可以向善的選擇。也正因如此，每一項產品，都承載著同一個信念：<strong>良心，是所有發明的起點。</strong></p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Media Press & 2019 TWSA International Awards -->
+          <div class="section-head" style="margin-top:3.5rem;">
+            <h2 class="section-title">國際媒體報導與獲獎榮耀</h2>
+            <p class="section-sub">獲日本產經新聞、台灣媒體專題報導，並榮獲 2019 TWSA 台灣世界葡萄酒暨烈酒盲酒選比賽多項大獎</p>
+          </div>
+
+          <div class="press-cards-grid">
+            <article class="press-card">
+              <div class="press-card-top">
+                <span class="press-source-badge">🇯🇵 日本 產經新聞 × PR TIMES</span>
+                <span class="press-date">2021.06.05</span>
+              </div>
+              <h3>多くの国で特許を取得した台湾旺莱バイオテックの「特許取得済み一体成形エコペーパーストロー」が確かな品質をお届けします</h3>
+              <p>日本《產經新聞》經濟版專文報導台灣旺萊生技採用 APP Foopak Bio Natura 生物可分解原紙與獨家單張一體成型專利技術，零塑化劑、零黏著劑，通過美國 FDA、德國萊茵、ISO 22000 與 HACCP 國際驗證，並取得日本實用新案登錄證（登録第 3219199 号）。</p>
+              <div class="press-tags">
+                <span class="tag-pill">日本實用新案第3219199號</span>
+                <span class="tag-pill">Foopak Bio Natura</span>
+                <span class="tag-pill">ISO 22000 · HACCP</span>
+              </div>
+            </article>
+
+            <article class="press-card">
+              <div class="press-card-top">
+                <span class="press-source-badge">🇹🇼 PChome 新聞 × 台灣好報</span>
+                <span class="press-date">2021.03.08</span>
+              </div>
+              <h3>一體成型專利環保紙吸管 旺萊生技獲多國專利</h3>
+              <p>專訪台灣旺萊生技董事長黃淇笙，深入介紹單張紙一體成型無黏著劑專利技術，克服傳統紙吸管易軟化散開與紙漿異味痛點，放入飲品耐浸泡不散開、支援客製化雷射企業 Logo，並通過 SGS 專業無毒檢測報告。</p>
+              <div class="press-card-actions">
+                <button type="button" class="btn btn-sm btn-soft" data-lightbox-src="/static/images/original/press_01_tw_news_paper_straw.jpg" data-lightbox-cap="台灣好報／PChome 新聞專題報導：台灣旺萊生技「一體成型專利環保紙吸管」榮獲多國專利（含 SGS 檢驗報告）">
+                  📰 檢視完整報導截圖
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="awards-showcase-grid">
+            <figure class="award-card" data-lightbox-src="/static/images/original/alcohol_award_01_twsa2019_lychee_silver.jpg" data-lightbox-cap="2019 TWSA 台灣世界葡萄酒暨烈酒盲酒選比賽 銀牌 — 荔釀（2018年 40度 玉荷包、酵母）">
+              <img src="/static/images/original/alcohol_award_01_twsa2019_lychee_silver.jpg" alt="2019 TWSA 銀牌 荔釀" loading="lazy" />
+              <figcaption>
+                <span class="award-medal silver">🥈 2019 TWSA 銀牌</span>
+                <strong>荔釀（2018年 40° 玉荷包）</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="award-card" data-lightbox-src="/static/images/original/alcohol_award_02_twsa2019_tea_silver.jpg" data-lightbox-cap="2019 TWSA 台灣世界葡萄酒暨烈酒盲酒選比賽 銀牌 — 茶酒 DEJIU（2017年 33度 紅茶葉、米、麴）">
+              <img src="/static/images/original/alcohol_award_02_twsa2019_tea_silver.jpg" alt="2019 TWSA 銀牌 茶酒 DEJIU" loading="lazy" />
+              <figcaption>
+                <span class="award-medal silver">🥈 2019 TWSA 銀牌</span>
+                <strong>茶酒 DEJIU（2017年 33° 紅茶葉）</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="award-card" data-lightbox-src="/static/images/original/alcohol_award_03_twsa2019_onion_wine_excellent.jpg" data-lightbox-cap="2019 TWSA 台灣世界葡萄酒暨烈酒盲酒選比賽 優等 — Bossway 博士威洋蔥紅酒（2018年 12度 葡萄、洋蔥、酵母）">
+              <img src="/static/images/original/alcohol_award_03_twsa2019_onion_wine_excellent.jpg" alt="2019 TWSA 優等 Bossway 博士威洋蔥紅酒" loading="lazy" />
+              <figcaption>
+                <span class="award-medal gold">🏅 2019 TWSA 優等</span>
+                <strong>Bossway 博士威洋蔥紅酒（12°）</strong>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Founder & International Exhibitions -->
+          <div class="section-head" style="margin-top:3.5rem;">
+            <h2 class="section-title">研發核心與全球參展紀實（日本・越南・馬來西亞）</h2>
+            <p class="section-sub">由黃董事長與研發團隊領軍，持續將台灣無膠專利紙吸管與永續生技推向國際舞台</p>
+          </div>
+          <div class="photo-gallery-grid" id="about-exhibitions-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: RFQ ==================== -->
+    <section id="view-rfq" class="spa-view" data-view="rfq">
+      <div class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="sec_rfq_title">{{ ui.sec_rfq_title }}</h2>
+            <p class="section-sub" data-i18n="sec_rfq_sub">{{ ui.sec_rfq_sub }}</p>
+          </div>
+
+          <div class="rfq-layout">
+            <div class="rfq-cart-panel">
+              <div class="rfq-cart-header">
+                <img src="/static/images/cg/cg_avatar.png" alt="Mascot" class="rfq-mini-avatar" />
+                <h3 data-i18n="rfq_cart_title">{{ ui.rfq_cart_title }}</h3>
+              </div>
+              <div id="rfq-cart-list" class="rfq-cart-list"></div>
+            </div>
+
+            <form id="rfq-form" class="rfq-form-card" enctype="multipart/form-data">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="rfq-company" data-i18n="rfq_company">{{ ui.rfq_company }}</label>
+                  <input type="text" id="rfq-company" name="company" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="rfq-name" data-i18n="rfq_name">{{ ui.rfq_name }}</label>
+                  <input type="text" id="rfq-name" name="contact_name" class="form-control" required />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="rfq-email" data-i18n="rfq_email">{{ ui.rfq_email }}</label>
+                  <input type="email" id="rfq-email" name="email" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="rfq-phone" data-i18n="rfq_phone">{{ ui.rfq_phone }}</label>
+                  <input type="text" id="rfq-phone" name="phone" class="form-control" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="rfq-country" data-i18n="rfq_country">{{ ui.rfq_country }}</label>
+                <input type="text" id="rfq-country" name="country" class="form-control" placeholder="Taiwan / Japan / USA / EU..." />
+              </div>
+
+              <div class="form-group">
+                <label for="rfq-message" data-i18n="rfq_message">{{ ui.rfq_message }}</label>
+                <textarea id="rfq-message" name="message" rows="4" class="form-control"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="rfq-attachment" data-i18n="rfq_attachment">{{ ui.rfq_attachment }}</label>
+                <input type="file" id="rfq-attachment" name="attachment" class="form-control file-input" accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.ai,.eps,.svg,.xlsx,.csv,.zip" />
+              </div>
+
+              <div id="rfq-feedback" class="rfq-feedback" hidden></div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="rfq-submit-btn" data-i18n="rfq_submit">
+                {{ ui.rfq_submit }}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Spec Modal -->
+  <div id="spec-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="spec-modal-close">✕</button>
+      <div id="spec-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop" hidden>
+    <div class="lightbox-card">
+      <button type="button" class="modal-close" id="lightbox-close">✕</button>
+      <img id="lightbox-img" src="" alt="Full Resolution Photo" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Floating AI Assistant Widget (Bottom-Right) -->
+  <div class="ai-widget" id="ai-widget">
+    <div class="ai-chat-panel" id="ai-chat-panel" hidden>
+      <div class="ai-chat-header">
+        <img src="/static/images/cg/cg_avatar.png" alt="旺萊寶 AI" class="ai-header-avatar" />
+        <div>
+          <strong data-i18n="chat_title">{{ ui.chat_title }}</strong>
+          <div class="ai-status-line"><span class="online-dot"></span> Online · Edge TTS</div>
+        </div>
+        <button type="button" class="ai-close-btn" id="ai-close-btn">✕</button>
+      </div>
+      <div class="ai-chat-messages" id="ai-chat-messages"></div>
+      <div class="ai-quick-chips" id="ai-quick-chips"></div>
+      <form id="ai-chat-form" class="ai-chat-input-row">
+        <input type="text" id="ai-chat-input" data-i18n-placeholder="chat_placeholder" placeholder="{{ ui.chat_placeholder }}" autocomplete="off" />
+        <button type="submit" class="ai-send-btn" data-i18n="chat_send">{{ ui.chat_send }}</button>
+      </form>
+    </div>
+
+    <button type="button" class="ai-fab" id="ai-fab" aria-label="Open AI Assistant">
+      <img src="/static/images/cg/cg_avatar.png" alt="旺萊寶 AI Assistant" class="ai-fab-img" />
+      <span class="ai-fab-pulse"></span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="/static/images/cg/cg_avatar.png" alt="Wang Lai" class="footer-avatar" />
+          <div>
+            <strong data-company-full>{{ company.name[lang] }}</strong>
+            <div class="footer-en">TAIWAN WANG LAI BIOTECH CO., LTD.</div>
+          </div>
+        </div>
+        <p class="footer-meta">
+          統編 {{ company.tax_id }} ｜ {{ company.phone }} ｜ {{ company.email }}<br />
+          {{ company.address['zh-TW'] }}
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="/" data-spa-route="/" data-i18n="nav_home">{{ ui.nav_home }}</a>
+        <a href="/products" data-spa-route="/products" data-i18n="nav_products">{{ ui.nav_products }}</a>
+        <a href="/tools" data-spa-route="/tools" data-i18n="nav_tools">{{ ui.nav_tools }}</a>
+        <a href="/certifications" data-spa-route="/certifications" data-i18n="nav_certs">{{ ui.nav_certs }}</a>
+        <a href="/rfq" data-spa-route="/rfq" data-i18n="nav_rfq">{{ ui.nav_rfq }}</a>
+        <a href="/admin" data-i18n="nav_admin">{{ ui.nav_admin }}</a>
+      </div>
+    </div>
+    <div class="footer-bottom" data-i18n="footer_rights">{{ ui.footer_rights }}</div>
+  </footer>
+
+  <!-- Hidden Audio Element for Edge TTS -->
+  <audio id="tts-audio-player" preload="none"></audio>
+
+  <script id="bootstrap-data" type="application/json">{{ bootstrap_json | safe }}</script>
+  <script src="/static/js/app.js?v=20261209k"></script>
+</body>
+</html>

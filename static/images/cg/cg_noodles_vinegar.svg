@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#fffdf4"/>
+      <stop offset="65%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </radialGradient>
+    <radialGradient id="bamboo" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f6d59a"/>
+      <stop offset="70%" stop-color="#dca65a"/>
+      <stop offset="100%" stop-color="#b87e35"/>
+    </radialGradient>
+    <linearGradient id="vinegarGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#d97706" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <radialGradient id="pineBody" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#92400e" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" rx="28" fill="url(#bg)"/>
+  <!-- Warm sunlit bokeh -->
+  <circle cx="130" cy="110" r="56" fill="#ffffff" opacity="0.55"/>
+  <circle cx="670" cy="100" r="72" fill="#fef9c3" opacity="0.65"/>
+  <circle cx="710" cy="480" r="44" fill="#ffffff" opacity="0.45"/>
+
+  <!-- Bamboo Tray with 3Q Buckwheat Noodles -->
+  <g filter="url(#softShadow)">
+    <ellipse cx="290" cy="415" rx="210" ry="95" fill="url(#bamboo)"/>
+    <ellipse cx="290" cy="405" rx="192" ry="80" fill="#f7dfa8" stroke="#c78b3b" stroke-width="5"/>
+    <!-- Noodle bundles: Original, Turmeric, Dragon Fruit, Matcha -->
+    <g transform="translate(155,355)">
+      <rect x="0" y="15" width="76" height="44" rx="22" fill="#e7d3b1" stroke="#c8ad84" stroke-width="3"/>
+      <path d="M12,26 Q38,16 64,26 M12,37 Q38,27 64,37 M12,48 Q38,38 64,48" stroke="#b6976c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="64" y="0" width="78" height="46" rx="23" fill="#fbbf24" stroke="#d97706" stroke-width="3"/>
+      <path d="M76,12 Q103,2 130,12 M76,23 Q103,13 130,23 M76,34 Q103,24 130,34" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="132" y="14" width="78" height="46" rx="23" fill="#f472b6" stroke="#db2777" stroke-width="3"/>
+      <path d="M144,26 Q171,16 198,26 M144,37 Q171,27 198,37 M144,48 Q171,38 198,48" stroke="#be185d" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="196" y="4" width="76" height="44" rx="22" fill="#86efac" stroke="#16a34a" stroke-width="3"/>
+      <path d="M208,15 Q234,6 260,15 M208,26 Q234,17 260,26 M208,37 Q234,28 260,37" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 24-Month Aged Fruit Vinegar Glass Bottle -->
+  <g filter="url(#softShadow)" transform="translate(505,155)">
+    <rect x="52" y="0" width="46" height="32" rx="8" fill="#78350f"/>
+    <rect x="56" y="28" width="38" height="62" rx="10" fill="#fde68a" opacity="0.85"/>
+    <path d="M40,90 C15,115 10,165 14,255 C16,295 35,315 75,315 C115,315 134,295 136,255 C140,165 135,115 110,90 Z" fill="url(#vinegarGlass)"/>
+    <!-- Glossy 3D highlight -->
+    <path d="M36,120 C26,165 26,225 32,272" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.45" fill="none"/>
+    <!-- Cream artisan label -->
+    <rect x="30" y="168" width="90" height="82" rx="14" fill="#fffbeb" opacity="0.92"/>
+    <circle cx="75" cy="204" r="20" fill="#facc15"/>
+    <path d="M75,176 C68,184 68,190 75,192 C82,190 82,184 75,176 Z" fill="#16a34a"/>
+    <rect x="46" y="232" width="58" height="6" rx="3" fill="#d97706" opacity="0.7"/>
+  </g>
+
+  <!-- Cute 3D Pineapple Mascot Chef -->
+  <g filter="url(#softShadow)" transform="translate(185,120)">
+    <!-- Chef Hat -->
+    <path d="M55,60 C35,45 45,15 72,22 C84,4 116,4 128,22 C155,15 165,45 145,60 Z" fill="#ffffff" stroke="#e5e7eb" stroke-width="3"/>
+    <rect x="60" y="54" width="80" height="22" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="3"/>
+    <!-- Leaf crown peeking -->
+    <path d="M68,78 C52,55 40,62 56,88 Z" fill="url(#leafGrad)"/>
+    <path d="M132,78 C148,55 160,62 144,88 Z" fill="url(#leafGrad)"/>
+    <!-- Round 3D pineapple body -->
+    <ellipse cx="100" cy="148" rx="64" ry="70" fill="url(#pineBody)"/>
+    <!-- Subtle pineapple diamond glow -->
+    <path d="M62,122 L138,176 M62,176 L138,122" stroke="#eab308" stroke-width="2.5" opacity="0.35"/>
+    <!-- Sparkly cute eyes -->
+    <ellipse cx="78" cy="140" rx="10" ry="12" fill="#1e293b"/>
+    <ellipse cx="122" cy="140" rx="10" ry="12" fill="#1e293b"/>
+    <circle cx="75" cy="135" r="4" fill="#ffffff"/>
+    <circle cx="119" cy="135" r="4" fill="#ffffff"/>
+    <!-- Rosy cheeks & smile -->
+    <ellipse cx="60" cy="154" rx="10" ry="6" fill="#fb7185" opacity="0.55"/>
+    <ellipse cx="140" cy="154" rx="10" ry="6" fill="#fb7185" opacity="0.55"/>
+    <path d="M88,158 Q100,172 112,158" stroke="#7c2d12" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

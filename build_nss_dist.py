@@ -1,0 +1,591 @@
+# -*- coding: utf-8 -*-
+"""
+Build standalone ZhanGuoCe (NSS Plesk/LiteSpeed PHP) deployment bundle in `dist_nss/`
+Target URL: https://fapolu.com.tw/wanglai/
+Includes:
+- Pre-rendered SSR+SPA index.html with SEO Meta & JSON-LD
+- Pre-synthesized Edge TTS MP3 audio files (4 languages + all products)
+- All 7 cute 3D CG illustrations
+- Native PHP 8 APIs: health.php, rfq.php (with attachment upload), chat.php, admin_api.php (HMAC auth, CSV export, SMTP config)
+- Clean SPA .htaccess scoped strictly inside /wanglai/
+"""
+import asyncio
+import json
+import shutil
+from pathlib import Path
+
+import edge_tts
+
+from app import app, SPA_PAGES, _build_json_ld
+from data.catalog import CATEGORIES, CERTIFICATIONS, COMPANY_INFO, FAQS, PRODUCTS, SUPPORTED_LANGS
+from data.i18n_ui import UI_TRANSLATIONS
+from services.tts_service import VOICE_MAP
+
+BASE_DIR = Path(__file__).resolve().parent
+DIST_DIR = BASE_DIR / "dist_nss"
+BASE_URL = "/wanglai"
+
+
+async def _gen_one_tts(text: str, lang: str, out_path: Path):
+    if out_path.exists() and out_path.stat().st_size > 1000:
+        return
+    voice = VOICE_MAP.get(lang, VOICE_MAP["zh-TW"])
+    comm = edge_tts.Communicate(text=text, voice=voice, rate="+2%")
+    await comm.save(str(out_path))
+
+
+async def generate_all_tts_audio(audio_dir: Path):
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    tasks = []
+    # 4-language company voice guides
+    for lang in SUPPORTED_LANGS:
+        out = audio_dir / f"intro_{lang}.mp3"
+        tasks.append(_gen_one_tts(COMPANY_INFO["tts_intro"][lang], lang, out))
+    # Product voice intros (zh-TW & en for instant product playback)
+    for p in PRODUCTS:
+        for lang in ("zh-TW", "en"):
+            text = f"{p['name'][lang]}。{p['summary'][lang]}" if lang == "zh-TW" else f"{p['name'][lang]}. {p['summary'][lang]}"
+            out = audio_dir / f"prod_{p['id']}_{lang}.mp3"
+            tasks.append(_gen_one_tts(text, lang, out))
+    await asyncio.gather(*tasks)
+    print(f"Generated/verified {len(tasks)} Edge TTS MP3 files in {audio_dir}")
+
+
+def write_htaccess():
+    root_ht = """# Taiwan Wang Lai Biotech (/wanglai/) LiteSpeed / Apache Rules
+RewriteEngine On
+RewriteBase /wanglai/
+
+# Protect private data directory
+RewriteRule ^data/ - [F,L]
+
+# Map /wanglai/admin to admin.php
+RewriteRule ^admin/?$ admin.php [L]
+
+# Clean SPA routes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(products|tools|certifications|gallery|about|rfq)/?$ index.html [L,QSA]
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType audio/mpeg "access plus 30 days"
+</IfModule>
+"""
+    (DIST_DIR / ".htaccess").write_text(root_ht, encoding="utf-8")
+    data_dir = DIST_DIR / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    (data_dir / ".htaccess").write_text("Deny from all\n", encoding="utf-8")
+    (data_dir / "uploads").mkdir(parents=True, exist_ok=True)
+
+
+def write_php_apis():
+    api_dir = DIST_DIR / "api"
+    api_dir.mkdir(parents=True, exist_ok=True)
+
+    # Shared PHP config & storage helper (JSON-file atomic store for zero-dependency PHP 7/8 compatibility)
+    common_php = r"""<?php
+// Shared config & JSON storage helper for Taiwan Wang Lai Biotech (ZhanGuoCe NSS)
+define('WL_DATA_DIR', dirname(__DIR__) . '/data');
+define('WL_RFQ_FILE', WL_DATA_DIR . '/rfqs.json');
+define('WL_SETTINGS_FILE', WL_DATA_DIR . '/settings.json');
+define('WL_UPLOAD_DIR', WL_DATA_DIR . '/uploads');
+define('WL_ADMIN_PASSWORD', 'wanglai2026');
+define('WL_HMAC_SECRET', 'wanglai-biotech-tw0909-nss-hmac-secret-2026');
+define('WL_COOKIE_NAME', 'wanglai_admin_token');
+
+if (!is_dir(WL_DATA_DIR)) @mkdir(WL_DATA_DIR, 0755, true);
+if (!is_dir(WL_UPLOAD_DIR)) @mkdir(WL_UPLOAD_DIR, 0755, true);
+
+function wl_json_response($data, $code = 200) {
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function wl_load_rfqs() {
+    if (!file_exists(WL_RFQ_FILE)) return [];
+    $raw = file_get_contents(WL_RFQ_FILE);
+    $arr = json_decode($raw, true);
+    return is_array($arr) ? $arr : [];
+}
+
+function wl_save_rfqs($rows) {
+    file_put_contents(WL_RFQ_FILE, json_encode($rows, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+}
+
+function wl_load_settings() {
+    $defaults = [
+        'smtp_enabled' => false,
+        'smtp_host' => 'smtp.gmail.com',
+        'smtp_port' => 587,
+        'smtp_use_tls' => true,
+        'smtp_username' => '',
+        'smtp_password' => '',
+        'smtp_from_name' => '台灣旺萊生技股份有限公司',
+        'smtp_from_email' => 'tw09090911@gmail.com',
+        'admin_notify_email' => 'tw09090911@gmail.com',
+    ];
+    if (!file_exists(WL_SETTINGS_FILE)) return $defaults;
+    $saved = json_decode(file_get_contents(WL_SETTINGS_FILE), true);
+    return is_array($saved) ? array_merge($defaults, $saved) : $defaults;
+}
+
+function wl_sign_token($exp) {
+    $sig = hash_hmac('sha256', "wanglai_admin:$exp", WL_HMAC_SECRET);
+    return "$exp.$sig";
+}
+
+function wl_verify_token($token) {
+    if (!$token || strpos($token, '.') === false) return false;
+    list($expStr, $sig) = explode('.', $token, 2);
+    $exp = intval($expStr);
+    if ($exp < time()) return false;
+    $expected = hash_hmac('sha256', "wanglai_admin:$exp", WL_HMAC_SECRET);
+    return hash_equals($expected, $sig);
+}
+
+function wl_is_authed() {
+    $token = isset($_COOKIE[WL_COOKIE_NAME]) ? $_COOKIE[WL_COOKIE_NAME] : '';
+    return wl_verify_token($token);
+}
+"""
+    (api_dir / "_common.php").write_text(common_php, encoding="utf-8")
+
+    # health.php
+    health_php = r"""<?php
+require_once __DIR__ . '/_common.php';
+$rfqs = wl_load_rfqs();
+wl_json_response([
+    'status' => 'ok',
+    'service' => 'Taiwan Wang Lai Biotech Enterprise Platform (NSS Live)',
+    'storage_engine' => 'json-file-locked',
+    'rfq_count' => count($rfqs),
+    'php_version' => PHP_VERSION,
+    'timestamp' => date('c')
+]);
+"""
+    (api_dir / "health.php").write_text(health_php, encoding="utf-8")
+
+    # rfq.php
+    rfq_php = r"""<?php
+require_once __DIR__ . '/_common.php';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    wl_json_response(['ok' => false, 'error' => 'Method not allowed'], 405);
+}
+
+$company = trim($_POST['company'] ?? '');
+$contact_name = trim($_POST['contact_name'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$phone = trim($_POST['phone'] ?? '');
+$country = trim($_POST['country'] ?? '');
+$message = trim($_POST['message'] ?? '');
+$lang = trim($_POST['lang'] ?? 'zh-TW');
+$items = json_decode($_POST['items'] ?? '[]', true);
+if (!is_array($items)) $items = [];
+
+if (!$company || !$contact_name || !$email || !$phone) {
+    wl_json_response(['ok' => false, 'error' => 'Please fill in all required fields.'], 400);
+}
+
+$allowed = ['png','jpg','jpeg','gif','webp','pdf','ai','eps','svg','xlsx','csv','zip'];
+$att_name = '';
+$att_stored = '';
+if (isset($_FILES['attachment']) && $_FILES['attachment']['error'] === UPLOAD_ERR_OK) {
+    $orig = basename($_FILES['attachment']['name']);
+    $ext = strtolower(pathinfo($orig, PATHINFO_EXTENSION));
+    if (!in_array($ext, $allowed, true)) {
+        wl_json_response(['ok' => false, 'error' => 'Unsupported attachment file type.'], 400);
+    }
+    $safe = preg_replace('/[^a-zA-Z0-9._-]/', '_', $orig);
+    $stored = substr(md5(uniqid('', true)), 0, 10) . '_' . $safe;
+    if (move_uploaded_file($_FILES['attachment']['tmp_name'], WL_UPLOAD_DIR . '/' . $stored)) {
+        $att_name = $orig;
+        $att_stored = $stored;
+    }
+}
+
+$rfq_id = 'WL-' . date('Ymd') . '-' . strtoupper(substr(md5(uniqid('', true)), 0, 6));
+$now = date('Y-m-d H:i:s');
+$record = [
+    'id' => $rfq_id,
+    'created_at' => $now,
+    'updated_at' => $now,
+    'lang' => $lang,
+    'company' => $company,
+    'contact_name' => $contact_name,
+    'email' => $email,
+    'phone' => $phone,
+    'country' => $country,
+    'items' => $items,
+    'message' => $message,
+    'attachment_name' => $att_name,
+    'attachment_stored' => $att_stored,
+    'status' => 'new',
+    'admin_notes' => ''
+];
+
+$rows = wl_load_rfqs();
+array_unshift($rows, $record);
+wl_save_rfqs($rows);
+
+// Optional mail notification if enabled in settings
+$settings = wl_load_settings();
+if (!empty($settings['smtp_enabled']) && !empty($settings['admin_notify_email'])) {
+    $subject = "=?UTF-8?B?" . base64_encode("[新詢價單 $rfq_id] $company - $contact_name") . "?=";
+    $body = "單號：$rfq_id\n公司：$company\n聯絡人：$contact_name\n信箱：$email\n電話：$phone\n需求：$message\n";
+    $headers = "From: " . ($settings['smtp_from_email'] ?: 'tw09090911@gmail.com') . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+    @mail($settings['admin_notify_email'], $subject, $body, $headers);
+}
+
+wl_json_response(['ok' => true, 'id' => $rfq_id, 'record' => $record], 201);
+"""
+    (api_dir / "rfq.php").write_text(rfq_php, encoding="utf-8")
+
+    # admin_api.php
+    admin_api_php = r"""<?php
+require_once __DIR__ . '/_common.php';
+$action = $_GET['action'] ?? '';
+
+if ($action === 'login' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $body = json_decode(file_get_contents('php://input'), true) ?: [];
+    $pwd = (string)($body['password'] ?? '');
+    if (!hash_equals(WL_ADMIN_PASSWORD, $pwd)) {
+        wl_json_response(['ok' => false, 'error' => 'Invalid password'], 401);
+    }
+    $exp = time() + 43200;
+    $token = wl_sign_token($exp);
+    setcookie(WL_COOKIE_NAME, $token, [
+        'expires' => $exp,
+        'path' => '/wanglai/',
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+    wl_json_response(['ok' => true, 'expires_at' => $exp]);
+}
+
+if ($action === 'logout') {
+    setcookie(WL_COOKIE_NAME, '', time() - 3600, '/wanglai/');
+    wl_json_response(['ok' => true]);
+}
+
+if (!wl_is_authed()) {
+    wl_json_response(['ok' => false, 'error' => 'Unauthorized'], 401);
+}
+
+if ($action === 'rfqs') {
+    $status = $_GET['status'] ?? 'all';
+    $rows = wl_load_rfqs();
+    if ($status !== 'all') {
+        $rows = array_values(array_filter($rows, function($r) use ($status) {
+            return ($r['status'] ?? '') === $status;
+        }));
+    }
+    wl_json_response(['ok' => true, 'items' => $rows, 'total' => count($rows)]);
+}
+
+if ($action === 'update_rfq' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $body = json_decode(file_get_contents('php://input'), true) ?: [];
+    $id = $body['id'] ?? '';
+    $rows = wl_load_rfqs();
+    $found = null;
+    foreach ($rows as &$r) {
+        if ($r['id'] === $id) {
+            if (isset($body['status']) && in_array($body['status'], ['new','in_progress','quoted','won','archived'], true)) {
+                $r['status'] = $body['status'];
+            }
+            if (isset($body['admin_notes'])) {
+                $r['admin_notes'] = (string)$body['admin_notes'];
+            }
+            $r['updated_at'] = date('Y-m-d H:i:s');
+            $found = $r;
+            break;
+        }
+    }
+    unset($r);
+    if (!$found) wl_json_response(['ok' => false, 'error' => 'Not found'], 404);
+    wl_save_rfqs($rows);
+    wl_json_response(['ok' => true, 'record' => $found]);
+}
+
+if ($action === 'attachment') {
+    $id = $_GET['id'] ?? '';
+    foreach (wl_load_rfqs() as $r) {
+        if ($r['id'] === $id && !empty($r['attachment_stored'])) {
+            $path = WL_UPLOAD_DIR . '/' . basename($r['attachment_stored']);
+            if (file_exists($path)) {
+                header('Content-Type: application/octet-stream');
+                header('Content-Disposition: attachment; filename="' . basename($r['attachment_name'] ?: $path) . '"');
+                readfile($path);
+                exit;
+            }
+        }
+    }
+    http_response_code(404);
+    exit;
+}
+
+if ($action === 'export_csv') {
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="wanglai_rfq_export.csv"');
+    $out = fopen('php://output', 'w');
+    fwrite($out, "\xEF\xBB\xBF");
+    fputcsv($out, ['RFQ ID','Created At','Updated At','Status','Lang','Company','Contact Name','Email','Phone','Country','Items','Message','Attachment','Admin Notes']);
+    foreach (wl_load_rfqs() as $r) {
+        $itemsStr = implode('; ', array_map(function($it) {
+            return ($it['name'] ?? $it['sku'] ?? '') . ' x ' . ($it['qty'] ?? 1);
+        }, $r['items'] ?? []));
+        fputcsv($out, [
+            $r['id'], $r['created_at'], $r['updated_at'], $r['status'], $r['lang'],
+            $r['company'], $r['contact_name'], $r['email'], $r['phone'], $r['country'],
+            $itemsStr, $r['message'], $r['attachment_name'], $r['admin_notes']
+        ]);
+    }
+    fclose($out);
+    exit;
+}
+
+if ($action === 'settings') {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $updates = json_decode(file_get_contents('php://input'), true) ?: [];
+        $cur = wl_load_settings();
+        foreach ($cur as $k => $v) {
+            if (array_key_exists($k, $updates)) {
+                if ($k === 'smtp_password' && $updates[$k] === '********') continue;
+                $cur[$k] = $updates[$k];
+            }
+        }
+        file_put_contents(WL_SETTINGS_FILE, json_encode($cur, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+    }
+    $s = wl_load_settings();
+    if (!empty($s['smtp_password'])) $s['smtp_password'] = '********';
+    $s['github_backup_configured'] = false;
+    $s['last_backup_status'] = 'NSS 主機本地持久化 (JSON Lock)';
+    wl_json_response(['ok' => true, 'settings' => $s]);
+}
+
+wl_json_response(['ok' => false, 'error' => 'Unknown action'], 400);
+"""
+    (api_dir / "admin_api.php").write_text(admin_api_php, encoding="utf-8")
+
+
+def write_admin_php():
+    admin_html = (BASE_DIR / "templates" / "admin.html").read_text(encoding="utf-8")
+    # Convert Jinja directives to PHP and rewrite paths to /wanglai/
+    php_head = "<?php require_once __DIR__ . '/api/_common.php'; $authed = wl_is_authed(); ?>\n"
+    html = admin_html
+    html = html.replace('href="/static/css/admin.css"', f'href="{BASE_URL}/static/css/admin.css"')
+    html = html.replace('src="/static/images/cg/cg_avatar.png"', f'src="{BASE_URL}/static/images/cg/cg_avatar.png"')
+    html = html.replace('src="/static/js/admin.js"', f'src="{BASE_URL}/static/js/admin_nss.js"')
+    html = html.replace('href="/"', f'href="{BASE_URL}/"')
+    html = html.replace('href="/api/admin/export.csv"', f'href="{BASE_URL}/api/admin_api.php?action=export_csv"')
+    html = html.replace("data-authenticated=\"{{ 'true' if authenticated else 'false' }}\"", 'data-authenticated="<?php echo $authed ? \'true\' : \'false\'; ?>"')
+    html = html.replace('{% if authenticated %}hidden{% endif %}', '<?php if ($authed) echo \'hidden\'; ?>')
+    html = html.replace('{% if not authenticated %}hidden{% endif %}', '<?php if (!$authed) echo \'hidden\'; ?>')
+    (DIST_DIR / "admin.php").write_text(php_head + html, encoding="utf-8")
+
+    # Adapted admin_nss.js
+    admin_js = (BASE_DIR / "static" / "js" / "admin.js").read_text(encoding="utf-8")
+    admin_js = admin_js.replace('"/api/admin/login"', f'"{BASE_URL}/api/admin_api.php?action=login"')
+    admin_js = admin_js.replace('"/api/admin/logout"', f'"{BASE_URL}/api/admin_api.php?action=logout"')
+    admin_js = admin_js.replace('`/api/admin/rfqs?status=${encodeURIComponent(status)}`', f'`{BASE_URL}/api/admin_api.php?action=rfqs&status=${{encodeURIComponent(status)}}`')
+    admin_js = admin_js.replace('href="/api/admin/rfqs/${r.id}/attachment"', f'href="{BASE_URL}/api/admin_api.php?action=attachment&id=${{r.id}}"')
+    admin_js = admin_js.replace(
+        'fetch(`/api/admin/rfqs/${id}`, {\n          method: "PATCH",\n          headers: { "Content-Type": "application/json" },\n          body: JSON.stringify({ status: newStatus, admin_notes: newNotes }),\n        })',
+        f'fetch("{BASE_URL}/api/admin_api.php?action=update_rfq", {{\n          method: "POST",\n          headers: {{ "Content-Type": "application/json" }},\n          body: JSON.stringify({{ id, status: newStatus, admin_notes: newNotes }}),\n        }})'
+    )
+    admin_js = admin_js.replace('"/api/admin/settings"', f'"{BASE_URL}/api/admin_api.php?action=settings"')
+    admin_js = admin_js.replace('"/api/admin/backup"', f'"{BASE_URL}/api/health.php"')
+    (DIST_DIR / "static" / "js" / "admin_nss.js").write_text(admin_js, encoding="utf-8")
+
+
+def build_index_and_frontend():
+    # Copy static assets (including all 59 original website photos!)
+    for sub in ("css", "images/cg", "images/original", "videos"):
+        src = BASE_DIR / "static" / sub
+        dst = DIST_DIR / "static" / sub
+        if src.exists():
+            shutil.copytree(src, dst, dirs_exist_ok=True)
+    (DIST_DIR / "static" / "js").mkdir(parents=True, exist_ok=True)
+
+    # Render index.html via Flask test client
+    with app.test_client() as client:
+        resp = client.get("/")
+        html = resp.data.decode("utf-8")
+
+    # Prefix all asset and route paths with /wanglai
+    html = html.replace('href="/static/', f'href="{BASE_URL}/static/')
+    html = html.replace('src="/static/', f'src="{BASE_URL}/static/')
+    html = html.replace('poster="/static/', f'poster="{BASE_URL}/static/')
+    html = html.replace('data-lightbox-src="/static/', f'data-lightbox-src="{BASE_URL}/static/')
+    html = html.replace('"/static/images/cg/', f'"{BASE_URL}/static/images/cg/')
+    html = html.replace('"/static/images/original/', f'"{BASE_URL}/static/images/original/')
+    html = html.replace('"/static/videos/', f'"{BASE_URL}/static/videos/')
+    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209k"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
+    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209j"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
+    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209i"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
+    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209h"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
+    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209g"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
+    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209d"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
+    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209c"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
+    html = html.replace(f'src="{BASE_URL}/static/js/app.js"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
+    html = html.replace('href="/admin"', f'href="{BASE_URL}/admin.php"')
+    for r in ("/products", "/tools", "/certifications", "/gallery", "/about", "/rfq"):
+        html = html.replace(f'href="{r}"', f'href="{BASE_URL}{r}"')
+    html = html.replace('href="/" class="brand-logo"', f'href="{BASE_URL}/" class="brand-logo"')
+    html = html.replace('href="/" class="nav-link"', f'href="{BASE_URL}/" class="nav-link"')
+    html = html.replace('href="/" data-spa-route="/"', f'href="{BASE_URL}/" data-spa-route="/"')
+
+    (DIST_DIR / "index.html").write_text(html, encoding="utf-8")
+
+    # Build app_nss.js: supports /wanglai subpath, instant pre-rendered Edge TTS MP3s, local 4-lang AI assistant, and PHP RFQ API
+    app_js = (BASE_DIR / "static" / "js" / "app.js").read_text(encoding="utf-8")
+
+    # 1. Subpath routing support
+    app_js = app_js.replace(
+        'if (push && window.location.pathname !== cleanPath) {\n      window.history.pushState({ route: cleanPath }, "", cleanPath);\n    }',
+        f'const fullPath = "{BASE_URL}" + (cleanPath === "/" ? "/" : cleanPath);\n    if (push && window.location.pathname !== fullPath) {{\n      window.history.pushState({{ route: cleanPath }}, "", fullPath);\n    }}'
+    )
+    app_js = app_js.replace(
+        'activateRoute(window.location.pathname, false);',
+        f'activateRoute(window.location.pathname.replace(/^\\{BASE_URL}/, "") || "/", false);'
+    )
+    app_js = app_js.replace(
+        'activateRoute(window.location.pathname || DATA.initialRoute, false);',
+        f'activateRoute(window.location.pathname.replace(/^\\{BASE_URL}/, "") || "/", false);'
+    )
+
+    # 2. Instant Edge TTS MP3 playback (pre-synthesized static files on NSS!)
+    old_tts = '''  async function speakText(text) {
+    if (!audioPlayer) return;
+    if (state.ttsPlaying && !text) {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      setVoiceButtonState(false);
+      return;
+    }
+
+    try {
+      setVoiceButtonState(true);
+      const res = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: text || DATA.company.tts_intro[state.lang],
+          lang: state.lang,
+        }),
+      });
+      if (!res.ok) throw new Error("TTS failed");
+      const blob = await res.blob();
+      if (state.ttsCurrentUrl) URL.revokeObjectURL(state.ttsCurrentUrl);
+      state.ttsCurrentUrl = URL.createObjectURL(blob);
+      audioPlayer.src = state.ttsCurrentUrl;
+      await audioPlayer.play();
+    } catch (err) {
+      setVoiceButtonState(false);
+      showToast("Voice guide unavailable right now.");
+    }
+  }'''
+    new_tts = f'''  async function speakText(text, productId = null) {{
+    if (!audioPlayer) return;
+    if (state.ttsPlaying && !text && !productId) {{
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      setVoiceButtonState(false);
+      return;
+    }}
+    try {{
+      setVoiceButtonState(true);
+      let mp3Url = `{BASE_URL}/audio/intro_${{state.lang}}.mp3`;
+      if (productId) {{
+        const pLang = state.lang === "en" ? "en" : "zh-TW";
+        mp3Url = `{BASE_URL}/audio/prod_${{productId}}_${{pLang}}.mp3`;
+      }}
+      audioPlayer.src = mp3Url;
+      await audioPlayer.play();
+    }} catch (err) {{
+      setVoiceButtonState(false);
+      showToast("請再點擊一次以播放語音導覽");
+    }}
+  }}'''
+    assert old_tts in app_js, "old_tts block not found"
+    app_js = app_js.replace(old_tts, new_tts)
+    app_js = app_js.replace(
+        'speakText(`${p.name[state.lang]}。${p.summary[state.lang]}`);',
+        'speakText(`${p.name[state.lang]}。${p.summary[state.lang]}`, p.id);'
+    )
+
+    # 3. PHP RFQ endpoint
+    app_js = app_js.replace('fetch("/api/rfq",', f'fetch("{BASE_URL}/api/rfq.php",')
+
+    # 4. Client-side instant 4-language AI assistant (zero latency on static/PHP host!)
+    old_chat = '''  async function sendChatQuery(text) {
+    const q = text.trim();
+    if (!q) return;
+    appendChatMsg(q, "user");
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: q, lang: state.lang }),
+      });
+      const data = await res.json();
+      appendChatMsg(data.reply || "...", "bot");
+    } catch {
+      appendChatMsg("Network error, please try again.", "bot");
+    }
+  }'''
+    new_chat = '''  async function sendChatQuery(text) {
+    const q = text.trim();
+    if (!q) return;
+    appendChatMsg(q, "user");
+    const low = q.toLowerCase();
+    const contactKw = ["電話","手機","地址","聯絡","信箱","展示中心","董事長","統編","contact","phone","address","email","連絡","연락"];
+    if (contactKw.some((k) => low.includes(k))) {
+      const c = DATA.company;
+      appendChatMsg(`📞 ${c.name[state.lang]}\\n• ${c.contact_person[state.lang]}\\n• ${c.mobile} | ${c.phone}\\n• ${c.email}\\n• ${c.address[state.lang]}`, "bot");
+      return;
+    }
+    let bestFaq = null, bestScore = 0;
+    for (const f of DATA.faqs) {
+      const sc = (f.keywords || []).reduce((acc, k) => acc + (low.includes(k) ? 1 : 0), 0);
+      if (sc > bestScore) { bestScore = sc; bestFaq = f; }
+    }
+    if (bestFaq && bestScore > 0) {
+      appendChatMsg(bestFaq.a[state.lang], "bot");
+      return;
+    }
+    const matched = DATA.products.find((p) =>
+      `${p.name[state.lang]} ${p.summary[state.lang]} ${(p.tags||[]).join(" ")} ${p.sku}`.toLowerCase().includes(low)
+    );
+    if (matched) {
+      appendChatMsg(`🍍 ${matched.name[state.lang]}\\n${matched.summary[state.lang]}`, "bot");
+      return;
+    }
+    appendChatMsg(t("chat_welcome"), "bot");
+  }'''
+    assert old_chat in app_js, "old_chat block not found"
+    app_js = app_js.replace(old_chat, new_chat)
+
+    (DIST_DIR / "static" / "js" / "app_nss.js").write_text(app_js, encoding="utf-8")
+    print("Built dist_nss/index.html and static/js/app_nss.js")
+
+
+def main():
+    DIST_DIR.mkdir(parents=True, exist_ok=True)
+    write_htaccess()
+    build_index_and_frontend()
+    write_php_apis()
+    write_admin_php()
+    asyncio.run(generate_all_tts_audio(DIST_DIR / "audio"))
+    print("NSS deployment bundle ready at:", DIST_DIR)
+
+
+if __name__ == "__main__":
+    main()

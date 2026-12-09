@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>業務管理後台 (Admin CRM) | 台灣旺萊生技股份有限公司</title>
+  <link rel="stylesheet" href="/static/css/admin.css" />
+</head>
+<body data-authenticated="{{ 'true' if authenticated else 'false' }}">
+  <!-- Login Gate -->
+  <div id="login-screen" class="login-screen" {% if authenticated %}hidden{% endif %}>
+    <div class="login-card">
+      <img src="/static/images/cg/cg_avatar.png" alt="Wang Lai Admin" class="login-avatar" />
+      <h1>台灣旺萊生技 業務管理後台</h1>
+      <p>HMAC 安全簽章驗證 · RFQ 詢價管理 · 郵件與雲端備份控制台</p>
+      <form id="admin-login-form">
+        <input type="password" id="admin-password" placeholder="請輸入管理員密碼（預設：wanglai2026）" required />
+        <div id="login-error" class="error-msg" hidden></div>
+        <button type="submit" class="btn-primary">登入業務後台</button>
+      </form>
+      <a href="/" class="back-home-link">← 返回官網首頁</a>
+    </div>
+  </div>
+
+  <!-- CRM Console -->
+  <div id="crm-console" class="crm-console" {% if not authenticated %}hidden{% endif %}>
+    <header class="crm-header">
+      <div class="crm-brand">
+        <img src="/static/images/cg/cg_avatar.png" alt="Logo" />
+        <div>
+          <strong>台灣旺萊生技 Admin CRM</strong>
+          <span>詢價追蹤 · 附件下載 · CSV 報表 · SMTP &amp; GitHub 雲端備份</span>
+        </div>
+      </div>
+      <div class="crm-actions">
+        <a href="/" class="btn-outline">🌐 前往官網</a>
+        <a href="/api/admin/export.csv" class="btn-outline">📥 匯出 CSV 報表</a>
+        <button type="button" id="btn-backup-now" class="btn-emerald">☁️ 立即備份至 GitHub</button>
+        <button type="button" id="btn-logout" class="btn-danger">登出</button>
+      </div>
+    </header>
+
+    <main class="crm-main">
+      <!-- KPI Row -->
+      <section class="kpi-row">
+        <div class="kpi-card"><span>總詢價單數</span><strong id="kpi-total">0</strong></div>
+        <div class="kpi-card"><span>新進待處理 (New)</span><strong id="kpi-new">0</strong></div>
+        <div class="kpi-card"><span>已報價 (Quoted)</span><strong id="kpi-quoted">0</strong></div>
+        <div class="kpi-card"><span>雲端備份狀態</span><strong id="kpi-backup">檢查中...</strong></div>
+      </section>
+
+      <!-- Tabs -->
+      <div class="crm-tabs">
+        <button type="button" class="tab-btn active" data-tab="rfqs">📋 詢價單管理 (RFQ Pipeline)</button>
+        <button type="button" class="tab-btn" data-tab="settings">⚙️ 郵件通知 (SMTP) 與雲端備份設定</button>
+      </div>
+
+      <!-- Tab: RFQs -->
+      <section id="tab-rfqs" class="tab-panel active">
+        <div class="toolbar">
+          <select id="status-filter">
+            <option value="all">全部狀態</option>
+            <option value="new">新進 (New)</option>
+            <option value="in_progress">洽談中 (In Progress)</option>
+            <option value="quoted">已報價 (Quoted)</option>
+            <option value="won">已成交 (Won)</option>
+            <option value="archived">已封存 (Archived)</option>
+          </select>
+          <button type="button" id="btn-refresh" class="btn-outline">🔄 重新整理</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>單號 / 時間</th>
+                <th>客戶資訊</th>
+                <th>詢價品項與需求</th>
+                <th>附件</th>
+                <th>狀態與內部備註</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="rfq-tbody">
+              <tr><td colspan="6" style="text-align:center;padding:2rem;">載入中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab: Settings -->
+      <section id="tab-settings" class="tab-panel" hidden>
+        <form id="settings-form" class="settings-card">
+          <h2>📧 自動化郵件通知參數（SMTP）</h2>
+          <p class="hint">啟用後，客戶提交詢價單時將自動以非同步執行緒寄送含附件的通知信給管理員，並寄發多語系確認信給客戶。</p>
+          <div class="grid-2">
+            <label class="checkbox-row">
+              <input type="checkbox" id="set-smtp-enabled" />
+              <span>啟用自動 SMTP 郵件通知</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="set-smtp-tls" />
+              <span>啟用 STARTTLS 加密</span>
+            </label>
+            <div class="field">
+              <label>SMTP 伺服器主機</label>
+              <input type="text" id="set-smtp-host" placeholder="smtp.gmail.com" />
+            </div>
+            <div class="field">
+              <label>SMTP 連接埠</label>
+              <input type="number" id="set-smtp-port" value="587" />
+            </div>
+            <div class="field">
+              <label>SMTP 登入帳號</label>
+              <input type="text" id="set-smtp-user" placeholder="your-email@gmail.com" />
+            </div>
+            <div class="field">
+              <label>SMTP 應用程式密碼</label>
+              <input type="password" id="set-smtp-pass" placeholder="留空或維持 ******** 不變更" />
+            </div>
+            <div class="field">
+              <label>寄件人名稱</label>
+              <input type="text" id="set-from-name" />
+            </div>
+            <div class="field">
+              <label>管理員收件信箱（接收新詢價通知）</label>
+              <input type="email" id="set-admin-email" />
+            </div>
+          </div>
+
+          <hr style="margin:1.6rem 0;border:none;border-top:1px solid #e2e8f0;" />
+          <h2>☁️ 雲端防遺失機制（GitHub cloud-backup / PostgreSQL / Google Sheets）</h2>
+          <p class="hint" id="cloud-status-detail">透過環境變數設定 GITHUB_TOKEN、GITHUB_REPO、DATABASE_URL 或 GOOGLE_SHEETS_ID，即可在雲端重啟時自動還原資料與附件。</p>
+
+          <div id="settings-msg" class="success-msg" hidden></div>
+          <button type="submit" class="btn-primary" style="margin-top:1rem;">儲存設定並同步備份</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

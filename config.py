@@ -1,0 +1,44 @@
+import os
+import secrets
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "runtime_data"
+UPLOAD_DIR = DATA_DIR / "uploads"
+TTS_CACHE_DIR = DATA_DIR / "tts_cache"
+DB_PATH = DATA_DIR / "wanglai_crm.db"
+SETTINGS_PATH = DATA_DIR / "runtime_settings.json"
+
+for _d in (DATA_DIR, UPLOAD_DIR, TTS_CACHE_DIR):
+    _d.mkdir(parents=True, exist_ok=True)
+
+
+class Config:
+    SECRET_KEY = os.environ.get("SECRET_KEY", "wanglai-biotech-tw0909-enterprise-secret-2026")
+    HMAC_SECRET = os.environ.get("HMAC_SECRET", SECRET_KEY)
+    ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "wanglai2026")
+    ADMIN_COOKIE_NAME = "wanglai_admin_token"
+    ADMIN_SESSION_TTL = int(os.environ.get("ADMIN_SESSION_TTL", "43200"))  # 12 hours
+
+    # Optional External PostgreSQL
+    DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+
+    # Upload limits
+    MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16 MB
+    ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp", "pdf", "ai", "eps", "svg", "xlsx", "csv", "zip"}
+
+    # GitHub cloud-backup branch persistence
+    GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+    GITHUB_REPO = os.environ.get("GITHUB_REPO", "").strip()  # e.g. "owner/repo"
+    GITHUB_BACKUP_BRANCH = os.environ.get("GITHUB_BACKUP_BRANCH", "cloud-backup").strip()
+
+    # Google Sheets optional sync
+    GOOGLE_SHEETS_CREDENTIALS_JSON = os.environ.get("GOOGLE_SHEETS_CREDENTIALS_JSON", "").strip()
+    GOOGLE_SHEETS_ID = os.environ.get("GOOGLE_SHEETS_ID", "").strip()
+
+    # Keep-Alive self-ping
+    KEEP_ALIVE_URL = os.environ.get("KEEP_ALIVE_URL", "").strip()
+    KEEP_ALIVE_INTERVAL = int(os.environ.get("KEEP_ALIVE_INTERVAL", "600"))  # 10 min
+
+    # Site canonical URL
+    SITE_URL = os.environ.get("SITE_URL", "https://www.tw0909.com").rstrip("/")
