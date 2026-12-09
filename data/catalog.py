@@ -13,7 +13,7 @@ COMPANY_INFO = {
     "website": "https://www.tw0909.com",
     "website_display": "www.tw0909.com",
     "line_id": "@742mmdwz",
-    "line_url": "https://page.line.biz/account/@742mmdwz",
+    "line_url": "https://line.me/R/ti/p/@742mmdwz",
     "email": "tw09090911@gmail.com",
     "mobile": "0975-929905",
     "phone": "06-6528528",
