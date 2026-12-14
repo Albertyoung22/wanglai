@@ -49,7 +49,7 @@ def _now_str() -> str:
 
 def get_fb_credentials() -> Dict[str, str]:
     settings = storage.get_settings()
-    page_id = (settings.get("fb_page_id") or os.environ.get("FB_PAGE_ID", "61597380750795")).strip()
+    page_id = (settings.get("fb_page_id") or os.environ.get("FB_PAGE_ID", "1559067233948543")).strip()
     token = (settings.get("fb_page_access_token") or os.environ.get("FB_PAGE_ACCESS_TOKEN", "")).strip()
     return {"page_id": page_id, "access_token": token}
 
@@ -111,7 +111,23 @@ def verify_page_connection(page_id: Optional[str] = None, access_token: Optional
             params={"fields": "id,name,link", "access_token": tok},
             timeout=20,
         )
+        # If pid is a New Pages Experience profile ID that differs from Graph API Page ID, fallback to /me
         if not resp.ok:
+            me_resp = requests.get(
+                f"{GRAPH_BASE}/me",
+                params={"fields": "id,name,link", "access_token": tok},
+                timeout=20,
+            )
+            if me_resp.ok:
+                info = me_resp.json()
+                real_pid = str(info.get("id", pid))
+                storage.save_settings({"fb_page_id": real_pid})
+                return {
+                    "ok": True,
+                    "page_id": real_pid,
+                    "page_name": info.get("name", ""),
+                    "page_link": info.get("link", f"https://www.facebook.com/{real_pid}"),
+                }
             return {"ok": False, "error": _parse_graph_error(resp)}
         info = resp.json()
         return {

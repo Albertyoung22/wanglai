@@ -32,7 +32,7 @@ DEFAULT_SETTINGS = {
     "github_repo": Config.GITHUB_REPO,
     "github_branch": Config.GITHUB_BACKUP_BRANCH,
     "google_sheets_enabled": bool(Config.GOOGLE_SHEETS_CREDENTIALS_JSON and Config.GOOGLE_SHEETS_ID),
-    "fb_page_id": os.environ.get("FB_PAGE_ID", "61597380750795").strip(),
+    "fb_page_id": os.environ.get("FB_PAGE_ID", "1559067233948543").strip(),
     "fb_page_access_token": os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip(),
 }
 

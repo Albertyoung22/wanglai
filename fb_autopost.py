@@ -29,7 +29,7 @@ from services.facebook_service import publish_post, verify_page_connection
 
 def main():
     parser = argparse.ArgumentParser(description="台灣旺萊生技 Facebook 粉專自動發圖文／影片工具 (Meta Graph API v21.0)")
-    parser.add_argument("--page-id", default="", help="Facebook Page ID（預設讀取後台設定或 61597380750795）")
+    parser.add_argument("--page-id", default="", help="Facebook Page ID（預設讀取後台設定或 1559067233948543）")
     parser.add_argument("--token", default="", help="Page Access Token（預設讀取後台設定或環境變數 FB_PAGE_ACCESS_TOKEN）")
     parser.add_argument("--verify", action="store_true", help="僅測試粉專 Token 連線狀態")
     parser.add_argument("--message", default="", help="貼文文案內容")
