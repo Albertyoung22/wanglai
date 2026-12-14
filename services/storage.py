@@ -6,6 +6,7 @@ Also manages persistent runtime settings (SMTP & Cloud Backup parameters) and CS
 import csv
 import io
 import json
+import os
 import sqlite3
 import threading
 import uuid
@@ -31,6 +32,8 @@ DEFAULT_SETTINGS = {
     "github_repo": Config.GITHUB_REPO,
     "github_branch": Config.GITHUB_BACKUP_BRANCH,
     "google_sheets_enabled": bool(Config.GOOGLE_SHEETS_CREDENTIALS_JSON and Config.GOOGLE_SHEETS_ID),
+    "fb_page_id": os.environ.get("FB_PAGE_ID", "61597380750795").strip(),
+    "fb_page_access_token": os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip(),
 }
 
 
@@ -316,7 +319,7 @@ class StorageService:
         allowed_keys = set(DEFAULT_SETTINGS.keys())
         for k, v in updates.items():
             if k in allowed_keys:
-                if k == "smtp_password" and v == "********":
+                if k in ("smtp_password", "fb_page_access_token") and v == "********":
                     continue
                 current[k] = v
         SETTINGS_PATH.write_text(json.dumps(current, ensure_ascii=False, indent=2), encoding="utf-8")

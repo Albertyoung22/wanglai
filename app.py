@@ -46,6 +46,15 @@ else:
     ORIGINAL_ARCHIVE = {"pages": [], "photos": [], "articles": []}
 from services.ai_assistant import answer_user_query
 from services.backup_service import backup_service
+from services.facebook_service import (
+    IMAGE_EXTS,
+    VIDEO_EXTS,
+    get_fb_credentials,
+    list_builtin_media,
+    load_post_history,
+    publish_post,
+    verify_page_connection,
+)
 from services.mail_service import send_rfq_emails_async
 from services.storage import storage
 from services.tts_service import get_or_create_tts_audio
@@ -610,6 +619,8 @@ def api_admin_settings():
         masked = dict(s)
         if masked.get("smtp_password"):
             masked["smtp_password"] = "********"
+        if masked.get("fb_page_access_token"):
+            masked["fb_page_access_token"] = "********"
         masked["github_backup_configured"] = backup_service.github_configured
         masked["last_backup_at"] = backup_service.last_backup_at
         masked["last_backup_status"] = backup_service.last_backup_status
@@ -621,7 +632,112 @@ def api_admin_settings():
     masked = dict(saved)
     if masked.get("smtp_password"):
         masked["smtp_password"] = "********"
+    if masked.get("fb_page_access_token"):
+        masked["fb_page_access_token"] = "********"
     return jsonify({"ok": True, "settings": masked})
+
+
+@app.route("/api/admin/fb/status", methods=["GET"])
+def api_admin_fb_status():
+    err = _require_admin()
+    if err:
+        return err
+    creds = get_fb_credentials()
+    return jsonify({
+        "ok": True,
+        "page_id": creds["page_id"],
+        "token_configured": bool(creds["access_token"]),
+        "builtin_media": list_builtin_media(),
+        "history": load_post_history(),
+    })
+
+
+@app.route("/api/admin/fb/config", methods=["POST"])
+def api_admin_fb_config():
+    err = _require_admin()
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    updates = {}
+    if "fb_page_id" in data:
+        updates["fb_page_id"] = str(data.get("fb_page_id") or "").strip()
+    if "fb_page_access_token" in data:
+        tok = str(data.get("fb_page_access_token") or "").strip()
+        if tok and tok != "********":
+            updates["fb_page_access_token"] = tok
+    if updates:
+        storage.save_settings(updates)
+        backup_service.backup_async(reason="fb-config-update")
+
+    if data.get("verify", True):
+        res = verify_page_connection()
+        return jsonify(res), (200 if res.get("ok") else 400)
+    return jsonify({"ok": True})
+
+
+@app.route("/api/admin/fb/post", methods=["POST"])
+def api_admin_fb_post():
+    err = _require_admin()
+    if err:
+        return err
+
+    message = (request.form.get("message") or "").strip()
+    title = (request.form.get("title") or "").strip()
+    scheduled_raw = (request.form.get("scheduled_time") or "").strip()
+    scheduled_ts = None
+    if scheduled_raw:
+        try:
+            from datetime import datetime
+            dt = datetime.fromisoformat(scheduled_raw)
+            scheduled_ts = int(dt.timestamp())
+        except Exception:
+            return jsonify({"ok": False, "error": "排程時間格式不正確，請重新選擇日期與時間。"}), 400
+
+    media_paths = []
+    temp_files = []
+
+    # 1. Built-in project media (strictly scoped under static/)
+    builtin_raw = (request.form.get("builtin_media") or "").strip()
+    if builtin_raw:
+        try:
+            selected_rel = json.loads(builtin_raw) if builtin_raw.startswith("[") else [builtin_raw]
+        except Exception:
+            selected_rel = []
+        static_root = (BASE_DIR / "static").resolve()
+        for rel in selected_rel:
+            candidate = (BASE_DIR / str(rel)).resolve()
+            if str(candidate).startswith(str(static_root)) and candidate.exists():
+                media_paths.append(candidate)
+
+    # 2. Uploaded local files
+    allowed_media_exts = IMAGE_EXTS | VIDEO_EXTS
+    for fobj in request.files.getlist("media_files"):
+        if not fobj or not fobj.filename:
+            continue
+        ext = Path(fobj.filename).suffix.lower()
+        if ext not in allowed_media_exts:
+            return jsonify({"ok": False, "error": f"不支援的媒體格式：{fobj.filename}"}), 400
+        safe_name = secure_filename(fobj.filename) or f"media{ext}"
+        tmp_path = UPLOAD_DIR / f"fb_{uuid.uuid4().hex[:10]}_{safe_name}"
+        fobj.save(str(tmp_path))
+        media_paths.append(tmp_path)
+        temp_files.append(tmp_path)
+
+    try:
+        result = publish_post(
+            message=message,
+            media_paths=media_paths,
+            title=title,
+            scheduled_ts=scheduled_ts,
+        )
+    finally:
+        for tp in temp_files:
+            try:
+                tp.unlink(missing_ok=True)
+            except Exception:
+                pass
+
+    return jsonify(result), (200 if result.get("ok") else 400)
 
 
 @app.route("/api/admin/backup", methods=["POST"])

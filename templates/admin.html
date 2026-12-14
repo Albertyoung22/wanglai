@@ -52,6 +52,7 @@
       <!-- Tabs -->
       <div class="crm-tabs">
         <button type="button" class="tab-btn active" data-tab="rfqs">📋 詢價單管理 (RFQ Pipeline)</button>
+        <button type="button" class="tab-btn" data-tab="fb">📘 FB 粉專自動發文</button>
         <button type="button" class="tab-btn" data-tab="settings">⚙️ 郵件通知 (SMTP) 與雲端備份設定</button>
       </div>
 
@@ -85,6 +86,88 @@
               <tr><td colspan="6" style="text-align:center;padding:2rem;">載入中...</td></tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- Tab: Facebook Auto-Post -->
+      <section id="tab-fb" class="tab-panel" hidden>
+        <div class="fb-grid">
+          <!-- Left: Composer -->
+          <form id="fb-post-form" class="settings-card" enctype="multipart/form-data">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem;">
+              <h2>📘 Facebook 粉專自動發圖文／影片</h2>
+              <a href="https://www.facebook.com/profile.php?id=61597380750795&locale=zh_TW" target="_blank" rel="noopener" class="btn-outline" style="font-size:0.8rem;">🔗 開啟台灣旺萊粉專 ↗</a>
+            </div>
+            <p class="hint">透過官方 Meta Graph API v21.0 安全發布純文字、單圖、多圖輪播或 MP4 影片至粉專，支援立即發布與排程發布。</p>
+
+            <div class="fb-preset-row">
+              <span style="font-size:0.82rem;font-weight:700;color:#476258;">⚡ 一鍵套用文案＋影片：</span>
+              <button type="button" class="btn-outline btn-fb-preset" data-preset="straw_8h">🧋 珍奶 8h 耐泡實測</button>
+              <button type="button" class="btn-outline btn-fb-preset" data-preset="straw_compost">🌱 100% 家庭堆肥</button>
+              <button type="button" class="btn-outline btn-fb-preset" data-preset="machine">⚙️ 1200W 成型機</button>
+            </div>
+
+            <div class="field" style="margin-top:1rem;">
+              <label for="fb-post-message">貼文文案內容 *</label>
+              <textarea id="fb-post-message" name="message" rows="8" placeholder="輸入要發布到台灣旺萊生技粉專的貼文文案與 #Hashtag..." required></textarea>
+            </div>
+
+            <div class="grid-2" style="margin-top:0.8rem;">
+              <div class="field">
+                <label for="fb-post-title">影片標題（僅上傳影片時選填）</label>
+                <input type="text" id="fb-post-title" name="title" placeholder="例如：台灣旺萊無膠紙吸管 8 小時耐泡實測" />
+              </div>
+              <div class="field">
+                <label for="fb-scheduled-time">排程發布時間（留空＝立即發布，須為 10 分鐘後～30 天內）</label>
+                <input type="datetime-local" id="fb-scheduled-time" name="scheduled_time" />
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:0.8rem;">
+              <label>方式 A｜直接選用官網內建影片／圖片（可勾選 1 支影片或多張圖片）</label>
+              <div id="fb-builtin-media-list" class="fb-media-chips">載入素材中...</div>
+            </div>
+
+            <div class="field" style="margin-top:0.8rem;">
+              <label for="fb-media-files">方式 B｜上傳電腦本地圖片（可多選）或 MP4 影片（最大 64MB）</label>
+              <input type="file" id="fb-media-files" name="media_files" multiple accept="image/*,video/mp4,video/quicktime" />
+            </div>
+
+            <div id="fb-post-feedback" class="success-msg" hidden></div>
+            <button type="submit" id="btn-fb-publish" class="btn-fb-primary" style="margin-top:1rem;">🚀 發布／排程至 Facebook 粉專</button>
+          </form>
+
+          <!-- Right: API Config & Guide -->
+          <div class="settings-card">
+            <h2>🔑 Meta Graph API 粉專連線設定</h2>
+            <p class="hint">設定完成後會加密儲存於後台（亦可透過 Render 環境變數 <code>FB_PAGE_ID</code>、<code>FB_PAGE_ACCESS_TOKEN</code> 注入）。</p>
+
+            <form id="fb-config-form" style="margin-top:0.8rem;">
+              <div class="field">
+                <label for="fb-page-id">粉專 Page ID</label>
+                <input type="text" id="fb-page-id" value="61597380750795" placeholder="61597380750795" required />
+              </div>
+              <div class="field" style="margin-top:0.75rem;">
+                <label for="fb-access-token">Page Access Token（永久／長效粉專權杖）</label>
+                <input type="password" id="fb-access-token" placeholder="貼上 EAA... 開頭的粉專 Access Token" />
+              </div>
+              <div id="fb-config-feedback" class="success-msg" hidden></div>
+              <button type="submit" id="btn-fb-verify" class="btn-emerald" style="margin-top:0.9rem;width:100%;justify-content:center;">✅ 儲存並測試粉專連線</button>
+            </form>
+
+            <details class="fb-guide-box" style="margin-top:1.2rem;">
+              <summary>📖 如何 3 步驟取得免費官方 Page Access Token？</summary>
+              <ol>
+                <li>前往 <a href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener">Meta Graph API Explorer</a>，選擇您的應用程式（若無請先建立「商務」類型 App）。</li>
+                <li>權限勾選 <code>pages_manage_posts</code>、<code>pages_read_engagement</code>、<code>pages_show_list</code>，點「產生存取權杖」並選擇「台灣旺萊生技」粉專。</li>
+                <li>複製該粉專的 Page Access Token（可到「存取權杖偵錯工具」一鍵延長成永不過期 Token）貼入上方欄位並點測試連線即可！</li>
+              </ol>
+            </details>
+
+            <hr style="margin:1.3rem 0;border:none;border-top:1px solid #e2e8f0;" />
+            <h3 style="font-size:1rem;margin-bottom:0.6rem;">📜 最近自動發文紀錄</h3>
+            <div id="fb-history-list" class="fb-history-list">尚無發文紀錄</div>
+          </div>
         </div>
       </section>
 

@@ -36,7 +36,9 @@
       btn.classList.add("active");
       const target = btn.dataset.tab;
       document.getElementById("tab-rfqs").hidden = target !== "rfqs";
+      document.getElementById("tab-fb").hidden = target !== "fb";
       document.getElementById("tab-settings").hidden = target !== "settings";
+      if (target === "fb") loadFbStatus();
     });
   });
 
@@ -161,7 +163,214 @@
   function loadDashboard() {
     loadRfqs();
     loadSettings();
+    loadFbStatus();
   }
+
+  // ---------- Facebook Auto-Post Console ----------
+  const FB_PRESETS = {
+    straw_8h: {
+      title: "台灣旺萊生技｜無膠專利紙吸管 8 小時珍奶耐泡實測",
+      media: "static/videos/cg_straw_8h.mp4",
+      message: `喝珍珠奶茶最怕紙吸管泡不到 30 分鐘就軟爛、滿口紙漿味？
+台灣旺萊生技（Taiwan Wang Lai Biotech）獨家 Bossway 專利單張熱壓技術，徹底顛覆您對紙吸管的印象！
+
+✅ 實測耐泡 8 小時以上：從早喝到晚依然挺立、不軟化、不散開
+✅ 0% 化學白膠、0% 塑膠淋膜、0% PFAS：單張食品級原紙一體成型，無紙味更安心
+✅ 12mm 強化斜口設計：專為珍珠奶茶打造，一戳即破封膜、珍珠不卡管
+✅ 國際環保認證：通過 OK compost HOME、FLUSTIX 等多項認證，100% 家庭堆肥分解
+✅ 全規格供應：6mm（咖啡／果汁）、8mm（手搖茶飲／冰沙）、12mm（珍珠奶茶），支援 18cm / 21cm 與平口／斜口客製
+
+📩 連鎖餐飲採購、企業 ESG 減塑、海外代理與免費樣品實測申請：
+💬 官方 LINE（@742mmdwz）：https://lin.ee/uocyRne
+🌐 台灣旺萊生技官網：https://fapolu.com.tw/wanglai/
+
+#台灣旺萊生技 #無膠紙吸管 #一體成型紙吸管 #珍奶吸管 #環保紙吸管 #手搖飲必備 #PFASFree #ESG永續 #台灣專利`,
+    },
+    straw_compost: {
+      title: "100% 家庭堆肥分解｜台灣旺萊無膠紙吸管，回歸大地不留負擔",
+      media: "static/videos/cg_straw_compost.mp4",
+      message: `一支紙吸管的終點，不該是塑膠微粒或化學殘留，而是回歸土壤、孕育新芽 🌱
+
+台灣旺萊生技獨家單張原紙熱壓成型技術：
+✅ 0% 化學白膠、0% 塑膠淋膜、0% PFAS
+✅ 通過歐盟 TÜV OK compost HOME 家庭堆肥認證 & FLUSTIX 減塑認證
+✅ 室溫可保存 2 年、冷熱飲耐泡 8 小時以上
+
+📩 企業 ESG 減塑採購／免費樣品實測：
+💬 官方 LINE（@742mmdwz）：https://lin.ee/uocyRne
+🌐 官網：https://fapolu.com.tw/wanglai/
+
+#台灣旺萊生技 #家庭堆肥 #OKcompostHOME #FLUSTIX #PFASFree #無膠紙吸管 #ESG永續`,
+    },
+    machine: {
+      title: "台灣旺萊 1200W 超節能無膠紙吸管成型機｜全球整廠授權",
+      media: "static/videos/cg_machine.mp4",
+      message: `顛覆傳統高耗能 5000W 濕式捲管機！⚙️
+台灣旺萊生技專利一體成型無膠紙吸管高速製造機：
+
+✅ 額定功率僅 1,200W（省電 75% 以上）
+✅ 精巧佔地 700 × 150 cm（省下 70% 廠房空間）
+✅ 免膠水槽、免烘乾爐，100% 食品級不鏽鋼機身
+✅ 擁有美國、台灣、中國多國發明與新型專利，支援全球整廠輸出與專利授權
+
+📩 整廠設備評估與海外代理洽詢：
+💬 官方 LINE（@742mmdwz）：https://lin.ee/uocyRne
+🌐 官網：https://fapolu.com.tw/wanglai/
+
+#台灣旺萊生技 #紙吸管成型機 #整廠輸出 #節能設備 #台灣專利 #ESG`,
+    },
+  };
+
+  async function loadFbStatus() {
+    const res = await fetch("/api/admin/fb/status");
+    if (!res.ok) return;
+    const data = await res.json();
+    const pidInput = document.getElementById("fb-page-id");
+    const tokInput = document.getElementById("fb-access-token");
+    if (pidInput && data.page_id) pidInput.value = data.page_id;
+    if (tokInput && data.token_configured && !tokInput.value) {
+      tokInput.placeholder = "已設定 Token（留空或 ******** 維持原設定）";
+    }
+
+    const mediaBox = document.getElementById("fb-builtin-media-list");
+    if (mediaBox) {
+      mediaBox.innerHTML = (data.builtin_media || [])
+        .map(
+          (m) => `
+        <label class="fb-media-chip">
+          <input type="checkbox" name="builtin_pick" value="${m.path}" data-type="${m.type}" />
+          <span>${m.label}</span>
+        </label>`
+        )
+        .join("");
+    }
+
+    const histBox = document.getElementById("fb-history-list");
+    if (histBox) {
+      const rows = data.history || [];
+      if (!rows.length) {
+        histBox.innerHTML = `<div style="color:#64748b;font-size:0.84rem;">尚無發文紀錄</div>`;
+      } else {
+        histBox.innerHTML = rows
+          .slice(0, 8)
+          .map((h) => {
+            const badge =
+              h.status === "published"
+                ? `<span class="fb-badge ok">已發布</span>`
+                : h.status === "scheduled"
+                ? `<span class="fb-badge sched">已排程 ${h.scheduled_for || ""}</span>`
+                : `<span class="fb-badge err">失敗</span>`;
+            const link = h.post_url
+              ? `<a href="${h.post_url}" target="_blank" rel="noopener" style="color:#1877f2;font-weight:700;">查看貼文 ↗</a>`
+              : "";
+            const errTxt = h.error ? `<div style="color:#b91c1c;font-size:0.78rem;margin-top:3px;">${h.error}</div>` : "";
+            return `
+            <div class="fb-history-item">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                ${badge}
+                <span style="font-size:0.75rem;color:#64748b;">${h.created_at || ""}</span>
+              </div>
+              <div style="font-size:0.82rem;color:#1e293b;margin-top:4px;">${(h.message_preview || "").replace(/</g, "&lt;")}</div>
+              ${errTxt}
+              ${link ? `<div style="margin-top:4px;font-size:0.78rem;">${link}</div>` : ""}
+            </div>`;
+          })
+          .join("");
+      }
+    }
+  }
+
+  document.querySelectorAll(".btn-fb-preset").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = FB_PRESETS[btn.dataset.preset];
+      if (!p) return;
+      document.getElementById("fb-post-message").value = p.message;
+      document.getElementById("fb-post-title").value = p.title;
+      document.querySelectorAll('input[name="builtin_pick"]').forEach((cb) => {
+        cb.checked = cb.value === p.media;
+      });
+    });
+  });
+
+  document.getElementById("fb-config-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("btn-fb-verify");
+    const fbMsg = document.getElementById("fb-config-feedback");
+    btn.disabled = true;
+    btn.textContent = "連線驗證中...";
+    fbMsg.hidden = true;
+    try {
+      const res = await fetch("/api/admin/fb/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fb_page_id: document.getElementById("fb-page-id").value.trim(),
+          fb_page_access_token: document.getElementById("fb-access-token").value.trim(),
+          verify: true,
+        }),
+      });
+      const data = await res.json();
+      fbMsg.className = data.ok ? "success-msg" : "error-msg";
+      fbMsg.textContent = data.ok
+        ? `✓ 連線成功！粉專名稱：${data.page_name || data.page_id}`
+        : `✕ ${data.error || "驗證失敗"}`;
+      fbMsg.hidden = false;
+      if (data.ok) {
+        document.getElementById("fb-access-token").value = "";
+        loadFbStatus();
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✅ 儲存並測試粉專連線";
+    }
+  });
+
+  document.getElementById("fb-post-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("btn-fb-publish");
+    const msgEl = document.getElementById("fb-post-feedback");
+    btn.disabled = true;
+    btn.textContent = "上傳與發布中（影片約需 10–30 秒）...";
+    msgEl.hidden = true;
+
+    try {
+      const fd = new FormData();
+      fd.append("message", document.getElementById("fb-post-message").value);
+      fd.append("title", document.getElementById("fb-post-title").value);
+      fd.append("scheduled_time", document.getElementById("fb-scheduled-time").value);
+
+      const selectedBuiltins = Array.from(document.querySelectorAll('input[name="builtin_pick"]:checked')).map(
+        (cb) => cb.value
+      );
+      if (selectedBuiltins.length) {
+        fd.append("builtin_media", JSON.stringify(selectedBuiltins));
+      }
+
+      const fileInput = document.getElementById("fb-media-files");
+      for (const file of fileInput.files || []) {
+        fd.append("media_files", file);
+      }
+
+      const res = await fetch("/api/admin/fb/post", { method: "POST", body: fd });
+      const data = await res.json();
+      msgEl.className = data.ok ? "success-msg" : "error-msg";
+      msgEl.innerHTML = data.ok
+        ? `✓ ${data.status === "scheduled" ? "排程成功" : "發布成功"}！ <a href="${data.post_url}" target="_blank" rel="noopener" style="color:#0f3d2e;text-decoration:underline;">立即檢視貼文 ↗</a>`
+        : `✕ ${data.error || "發布失敗"}`;
+      msgEl.hidden = false;
+      if (data.ok) {
+        fileInput.value = "";
+        loadFbStatus();
+      }
+    } catch (err) {
+      msgEl.className = "error-msg";
+      msgEl.textContent = `✕ 網路錯誤：${err}`;
+      msgEl.hidden = false;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🚀 發布／排程至 Facebook 粉專";
+    }
+  });
 
   if (isAuthed) {
     loadDashboard();

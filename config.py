@@ -23,8 +23,8 @@ class Config:
     # Optional External PostgreSQL
     DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 
-    # Upload limits
-    MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16 MB
+    # Upload limits (64 MB to support MP4 video uploads in Admin FB Auto-Post)
+    MAX_CONTENT_LENGTH = 64 * 1024 * 1024  # 64 MB
     ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp", "pdf", "ai", "eps", "svg", "xlsx", "csv", "zip"}
 
     # GitHub cloud-backup branch persistence
