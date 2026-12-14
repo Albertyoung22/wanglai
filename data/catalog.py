@@ -14,6 +14,7 @@ COMPANY_INFO = {
     "website_display": "www.tw0909.com",
     "line_id": "@742mmdwz",
     "line_url": "https://lin.ee/uocyRne",
+    "facebook_url": "https://www.facebook.com/profile.php?id=61597380750795&locale=zh_TW",
     "email": "tw09090911@gmail.com",
     "mobile": "0975-929905",
     "phone": "06-6528528",

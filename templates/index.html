@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261210a" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261214a" />
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">{{ json_ld | safe }}</script>
@@ -786,6 +786,14 @@
                 </strong>
               </div>
               <div class="info-row">
+                <span class="info-lbl" data-i18n="info_facebook">{{ ui.info_facebook }}</span>
+                <strong>
+                  <a href="{{ company.facebook_url }}" target="_blank" rel="noopener" class="fb-inline-link">
+                    <span class="fb-dot-badge">FB</span> 台灣旺萊生技官方粉絲專頁 ↗
+                  </a>
+                </strong>
+              </div>
+              <div class="info-row">
                 <span class="info-lbl" data-i18n="info_hq">{{ ui.info_hq }}</span>
                 <strong id="info-hq-val">{{ company.address[lang] }}</strong>
               </div>
@@ -1057,7 +1065,7 @@
         </div>
         <p class="footer-meta">
           統編 {{ company.tax_id }} ｜ {{ company.phone }} ｜ {{ company.email }}<br />
-          {{ company.address['zh-TW'] }} ｜ <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="footer-line-link">官方 LINE：{{ company.line_id }}</a>
+          {{ company.address['zh-TW'] }} ｜ <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="footer-line-link">官方 LINE：{{ company.line_id }}</a> ｜ <a href="{{ company.facebook_url }}" target="_blank" rel="noopener" class="footer-fb-link">Facebook 粉絲專頁</a>
         </p>
       </div>
       <div class="footer-links">
@@ -1067,6 +1075,7 @@
         <a href="/certifications" data-spa-route="/certifications" data-i18n="nav_certs">{{ ui.nav_certs }}</a>
         <a href="/rfq" data-spa-route="/rfq" data-i18n="nav_rfq">{{ ui.nav_rfq }}</a>
         <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="footer-line-pill">LINE {{ company.line_id }}</a>
+        <a href="{{ company.facebook_url }}" target="_blank" rel="noopener" class="footer-fb-pill">Facebook 粉專</a>
         <a href="/admin" data-i18n="nav_admin">{{ ui.nav_admin }}</a>
       </div>
     </div>

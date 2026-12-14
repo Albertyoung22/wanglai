@@ -2893,6 +2893,52 @@ img {
   color: #ffffff !important;
 }
 
+.fb-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #1877f2;
+  font-weight: 700;
+}
+
+.fb-inline-link:hover {
+  text-decoration: underline;
+}
+
+.fb-dot-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1877f2;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+}
+
+.footer-fb-link {
+  color: #93c5fd;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-fb-pill {
+  background: rgba(24, 119, 242, 0.22);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  color: #bfdbfe !important;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.footer-fb-pill:hover {
+  background: #1877f2;
+  color: #ffffff !important;
+}
+
 @media (max-width: 900px) {
   .straw-spotlight-card {
     padding: 1.5rem 1.15rem;
