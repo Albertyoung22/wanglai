@@ -1,0 +1,17 @@
+{
+  "smtp_enabled": false,
+  "smtp_host": "smtp.gmail.com",
+  "smtp_port": 587,
+  "smtp_use_tls": true,
+  "smtp_username": "",
+  "smtp_password": "",
+  "smtp_from_name": "台灣旺萊生技股份有限公司",
+  "smtp_from_email": "tw09090911@gmail.com",
+  "admin_notify_email": "tw09090911@gmail.com",
+  "github_backup_enabled": true,
+  "github_repo": "Albertyoung22/wanglai",
+  "github_branch": "cloud-backup",
+  "google_sheets_enabled": false,
+  "fb_page_id": "1559067233948543",
+  "fb_page_access_token": "EAAhkxG7vdl8BTKPuz03bigwT1n2bV0xqDKhyzTp3dZBi8WGZCf80faPxTqzM1CFBD0YMZCNEa9ZCze5pZCLFSdQfhNkGMJBoCZByx6tKjcIMs2YZBZCWXhx300H5x9YQXddiJgyEcr6cJIxjTWZCs9mU5QKwnJqwoZBimilSTPSrYzFoSUL4YX311wYsyiQ5fZAP2HwPfKuwvZBF"
+}
