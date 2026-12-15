@@ -28,6 +28,7 @@ from flask import (
     abort,
     jsonify,
     make_response,
+    redirect,
     render_template,
     request,
     send_file,
@@ -401,6 +402,41 @@ def route_admin():
         company=COMPANY_INFO,
         authenticated=_is_admin_authenticated(),
     )
+
+
+# ---------------------------------------------------------------------------
+# Archived Original Website Mirror (/old-site/ -> tw0909_mirror/)
+# ---------------------------------------------------------------------------
+OLD_SITE_DIR = Path(__file__).resolve().parent / "tw0909_mirror"
+
+
+@app.route("/old-site")
+def route_old_site_redirect():
+    return redirect("/old-site/", code=301)
+
+
+@app.route("/old-site/")
+@app.route("/old-site/<path:subpath>")
+def route_old_site(subpath: str = ""):
+    if not OLD_SITE_DIR.exists():
+        abort(404)
+    target = (OLD_SITE_DIR / subpath).resolve()
+    try:
+        target.relative_to(OLD_SITE_DIR.resolve())
+    except ValueError:
+        abort(403)
+    if target.is_dir():
+        if subpath and not subpath.endswith("/"):
+            return redirect(f"/old-site/{subpath}/", code=301)
+        index_file = target / "index.html"
+        if index_file.is_file():
+            rel = index_file.relative_to(OLD_SITE_DIR).as_posix()
+            return send_from_directory(OLD_SITE_DIR, rel)
+        abort(404)
+    if target.is_file():
+        rel = target.relative_to(OLD_SITE_DIR).as_posix()
+        return send_from_directory(OLD_SITE_DIR, rel)
+    abort(404)
 
 
 # ---------------------------------------------------------------------------

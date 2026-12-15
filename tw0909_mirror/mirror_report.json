@@ -1,0 +1,131 @@
+{
+  "mirror_dir": "D:\\PythonTest\\Wanglai\\tw0909_mirror",
+  "elapsed_seconds": 649.8,
+  "html_downloaded": 1332,
+  "html_failed": 0,
+  "assets_downloaded": 2990,
+  "assets_failed": 94,
+  "total_size_mb": 552.13,
+  "failed_sample": [
+    {
+      "url": "https://tw0909.com/wp-content/plugins/ultimate-elementor/assets/lib/particles/particles.min.js",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/BIO紙可回收認證.jpg",
+      "error": "'ascii' codec can't encode characters in position 35-40: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/BIO紙可回收認證.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 35-40: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/BIO紙清真認證.jpg",
+      "error": "'ascii' codec can't encode characters in position 35-39: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/BIO紙清真認證.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 35-39: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/BIO紙無農藥檢驗報告.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 35-42: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/BIO紙無農藥檢驗報告.jpg",
+      "error": "'ascii' codec can't encode characters in position 35-42: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/PEFC森林認證.jpg",
+      "error": "'ascii' codec can't encode characters in position 36-39: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/PEFC森林認證.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 36-39: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/不含PFAS報告.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-33: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/不含PFAS報告.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 32-33: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/可家庭堆肥.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-36: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利台灣Utility-model-patent-of-one-piece-formed-paper-straw-Taiwan_0-212x300.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/可家庭堆肥.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 32-36: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利台灣Utility-model-patent-of-one-piece-formed-paper-straw-Taiwan_0-1087x1536.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利台灣Utility-model-patent-of-one-piece-formed-paper-straw-Taiwan_0-1087x1536.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利台灣Utility-model-patent-of-one-piece-formed-paper-straw-Taiwan_0.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利台灣Utility-model-patent-of-one-piece-formed-paper-straw-Taiwan_0-768x1086.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利台灣Utility-model-patent-of-one-piece-formed-paper-straw-Taiwan_0-768x1086.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利台灣Utility-model-patent-of-one-piece-formed-paper-straw-Taiwan_0-724x1024.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利台灣Utility-model-patent-of-one-piece-formed-paper-straw-Taiwan_0-212x300.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利台灣Utility-model-patent-of-one-piece-formed-paper-straw-Taiwan_0-724x1024.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利台灣Utility-model-patent-of-one-piece-formed-paper-straw-Taiwan_0.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利德國Utility-model-patent-of-one-piece-formed-paper-straw-Germany_0-1087x1536.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利德國Utility-model-patent-of-one-piece-formed-paper-straw-Germany_0-724x1024.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利德國Utility-model-patent-of-one-piece-formed-paper-straw-Germany_0-1087x1536.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利德國Utility-model-patent-of-one-piece-formed-paper-straw-Germany_0-724x1024.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利德國Utility-model-patent-of-one-piece-formed-paper-straw-Germany_0-212x300.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利德國Utility-model-patent-of-one-piece-formed-paper-straw-Germany_0-212x300.jpg.webp",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    },
+    {
+      "url": "https://tw0909.com/wp-content/uploads/2025/09/新型專利德國Utility-model-patent-of-one-piece-formed-paper-straw-Germany_0-768x1086.jpg",
+      "error": "'ascii' codec can't encode characters in position 32-37: ordinal not in range(128)"
+    }
+  ]
+}
