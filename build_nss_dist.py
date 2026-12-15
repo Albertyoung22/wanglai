@@ -11,6 +11,7 @@ Includes:
 """
 import asyncio
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -22,8 +23,9 @@ from data.i18n_ui import UI_TRANSLATIONS
 from services.tts_service import VOICE_MAP
 
 BASE_DIR = Path(__file__).resolve().parent
-DIST_DIR = BASE_DIR / "dist_nss"
-BASE_URL = "/wanglai"
+DIST_DIR = Path(os.environ.get("PHP_DIST_DIR", str(BASE_DIR / "dist_nss")))
+_raw_base = os.environ.get("PHP_BASE_URL", "/wanglai").strip().rstrip("/")
+BASE_URL = "" if _raw_base in ("", "/") else (_raw_base if _raw_base.startswith("/") else "/" + _raw_base)
 
 
 async def _gen_one_tts(text: str, lang: str, out_path: Path):
@@ -52,19 +54,20 @@ async def generate_all_tts_audio(audio_dir: Path):
 
 
 def write_htaccess():
-    root_ht = """# Taiwan Wang Lai Biotech (/wanglai/) LiteSpeed / Apache Rules
+    rewrite_base = f"{BASE_URL}/" if BASE_URL else "/"
+    root_ht = f"""# Taiwan Wang Lai Biotech ({rewrite_base}) LiteSpeed / Apache Rules
 RewriteEngine On
-RewriteBase /wanglai/
+RewriteBase {rewrite_base}
 
 # Protect private data directory
 RewriteRule ^data/ - [F,L]
 
-# Map /wanglai/admin to admin.php
+# Map admin to admin.php
 RewriteRule ^admin/?$ admin.php [L]
 
 # Clean SPA routes
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{{REQUEST_FILENAME}} !-f
+RewriteCond %{{REQUEST_FILENAME}} !-d
 RewriteRule ^(products|tools|certifications|gallery|about|rfq)/?$ index.html [L,QSA]
 
 <IfModule mod_expires.c>
@@ -131,6 +134,8 @@ function wl_load_settings() {
         'smtp_from_name' => '台灣旺萊生技股份有限公司',
         'smtp_from_email' => 'tw09090911@gmail.com',
         'admin_notify_email' => 'tw09090911@gmail.com',
+        'fb_page_id' => '1559067233948543',
+        'fb_page_access_token' => '',
     ];
     if (!file_exists(WL_SETTINGS_FILE)) return $defaults;
     $saved = json_decode(file_get_contents(WL_SETTINGS_FILE), true);
@@ -263,7 +268,7 @@ if ($action === 'login' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $token = wl_sign_token($exp);
     setcookie(WL_COOKIE_NAME, $token, [
         'expires' => $exp,
-        'path' => '/wanglai/',
+        'path' => '/',
         'httponly' => true,
         'samesite' => 'Lax'
     ]);
@@ -271,7 +276,7 @@ if ($action === 'login' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 if ($action === 'logout') {
-    setcookie(WL_COOKIE_NAME, '', time() - 3600, '/wanglai/');
+    setcookie(WL_COOKIE_NAME, '', time() - 3600, '/');
     wl_json_response(['ok' => true]);
 }
 
@@ -357,7 +362,7 @@ if ($action === 'settings') {
         $cur = wl_load_settings();
         foreach ($cur as $k => $v) {
             if (array_key_exists($k, $updates)) {
-                if ($k === 'smtp_password' && $updates[$k] === '********') continue;
+                if (($k === 'smtp_password' || $k === 'fb_page_access_token') && $updates[$k] === '********') continue;
                 $cur[$k] = $updates[$k];
             }
         }
@@ -365,9 +370,238 @@ if ($action === 'settings') {
     }
     $s = wl_load_settings();
     if (!empty($s['smtp_password'])) $s['smtp_password'] = '********';
+    if (!empty($s['fb_page_access_token'])) $s['fb_page_access_token'] = '********';
     $s['github_backup_configured'] = false;
-    $s['last_backup_status'] = 'NSS 主機本地持久化 (JSON Lock)';
+    $s['last_backup_status'] = 'PHP 主機本地持久化 (JSON Lock)';
     wl_json_response(['ok' => true, 'settings' => $s]);
+}
+
+// ---------- Facebook Page Auto-Post (Meta Graph API v21.0 via PHP cURL) ----------
+define('WL_FB_HISTORY_FILE', WL_DATA_DIR . '/fb_post_history.json');
+define('WL_FB_GRAPH', 'https://graph.facebook.com/v21.0');
+define('WL_FB_GRAPH_VIDEO', 'https://graph-video.facebook.com/v21.0');
+
+function wl_fb_load_history() {
+    if (!file_exists(WL_FB_HISTORY_FILE)) return [];
+    $arr = json_decode(file_get_contents(WL_FB_HISTORY_FILE), true);
+    return is_array($arr) ? $arr : [];
+}
+
+function wl_fb_append_history($entry) {
+    $rows = wl_fb_load_history();
+    array_unshift($rows, $entry);
+    file_put_contents(WL_FB_HISTORY_FILE, json_encode(array_slice($rows, 0, 50), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+}
+
+function wl_fb_curl($url, $postFields = null, $timeout = 60) {
+    if (!function_exists('curl_init')) {
+        return ['http' => 500, 'json' => ['error' => ['message' => '伺服器未啟用 PHP cURL 模組']]];
+    }
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
+    if ($postFields !== null) {
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $postFields);
+    }
+    $raw = curl_exec($ch);
+    $http = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $err = curl_error($ch);
+    curl_close($ch);
+    if ($raw === false) {
+        return ['http' => 500, 'json' => ['error' => ['message' => 'cURL 連線失敗：' . $err]]];
+    }
+    return ['http' => $http, 'json' => json_decode($raw, true) ?: ['raw' => $raw]];
+}
+
+if ($action === 'fb_status') {
+    $s = wl_load_settings();
+    $rootDir = dirname(__DIR__);
+    $catalog = [
+        'static/videos/cg_straw_8h.mp4' => '🧋 珍奶 8 小時耐泡實測影片（9秒）',
+        'static/videos/cg_straw_compost.mp4' => '🌱 100% 家庭堆肥分解影片（9秒）',
+        'static/videos/hero_mascot.mp4' => '🍍 旺萊寶 3D 品牌開場動畫',
+        'static/videos/cg_machine.mp4' => '⚙️ 1200W 無膠紙吸管成型機介紹影片',
+        'static/videos/cg_noodles.mp4' => '🍜 關廟五道日曬養生蕎麥麵影片',
+        'static/videos/cg_sake_aging.mp4' => '🍶 24 個月果醋與液體醇化科技影片',
+        'static/videos/cg_certifications.mp4' => '🏆 八大國際權威認證介紹影片',
+        'static/images/original/eco-friendly-paper-straws-the-sustainable-choice-for-a-better-planet_22_paper_straws_comparison_en.png' => '📊 旺萊 vs 傳統紙吸管實測對比圖',
+        'static/images/original/about-us_54_bossway_paper_straws.jpg' => '📸 Bossway 一體成型紙吸管實品照',
+        'static/images/original/home_56_wanglai_paper_straws_image.png' => '📸 台灣旺萊無膠紙吸管主視覺圖',
+    ];
+    $media = [];
+    foreach ($catalog as $rel => $label) {
+        if (file_exists($rootDir . '/' . $rel)) {
+            $ext = strtolower(pathinfo($rel, PATHINFO_EXTENSION));
+            $media[] = [
+                'path' => $rel,
+                'label' => $label,
+                'type' => in_array($ext, ['mp4','mov','m4v','avi'], true) ? 'video' : 'image',
+                'url' => $rel,
+            ];
+        }
+    }
+    wl_json_response([
+        'ok' => true,
+        'page_id' => $s['fb_page_id'] ?: '1559067233948543',
+        'token_configured' => !empty($s['fb_page_access_token']),
+        'builtin_media' => $media,
+        'history' => wl_fb_load_history(),
+    ]);
+}
+
+if ($action === 'fb_config' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $body = json_decode(file_get_contents('php://input'), true) ?: [];
+    $cur = wl_load_settings();
+    if (isset($body['fb_page_id'])) $cur['fb_page_id'] = trim((string)$body['fb_page_id']);
+    if (!empty($body['fb_page_access_token']) && $body['fb_page_access_token'] !== '********') {
+        $cur['fb_page_access_token'] = trim((string)$body['fb_page_access_token']);
+    }
+    file_put_contents(WL_SETTINGS_FILE, json_encode($cur, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+
+    $pid = $cur['fb_page_id'] ?: '1559067233948543';
+    $tok = $cur['fb_page_access_token'] ?? '';
+    if (!$tok) wl_json_response(['ok' => false, 'error' => '請先填入 Page Access Token'], 400);
+
+    $r = wl_fb_curl(WL_FB_GRAPH . '/' . rawurlencode($pid) . '?fields=id,name,link&access_token=' . rawurlencode($tok), null, 20);
+    if ($r['http'] >= 400 || !empty($r['json']['error'])) {
+        $me = wl_fb_curl(WL_FB_GRAPH . '/me?fields=id,name,link&access_token=' . rawurlencode($tok), null, 20);
+        if ($me['http'] < 400 && !empty($me['json']['id'])) {
+            $cur['fb_page_id'] = (string)$me['json']['id'];
+            file_put_contents(WL_SETTINGS_FILE, json_encode($cur, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+            wl_json_response([
+                'ok' => true,
+                'page_id' => $cur['fb_page_id'],
+                'page_name' => $me['json']['name'] ?? '',
+                'page_link' => $me['json']['link'] ?? ('https://www.facebook.com/' . $cur['fb_page_id']),
+            ]);
+        }
+        $msg = $r['json']['error']['message'] ?? 'Meta API 驗證失敗';
+        wl_json_response(['ok' => false, 'error' => $msg], 400);
+    }
+    wl_json_response([
+        'ok' => true,
+        'page_id' => $r['json']['id'] ?? $pid,
+        'page_name' => $r['json']['name'] ?? '',
+        'page_link' => $r['json']['link'] ?? ('https://www.facebook.com/' . $pid),
+    ]);
+}
+
+if ($action === 'fb_post' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $s = wl_load_settings();
+    $pid = trim((string)($s['fb_page_id'] ?: '1559067233948543'));
+    $tok = trim((string)($s['fb_page_access_token'] ?? ''));
+    if (!$pid || !$tok) wl_json_response(['ok' => false, 'error' => '尚未設定 Facebook Page Token'], 400);
+
+    $message = trim((string)($_POST['message'] ?? ''));
+    $title = trim((string)($_POST['title'] ?? ''));
+    $schedRaw = trim((string)($_POST['scheduled_time'] ?? ''));
+    $schedTs = null;
+    if ($schedRaw !== '') {
+        $ts = strtotime($schedRaw);
+        if (!$ts || $ts < time() + 600 || $ts > time() + 30 * 86400) {
+            wl_json_response(['ok' => false, 'error' => '排程時間須在目前時間 10 分鐘後至 30 天內'], 400);
+        }
+        $schedTs = $ts;
+    }
+
+    $rootDir = realpath(dirname(__DIR__));
+    $staticRoot = realpath($rootDir . '/static');
+    $files = [];
+    $builtinRaw = trim((string)($_POST['builtin_media'] ?? ''));
+    if ($builtinRaw !== '') {
+        $picks = json_decode($builtinRaw, true);
+        if (is_array($picks)) {
+            foreach ($picks as $rel) {
+                $full = realpath($rootDir . '/' . ltrim((string)$rel, '/'));
+                if ($full && $staticRoot && strpos($full, $staticRoot) === 0 && file_exists($full)) {
+                    $files[] = ['path' => $full, 'name' => basename($full)];
+                }
+            }
+        }
+    }
+    if (!empty($_FILES['media_files']['tmp_name'])) {
+        $tmps = is_array($_FILES['media_files']['tmp_name']) ? $_FILES['media_files']['tmp_name'] : [$_FILES['media_files']['tmp_name']];
+        $names = is_array($_FILES['media_files']['name']) ? $_FILES['media_files']['name'] : [$_FILES['media_files']['name']];
+        foreach ($tmps as $i => $tmp) {
+            if ($tmp && is_uploaded_file($tmp)) {
+                $files[] = ['path' => $tmp, 'name' => basename($names[$i] ?? 'upload.bin')];
+            }
+        }
+    }
+    if (!$message && empty($files)) wl_json_response(['ok' => false, 'error' => '請輸入文案或選擇圖片／影片'], 400);
+
+    $videos = [];
+    $images = [];
+    foreach ($files as $f) {
+        $ext = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
+        if (in_array($ext, ['mp4','mov','m4v','avi'], true)) $videos[] = $f;
+        elseif (in_array($ext, ['jpg','jpeg','png','gif','webp','bmp'], true)) $images[] = $f;
+    }
+    if (!empty($videos) && !empty($images)) wl_json_response(['ok' => false, 'error' => '單篇貼文不可同時混傳圖片與影片'], 400);
+    if (count($videos) > 1) wl_json_response(['ok' => false, 'error' => '單篇貼文一次僅支援 1 支影片'], 400);
+
+    $mediaType = 'text';
+    $postId = '';
+    if (count($videos) === 1) {
+        $mediaType = 'video';
+        $fields = ['description' => $message, 'access_token' => $tok, 'source' => new CURLFile($videos[0]['path'], 'video/mp4', $videos[0]['name'])];
+        if ($title !== '') $fields['title'] = $title;
+        if ($schedTs) { $fields['published'] = 'false'; $fields['scheduled_publish_time'] = (string)$schedTs; }
+        $r = wl_fb_curl(WL_FB_GRAPH_VIDEO . '/' . rawurlencode($pid) . '/videos', $fields, 300);
+        if ($r['http'] >= 400 || !empty($r['json']['error'])) {
+            $err = $r['json']['error']['message'] ?? '影片上傳失敗';
+            wl_fb_append_history(['created_at' => date('Y-m-d H:i:s'), 'status' => 'failed', 'media_type' => $mediaType, 'message_preview' => mb_substr($message, 0, 120), 'error' => $err]);
+            wl_json_response(['ok' => false, 'error' => $err], 400);
+        }
+        $postId = (string)($r['json']['id'] ?? '');
+    } elseif (count($images) === 1) {
+        $mediaType = 'photo';
+        $fields = ['caption' => $message, 'access_token' => $tok, 'source' => new CURLFile($images[0]['path'], '', $images[0]['name'])];
+        if ($schedTs) { $fields['published'] = 'false'; $fields['scheduled_publish_time'] = (string)$schedTs; }
+        $r = wl_fb_curl(WL_FB_GRAPH . '/' . rawurlencode($pid) . '/photos', $fields, 120);
+        if ($r['http'] >= 400 || !empty($r['json']['error'])) {
+            $err = $r['json']['error']['message'] ?? '圖片上傳失敗';
+            wl_fb_append_history(['created_at' => date('Y-m-d H:i:s'), 'status' => 'failed', 'media_type' => $mediaType, 'message_preview' => mb_substr($message, 0, 120), 'error' => $err]);
+            wl_json_response(['ok' => false, 'error' => $err], 400);
+        }
+        $postId = (string)($r['json']['post_id'] ?? $r['json']['id'] ?? '');
+    } elseif (count($images) > 1) {
+        $mediaType = 'multi_photo';
+        $ids = [];
+        foreach ($images as $im) {
+            $up = wl_fb_curl(WL_FB_GRAPH . '/' . rawurlencode($pid) . '/photos', ['published' => 'false', 'access_token' => $tok, 'source' => new CURLFile($im['path'], '', $im['name'])], 120);
+            if ($up['http'] >= 400 || empty($up['json']['id'])) {
+                $err = $up['json']['error']['message'] ?? '多圖上傳失敗';
+                wl_json_response(['ok' => false, 'error' => $err], 400);
+            }
+            $ids[] = (string)$up['json']['id'];
+        }
+        $fields = ['message' => $message, 'access_token' => $tok];
+        foreach ($ids as $idx => $mid) $fields["attached_media[$idx]"] = json_encode(['media_fbid' => $mid]);
+        if ($schedTs) { $fields['published'] = 'false'; $fields['scheduled_publish_time'] = (string)$schedTs; }
+        $r = wl_fb_curl(WL_FB_GRAPH . '/' . rawurlencode($pid) . '/feed', $fields, 60);
+        if ($r['http'] >= 400 || !empty($r['json']['error'])) wl_json_response(['ok' => false, 'error' => $r['json']['error']['message'] ?? '發布失敗'], 400);
+        $postId = (string)($r['json']['id'] ?? '');
+    } else {
+        $fields = ['message' => $message, 'access_token' => $tok];
+        if ($schedTs) { $fields['published'] = 'false'; $fields['scheduled_publish_time'] = (string)$schedTs; }
+        $r = wl_fb_curl(WL_FB_GRAPH . '/' . rawurlencode($pid) . '/feed', $fields, 60);
+        if ($r['http'] >= 400 || !empty($r['json']['error'])) wl_json_response(['ok' => false, 'error' => $r['json']['error']['message'] ?? '發布失敗'], 400);
+        $postId = (string)($r['json']['id'] ?? '');
+    }
+
+    $rec = [
+        'created_at' => date('Y-m-d H:i:s'),
+        'status' => $schedTs ? 'scheduled' : 'published',
+        'scheduled_for' => $schedTs ? date('Y-m-d H:i', $schedTs) : '',
+        'media_type' => $mediaType,
+        'message_preview' => mb_substr($message, 0, 140),
+        'post_id' => $postId,
+        'post_url' => $postId ? ('https://www.facebook.com/' . $postId) : ('https://www.facebook.com/' . $pid),
+    ];
+    wl_fb_append_history($rec);
+    wl_json_response(array_merge(['ok' => true], $rec));
 }
 
 wl_json_response(['ok' => false, 'error' => 'Unknown action'], 400);
@@ -402,6 +636,9 @@ def write_admin_php():
     )
     admin_js = admin_js.replace('"/api/admin/settings"', f'"{BASE_URL}/api/admin_api.php?action=settings"')
     admin_js = admin_js.replace('"/api/admin/backup"', f'"{BASE_URL}/api/health.php"')
+    admin_js = admin_js.replace('"/api/admin/fb/status"', f'"{BASE_URL}/api/admin_api.php?action=fb_status"')
+    admin_js = admin_js.replace('"/api/admin/fb/config"', f'"{BASE_URL}/api/admin_api.php?action=fb_config"')
+    admin_js = admin_js.replace('"/api/admin/fb/post"', f'"{BASE_URL}/api/admin_api.php?action=fb_post"')
     (DIST_DIR / "static" / "js" / "admin_nss.js").write_text(admin_js, encoding="utf-8")
 
 
