@@ -6,5 +6,6 @@ runtime_data/
 venv/
 dist/
 dist_nss/
+tw0909_mirror/
 build/
 *.spec
