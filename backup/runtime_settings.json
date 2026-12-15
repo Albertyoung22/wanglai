@@ -1,10 +1,10 @@
 {
-  "smtp_enabled": false,
+  "smtp_enabled": true,
   "smtp_host": "smtp.gmail.com",
   "smtp_port": 587,
   "smtp_use_tls": true,
-  "smtp_username": "",
-  "smtp_password": "",
+  "smtp_username": "youngtunchou@gmail.com",
+  "smtp_password": "wanglai2026",
   "smtp_from_name": "台灣旺萊生技股份有限公司",
   "smtp_from_email": "tw09090911@gmail.com",
   "admin_notify_email": "tw09090911@gmail.com",
