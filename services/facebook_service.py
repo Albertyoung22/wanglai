@@ -33,6 +33,7 @@ BUILTIN_MEDIA_LABELS = {
     "static/videos/cg_straw_8h.mp4": "🧋 珍奶 8 小時耐泡實測影片（9秒）",
     "static/videos/cg_straw_compost.mp4": "🌱 100% 家庭堆肥分解影片（9秒）",
     "static/videos/hero_mascot.mp4": "🍍 旺萊寶 3D 品牌開場動畫",
+    "static/videos/cg_machine_real3d.mp4": "🎬 1200W 成型機實機 1:1 3D CG 運鏡動畫（12秒）",
     "static/videos/cg_machine.mp4": "⚙️ 1200W 無膠紙吸管成型機介紹影片",
     "static/videos/cg_noodles.mp4": "🍜 關廟五道日曬養生蕎麥麵影片",
     "static/videos/cg_sake_aging.mp4": "🍶 24 個月果醋與液體醇化科技影片",
