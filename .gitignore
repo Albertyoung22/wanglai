@@ -8,3 +8,4 @@ dist/
 dist_nss/
 build/
 *.spec
+.nss_deploy_manifest.json

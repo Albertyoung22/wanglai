@@ -91,6 +91,16 @@
       e.preventDefault();
       activateRoute(spaLink.getAttribute("data-spa-route"), true);
     }
+    const quickSample = e.target.closest("[data-quick-sample]");
+    if (quickSample) {
+      e.preventDefault();
+      const targetId = quickSample.getAttribute("data-quick-sample");
+      const prod = DATA.products.find((p) => p.id === targetId) || DATA.products[0];
+      if (prod) {
+        addProductToCart(prod, prod.moq, "[Free Sample / 免費樣品實測申請]");
+      }
+      activateRoute("/rfq", true);
+    }
     const pillar = e.target.closest("[data-jump-cat]");
     if (pillar) {
       state.category = pillar.getAttribute("data-jump-cat");

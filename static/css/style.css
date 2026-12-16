@@ -3140,6 +3140,63 @@ img {
   }
 }
 
+/* ==================== MOBILE STICKY CONVERSION BAR ==================== */
+.mobile-cta-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-cta-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 160;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 0.55rem;
+    padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(15, 61, 46, 0.14);
+    box-shadow: 0 -6px 20px rgba(15, 61, 46, 0.1);
+  }
+
+  .mobile-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-cta-btn.primary {
+    background: linear-gradient(135deg, #0f3d2e, #15803d);
+    color: #ffffff;
+  }
+
+  .mobile-cta-btn.line {
+    background: #06c755;
+    color: #ffffff;
+  }
+
+  .ai-widget {
+    bottom: 76px;
+    right: 14px;
+  }
+
+  .site-footer {
+    padding-bottom: 78px;
+  }
+}
+
 /* ==================== NOODLES FLAVORS & 3Q INGREDIENT BENEFITS ==================== */
 .noodle-flavors-grid {
   display: grid;
