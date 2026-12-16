@@ -2633,6 +2633,16 @@ img {
   flex-direction: column;
 }
 
+.straw-video-card.featured {
+  grid-column: 1 / -1;
+  border: 1.5px solid #9fd4b5;
+  box-shadow: var(--shadow-md);
+}
+
+.straw-video-card.featured figcaption strong {
+  font-size: 1.08rem;
+}
+
 .straw-video-wrap {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -2660,6 +2670,12 @@ img {
   padding: 0.34rem 0.78rem;
   border-radius: 999px;
   border: 1px solid rgba(254, 240, 138, 0.35);
+}
+
+.straw-video-badge.contrast {
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.92), rgba(217, 119, 6, 0.92));
+  color: #ffffff;
+  border-color: rgba(254, 240, 138, 0.65);
 }
 
 .straw-video-badge.eco {
