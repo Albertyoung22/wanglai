@@ -800,22 +800,72 @@
         .join("");
     }
 
-    // 4. Industry Insights & Technical Articles inside /tools
+    // 4. Industry Insights & Technical Articles inside /tools (100% In-Site Reader Modal — zero external redirect)
     const artEl = document.getElementById("original-articles-grid");
     if (artEl && !artEl.dataset.rendered) {
       artEl.dataset.rendered = "1";
-      artEl.innerHTML = (archive.articles || [])
+      const articles = archive.articles || [];
+      artEl.innerHTML = articles
         .map(
-          (a) => `
+          (a, idx) => `
         <article class="article-card">
-          <span class="article-date">📅 ${a.date}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+            <span class="article-date">📅 ${a.date}</span>
+            ${a.category ? `<span class="tag-pill">${a.category}</span>` : ""}
+          </div>
           <h4>${a.title}</h4>
           <p>${a.excerpt || ""}</p>
-          <a href="${a.link}" target="_blank" rel="noopener" class="article-link">閱讀完整專文 →</a>
+          <button type="button" class="article-link" data-article-idx="${idx}" style="background:none;border:none;padding:0;cursor:pointer;font-family:inherit;">閱讀完整專文 →</button>
         </article>`
         )
         .join("");
+
+      artEl.querySelectorAll("[data-article-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const art = articles[Number(btn.dataset.articleIdx)];
+          if (!art) return;
+          openArticleModal(art);
+        });
+      });
     }
+  }
+
+  function openArticleModal(art) {
+    const modal = document.getElementById("spec-modal");
+    const body = document.getElementById("spec-modal-body");
+    if (!modal || !body) return;
+    const sectionsHtml = (art.sections || [])
+      .map((sec) => {
+        const pHtml = sec.p ? `<p style="color:var(--ink);line-height:1.75;margin:0.45rem 0 0.9rem;">${sec.p}</p>` : "";
+        const bHtml = (sec.bullets || []).length
+          ? `<ul class="spec-list" style="margin:0.45rem 0 1rem;">${sec.bullets.map((b) => `<li>✓ ${b}</li>`).join("")}</ul>`
+          : "";
+        return `<div style="margin-bottom:0.9rem;"><h3 style="font-size:1.04rem;color:var(--emerald-deep);margin-bottom:0.25rem;">${sec.h || ""}</h3>${pHtml}${bHtml}</div>`;
+      })
+      .join("");
+
+    body.innerHTML = `
+      <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.4rem;">
+        <span class="tag-pill">${art.category || "產業專欄"}</span>
+        <span style="font-size:0.8rem;color:var(--ink-soft);">📅 ${art.date || ""} · 台灣旺萊生技技術團隊</span>
+      </div>
+      <h2 style="color:var(--emerald-deep);margin:0.2rem 0 0.75rem;line-height:1.35;">${art.title}</h2>
+      <p style="color:var(--ink-soft);background:#f4fbf6;border-left:3px solid var(--emerald);padding:0.75rem 1rem;border-radius:10px;margin-bottom:1.15rem;font-size:0.92rem;">${art.excerpt || ""}</p>
+      ${sectionsHtml}
+      <div style="display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-primary" id="art-modal-rfq">📩 申請免費樣品 / 線上詢價</button>
+        <a href="${DATA.company.line_url}" target="_blank" rel="noopener" class="btn btn-line">💬 官方 LINE ${DATA.company.line_id}</a>
+      </div>
+    `;
+    modal.hidden = false;
+    document.getElementById("art-modal-rfq")?.addEventListener("click", () => {
+      modal.hidden = true;
+      activateRoute("/rfq", true);
+      const msgEl = document.getElementById("rfq-message");
+      if (msgEl && !msgEl.value.trim()) {
+        msgEl.value = `您好，我剛閱讀完專文「${art.title}」，想進一步索取免費樣品與報價，謝謝！`;
+      }
+    });
   }
 
   // ---------- Homepage Interactive Highlight Tabs ----------
