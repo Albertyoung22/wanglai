@@ -3244,6 +3244,45 @@ img {
   }
 }
 
+/* ==================== MINI 3D CG MASCOT SECTION GUIDES ==================== */
+.mascot-guide-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  border: 1.5px solid #cde6d6;
+  border-radius: 999px;
+  padding: 0.34rem 1.05rem 0.34rem 0.38rem;
+  margin-bottom: 0.85rem;
+  box-shadow: var(--shadow-sm);
+  max-width: 100%;
+}
+
+.mascot-guide-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  background: #ffffff;
+  flex-shrink: 0;
+  animation: mascotBob 4.2s ease-in-out infinite;
+}
+
+.mascot-guide-pill span {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--emerald-deep);
+  text-align: left;
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-guide-img {
+    animation: none !important;
+  }
+}
+
 .footer-orig-pill {
   background: rgba(234, 179, 8, 0.2);
   border: 1px solid rgba(253, 224, 71, 0.5);
