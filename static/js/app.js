@@ -899,6 +899,36 @@
     }
   });
 
+  // ---------- Lite YouTube Click-to-Play (Zero Page Overhead, Preserves Layout) ----------
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest(".yt-lite-trigger");
+    if (!trigger) return;
+    const ytId = trigger.dataset.ytId;
+    if (!ytId) return;
+
+    // Mute any unmuted HTML5 videos so audio never overlaps
+    document.querySelectorAll(".video-sound-toggle").forEach((otherBtn) => {
+      const otherVid = document.getElementById(otherBtn.dataset.videoTarget);
+      const otherIsHero = otherBtn.classList.contains("hero-video-sound-btn");
+      if (otherVid && !otherVid.muted) {
+        otherVid.muted = true;
+        otherBtn.classList.remove("is-unmuted");
+        otherBtn.innerHTML = otherIsHero
+          ? '<span class="sound-icon">🔇</span><span class="sound-label">開啟影片語音</span>'
+          : '<span class="sound-icon">🔇</span><span class="sound-label">語音</span>';
+      }
+    });
+
+    const iframe = document.createElement("iframe");
+    iframe.className = "yt-lite-iframe";
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
+    iframe.title = trigger.dataset.ytTitle || "Taiwan Wang Lai YouTube Video";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    iframe.loading = "lazy";
+    trigger.replaceWith(iframe);
+  });
+
   // ---------- Boot ----------
   setLanguage(state.lang);
   renderDistributedSections();

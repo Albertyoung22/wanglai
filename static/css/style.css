@@ -2963,6 +2963,183 @@ img {
   color: #ffffff !important;
 }
 
+.footer-yt-link {
+  color: #fca5a5;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-yt-pill {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(252, 165, 165, 0.45);
+  color: #fecaca !important;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.footer-yt-pill:hover {
+  background: #dc2626;
+  color: #ffffff !important;
+}
+
+/* ==================== LITE YOUTUBE TOPIC VIDEO STRIPS ==================== */
+.yt-strip {
+  margin-top: 1.6rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.yt-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.95rem;
+}
+
+.yt-strip-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--emerald-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.yt-channel-link {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #dc2626;
+  text-decoration: none;
+}
+
+.yt-channel-link:hover {
+  text-decoration: underline;
+}
+
+.yt-strip-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.yt-strip-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.yt-strip-grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.yt-lite-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yt-lite-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.yt-lite-trigger {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: #0f172a;
+  cursor: pointer;
+  overflow: hidden;
+  display: block;
+}
+
+.yt-lite-trigger img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, filter 0.25s ease;
+}
+
+.yt-lite-trigger:hover img {
+  transform: scale(1.04);
+  filter: brightness(0.88);
+}
+
+.yt-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.92);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.yt-play-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 8px 0 8px 14px;
+  border-color: transparent transparent transparent #ffffff;
+}
+
+.yt-lite-trigger:hover .yt-play-btn {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #ef4444;
+}
+
+.yt-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+}
+
+.yt-lite-iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  background: #000000;
+}
+
+.yt-lite-cap {
+  padding: 0.65rem 0.85rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .yt-strip-grid.cols-3,
+  .yt-strip-grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==================== NOODLES FLAVORS & 3Q INGREDIENT BENEFITS ==================== */
 .noodle-flavors-grid {
   display: grid;
