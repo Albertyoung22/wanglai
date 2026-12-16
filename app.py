@@ -303,12 +303,19 @@ def _resolve_lang() -> str:
 
 
 def _build_json_ld(path: str, lang: str) -> str:
+    site_base = Config.SITE_URL.rstrip("/")
     org = {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": COMPANY_INFO["name"][lang],
         "alternateName": "TAIWAN WANG LAI BIOTECH CO.,LTD.",
         "url": Config.SITE_URL,
+        "logo": f"{site_base}/static/images/cg/cg_avatar.png",
+        "sameAs": [
+            COMPANY_INFO["youtube_url"],
+            COMPANY_INFO["facebook_url"],
+            COMPANY_INFO["line_url"],
+        ],
         "email": COMPANY_INFO["email"],
         "telephone": f"+886-{COMPANY_INFO['phone'].lstrip('0')}",
         "taxID": COMPANY_INFO["tax_id"],
@@ -320,6 +327,30 @@ def _build_json_ld(path: str, lang: str) -> str:
         },
     }
     graph = [org]
+
+    if path == "/":
+        graph.extend([
+            {
+                "@context": "https://schema.org",
+                "@type": "VideoObject",
+                "name": "台灣旺萊 0% 膠紙吸管 20 秒實境對比（8小時堅挺・0% PFAS・八大認證）",
+                "description": "對比傳統螺旋紙吸管 30 分鐘軟爛與台灣旺萊 Bossway 專利單張熱壓無膠紙吸管 8 小時堅挺表現。",
+                "thumbnailUrl": f"{site_base}/static/images/cg/straw_contrast_poster.jpg",
+                "contentUrl": f"{site_base}/static/videos/wanglai_contrast_20s.mp4",
+                "uploadDate": "2026-12-16",
+                "duration": "PT20S",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "VideoObject",
+                "name": "BOSSWAY 專利無膠紙吸管成型機 3D CG 完整介紹",
+                "description": "單張原紙熱壓成型、0% 膠水、免烘乾 1200W 省電 75%，七大工站全自動製程與八大國際認證介紹。",
+                "thumbnailUrl": f"{site_base}/static/images/cg/cg_bossway_machine_full.jpg",
+                "contentUrl": f"{site_base}/static/videos/cg_bossway_machine_full.mp4",
+                "uploadDate": "2026-12-16",
+                "duration": "PT37S",
+            },
+        ])
 
     if path == "/products":
         graph.append({
@@ -472,6 +503,31 @@ def route_old_site(subpath: str = ""):
 # ---------------------------------------------------------------------------
 # Public API Endpoints (Health, TTS, AI Chat, RFQ Submit)
 # ---------------------------------------------------------------------------
+@app.route("/robots.txt")
+def robots_txt():
+    site_base = (request.url_root or Config.SITE_URL).rstrip("/")
+    body = f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: {site_base}/sitemap.xml\n"
+    return Response(body, mimetype="text/plain; charset=utf-8")
+
+
+@app.route("/sitemap.xml")
+def sitemap_xml():
+    site_base = (request.url_root or Config.SITE_URL).rstrip("/")
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    urls = []
+    for route_path in SPA_PAGES.keys():
+        loc = f"{site_base}{route_path if route_path != '/' else '/'}"
+        prio = "1.0" if route_path == "/" else "0.8"
+        urls.append(f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>{prio}</priority></url>")
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
+    return Response(xml, mimetype="application/xml; charset=utf-8")
+
+
 @app.route("/ping", methods=["GET", "HEAD"])
 def api_ping():
     return Response("pong", status=200, mimetype="text/plain")

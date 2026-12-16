@@ -821,9 +821,28 @@ def build_index_and_frontend():
     print("Built dist_nss/index.html and static/js/app_nss.js")
 
 
+def write_seo_files():
+    site_base = f"https://fapolu.com.tw{BASE_URL}"
+    robots = f"User-agent: *\nAllow: /\nDisallow: {BASE_URL}/admin.php\nDisallow: {BASE_URL}/api/\nSitemap: {site_base}/sitemap.xml\n"
+    (DIST_DIR / "robots.txt").write_text(robots, encoding="utf-8")
+    urls = []
+    for route_path in SPA_PAGES.keys():
+        loc = f"{site_base}{route_path if route_path != '/' else '/'}"
+        prio = "1.0" if route_path == "/" else "0.8"
+        urls.append(f"  <url><loc>{loc}</loc><changefreq>weekly</changefreq><priority>{prio}</priority></url>")
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
+    (DIST_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+
 def main():
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     write_htaccess()
+    write_seo_files()
     build_index_and_frontend()
     write_php_apis()
     write_admin_php()

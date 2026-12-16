@@ -133,7 +133,7 @@
           <div class="hero-metrics-bar">
             <div class="metric-item">
               <span class="metric-num">8h+</span>
-              <span class="metric-txt">無膠紙吸管耐浸泡實測</span>
+              <span class="metric-txt" data-i18n="stat_0_lbl">{{ ui.stat_0_lbl }}</span>
             </div>
             <div class="metric-item">
               <span class="metric-num" data-i18n="stat_1_val">{{ ui.stat_1_val }}</span>
@@ -260,9 +260,9 @@
         <div class="container">
           <div class="straw-spotlight-card">
             <div class="straw-spotlight-head">
-              <span class="pillar-tag">Bossway 專利單張熱壓技術 × 影音實測</span>
-              <h2 class="straw-spotlight-title">喝珍珠奶茶最怕紙吸管泡不到 30 分鐘就軟爛、滿口紙漿味？</h2>
-              <p class="straw-spotlight-lead">台灣旺萊生技（Taiwan Wang Lai Biotech）獨家 <strong>Bossway 專利單張熱壓技術</strong>，徹底顛覆您對紙吸管的印象！</p>
+              <span class="pillar-tag" data-i18n="spot_eyebrow">{{ ui.spot_eyebrow }}</span>
+              <h2 class="straw-spotlight-title" data-i18n="spot_title">{{ ui.spot_title }}</h2>
+              <p class="straw-spotlight-lead" data-i18n-html="spot_lead">{{ ui.spot_lead | safe }}</p>
             </div>
 
             <div class="straw-videos-grid">
@@ -285,8 +285,8 @@
                   </button>
                 </div>
                 <figcaption>
-                  <strong>告別傳統螺旋紙吸管 30 分鐘軟爛・換上旺萊 0% 膠紙吸管 8 小時依然堅挺</strong>
-                  <span>強化斜口輕鬆刺破封膜、珍珠暢快吸起，0% 膠水、0% PFAS 並通過八大國際認證。</span>
+                  <strong data-i18n="spot_vid_contrast_cap">{{ ui.spot_vid_contrast_cap }}</strong>
+                  <span data-i18n="spot_vid_contrast_sub">{{ ui.spot_vid_contrast_sub }}</span>
                 </figcaption>
               </figure>
 
@@ -309,8 +309,8 @@
                   </button>
                 </div>
                 <figcaption>
-                  <strong>12mm 珍奶強化斜口・從早喝到晚依然挺立</strong>
-                  <span>一戳即破封膜、珍珠不卡管，實測耐泡 8 小時以上不軟化、不散開。</span>
+                  <strong data-i18n="spot_vid_8h_cap">{{ ui.spot_vid_8h_cap }}</strong>
+                  <span data-i18n="spot_vid_8h_sub">{{ ui.spot_vid_8h_sub }}</span>
                 </figcaption>
               </figure>
 
@@ -333,8 +333,8 @@
                   </button>
                 </div>
                 <figcaption>
-                  <strong>0% 化學白膠・0% 塑膠淋膜・0% PFAS</strong>
-                  <span>通過 OK compost HOME、FLUSTIX 等國際環保認證，回歸大地不留半點負擔。</span>
+                  <strong data-i18n="spot_vid_compost_cap">{{ ui.spot_vid_compost_cap }}</strong>
+                  <span data-i18n="spot_vid_compost_sub">{{ ui.spot_vid_compost_sub }}</span>
                 </figcaption>
               </figure>
             </div>
@@ -379,11 +379,11 @@
 
             <div class="straw-spotlight-cta">
               <div class="straw-cta-text">
-                <strong>📩 連鎖餐飲採購、企業 ESG 減塑、海外代理與免費樣品實測申請</strong>
-                <span>歡迎直接線上提交詢價單，或加入台灣旺萊生技官方 LINE 由專人即時服務。</span>
+                <strong data-i18n="spot_cta_title">{{ ui.spot_cta_title }}</strong>
+                <span data-i18n="spot_cta_sub">{{ ui.spot_cta_sub }}</span>
               </div>
               <div class="straw-cta-buttons">
-                <a href="/rfq" class="btn btn-primary" data-spa-route="/rfq">📩 申請免費樣品 / 線上詢價</a>
+                <a href="/rfq" class="btn btn-primary" data-spa-route="/rfq" data-i18n="spot_cta_btn">{{ ui.spot_cta_btn }}</a>
                 <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="btn btn-line">
                   <svg class="line-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
                   官方 LINE {{ company.line_id }}
@@ -410,15 +410,15 @@
       <div class="section-block section-tinted">
         <div class="container">
           <div class="section-head">
-            <h2 class="section-title">核心專利數據與在地工藝亮點</h2>
-            <p class="section-sub">點選下方分頁，一次專注瀏覽一項實測對比與原站實拍</p>
+            <h2 class="section-title" data-i18n="hl_sec_title">{{ ui.hl_sec_title }}</h2>
+            <p class="section-sub" data-i18n="hl_sec_sub">{{ ui.hl_sec_sub }}</p>
           </div>
 
           <div class="highlight-tabs" id="home-highlight-tabs">
-            <button type="button" class="hl-tab active" data-hl="straw">🧋 紙吸管 8 小時實測</button>
-            <button type="button" class="hl-tab" data-hl="machine">⚙️ 1200W 成型機對比</button>
-            <button type="button" class="hl-tab" data-hl="noodles">🍜 關廟日曬麵 5 道工藝</button>
-            <button type="button" class="hl-tab" data-hl="vinegar">🍍 六大果醋 ＆ 醇化科技</button>
+            <button type="button" class="hl-tab active" data-hl="straw" data-i18n="hl_tab_straw">{{ ui.hl_tab_straw }}</button>
+            <button type="button" class="hl-tab" data-hl="machine" data-i18n="hl_tab_machine">{{ ui.hl_tab_machine }}</button>
+            <button type="button" class="hl-tab" data-hl="noodles" data-i18n="hl_tab_noodles">{{ ui.hl_tab_noodles }}</button>
+            <button type="button" class="hl-tab" data-hl="vinegar" data-i18n="hl_tab_vinegar">{{ ui.hl_tab_vinegar }}</button>
           </div>
 
           <div class="hl-stage">
@@ -426,7 +426,7 @@
               <div class="hl-panel-grid">
                 <div>
                   <span class="pillar-tag">Bossway 專利單張熱壓</span>
-                  <h3 class="hl-title">旺萊一體成型紙吸管 vs. 市售傳統紙吸管</h3>
+                  <h3 class="hl-title" data-i18n="hl_straw_title">{{ ui.hl_straw_title }}</h3>
                   <table class="compare-table">
                     <thead>
                       <tr><th>比較項目</th><th>傳統螺旋紙吸管</th><th class="win-col">旺萊專利紙吸管</th></tr>
@@ -447,8 +447,8 @@
 
               <div class="yt-strip">
                 <div class="yt-strip-head">
-                  <span class="yt-strip-title">▶ 官方 YouTube 紙吸管實拍測試</span>
-                  <a href="{{ company.youtube_url }}" target="_blank" rel="noopener" class="yt-channel-link">前往 @taiwanwanglai 頻道看更多 →</a>
+                  <span class="yt-strip-title" data-i18n="yt_strip_straw">{{ ui.yt_strip_straw }}</span>
+                  <a href="{{ company.youtube_url }}" target="_blank" rel="noopener" class="yt-channel-link" data-i18n="yt_more_link">{{ ui.yt_more_link }}</a>
                 </div>
                 <div class="yt-strip-grid cols-3">
                   <article class="yt-lite-card">
@@ -483,7 +483,7 @@
               <div class="hl-panel-grid">
                 <div>
                   <span class="pillar-tag">整廠輸出・全球專利授權</span>
-                  <h3 class="hl-title">1200W 超節能一體成型機 vs. 傳統 5000W 捲管機</h3>
+                  <h3 class="hl-title" data-i18n="hl_machine_title">{{ ui.hl_machine_title }}</h3>
                   <table class="compare-table">
                     <thead>
                       <tr><th>設備規格</th><th>傳統螺旋纏繞機</th><th class="win-col">旺萊專利成型機</th></tr>
@@ -523,8 +523,8 @@
 
               <div class="yt-strip">
                 <div class="yt-strip-head">
-                  <span class="yt-strip-title">▶ 官方 YouTube 成型機實機運轉影片</span>
-                  <a href="{{ company.youtube_url }}" target="_blank" rel="noopener" class="yt-channel-link">前往 @taiwanwanglai 頻道 →</a>
+                  <span class="yt-strip-title" data-i18n="yt_strip_machine">{{ ui.yt_strip_machine }}</span>
+                  <a href="{{ company.youtube_url }}" target="_blank" rel="noopener" class="yt-channel-link" data-i18n="yt_more_link">{{ ui.yt_more_link }}</a>
                 </div>
                 <div class="yt-strip-grid cols-3">
                   <article class="yt-lite-card">
@@ -564,7 +564,7 @@
               <div class="hl-panel-grid">
                 <div>
                   <span class="pillar-tag">日本蕎麥工藝 × 台南關廟日曬</span>
-                  <h3 class="hl-title">關廟日曬養生蕎麥麵・五道古法工藝</h3>
+                  <h3 class="hl-title" data-i18n="hl_noodles_title">{{ ui.hl_noodles_title }}</h3>
                   <p class="muted-text" style="margin-bottom:0.85rem;">遠赴日本汲取道地蕎麥製麵技藝，融合台南關廟傳統低溫自然日曬工法，賦予麵條濃郁香氣與彈牙口感，無油炸卻擁有拉麵般 Q 彈嚼勁。</p>
                   <ol class="craft-steps">
                     <li><strong>1. 手工揉麵</strong>：依當日溫濕度精準調配水份與攪拌時間，成就順滑不黏的麵筋彈性。</li>
@@ -628,8 +628,8 @@
 
               <div class="yt-strip">
                 <div class="yt-strip-head">
-                  <span class="yt-strip-title">▶ 官方 YouTube 關廟日曬麵製程與料理實拍</span>
-                  <a href="{{ company.youtube_url }}" target="_blank" rel="noopener" class="yt-channel-link">前往 @taiwanwanglai 頻道 →</a>
+                  <span class="yt-strip-title" data-i18n="yt_strip_noodles">{{ ui.yt_strip_noodles }}</span>
+                  <a href="{{ company.youtube_url }}" target="_blank" rel="noopener" class="yt-channel-link" data-i18n="yt_more_link">{{ ui.yt_more_link }}</a>
                 </div>
                 <div class="yt-strip-grid cols-3">
                   <article class="yt-lite-card">
@@ -664,7 +664,7 @@
               <div class="hl-panel-grid">
                 <div>
                   <span class="pillar-tag">24 個月陳釀生醋 × 物理醇化</span>
-                  <h3 class="hl-title">六大鮮果純釀果醋 ＆ Spinning Sufi 醇化科技</h3>
+                  <h3 class="hl-title" data-i18n="hl_vinegar_title">{{ ui.hl_vinegar_title }}</h3>
                   <p class="muted-text" style="margin-bottom:1rem;">嚴選台灣當季水果古法三階段發酵陳釀逾 24 個月；同時以澤爾多維奇旋轉動能原理柔化清酒與威士忌酒體。</p>
                   <div class="vinegar-flavors-grid">
                     <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_10_fruit-vinegar_1_Pineapple.png" data-lightbox-cap="24個月純釀鳳梨果醋">
@@ -701,8 +701,8 @@
 
               <div class="yt-strip">
                 <div class="yt-strip-head">
-                  <span class="yt-strip-title">▶ 官方 YouTube 純釀果醋實拍介紹</span>
-                  <a href="{{ company.youtube_url }}" target="_blank" rel="noopener" class="yt-channel-link">前往 @taiwanwanglai 頻道 →</a>
+                  <span class="yt-strip-title" data-i18n="yt_strip_vinegar">{{ ui.yt_strip_vinegar }}</span>
+                  <a href="{{ company.youtube_url }}" target="_blank" rel="noopener" class="yt-channel-link" data-i18n="yt_more_link">{{ ui.yt_more_link }}</a>
                 </div>
                 <div class="yt-strip-grid cols-2">
                   <article class="yt-lite-card">
@@ -1143,8 +1143,8 @@
 
           <div class="yt-strip" style="margin-top:2rem;">
             <div class="yt-strip-head">
-              <span class="yt-strip-title">▶ 官方 YouTube 海外參展現場實錄</span>
-              <a href="{{ company.youtube_url }}" target="_blank" rel="noopener" class="yt-channel-link">前往 @taiwanwanglai 頻道 →</a>
+              <span class="yt-strip-title" data-i18n="yt_strip_expo">{{ ui.yt_strip_expo }}</span>
+              <a href="{{ company.youtube_url }}" target="_blank" rel="noopener" class="yt-channel-link" data-i18n="yt_more_link">{{ ui.yt_more_link }}</a>
             </div>
             <div class="yt-strip-grid cols-2">
               <article class="yt-lite-card">
