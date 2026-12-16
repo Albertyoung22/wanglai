@@ -12,6 +12,7 @@ Includes:
 import asyncio
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -665,14 +666,11 @@ def build_index_and_frontend():
     html = html.replace('"/static/images/cg/', f'"{BASE_URL}/static/images/cg/')
     html = html.replace('"/static/images/original/', f'"{BASE_URL}/static/images/original/')
     html = html.replace('"/static/videos/', f'"{BASE_URL}/static/videos/')
-    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209k"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
-    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209j"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
-    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209i"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
-    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209h"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
-    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209g"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
-    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209d"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
-    html = html.replace(f'src="{BASE_URL}/static/js/app.js?v=20261209c"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
-    html = html.replace(f'src="{BASE_URL}/static/js/app.js"', f'src="{BASE_URL}/static/js/app_nss.js?v=20261209k"')
+    html = re.sub(
+        rf'src="{re.escape(BASE_URL)}/static/js/app\.js(?:\?v=[^"]*)?"',
+        lambda m: m.group(0).replace("/static/js/app.js", "/static/js/app_nss.js"),
+        html,
+    )
     html = html.replace('href="/admin"', f'href="{BASE_URL}/admin.php"')
     for r in ("/products", "/tools", "/certifications", "/gallery", "/about", "/rfq"):
         html = html.replace(f'href="{r}"', f'href="{BASE_URL}{r}"')
