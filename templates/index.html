@@ -29,7 +29,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand-logo" data-spa-route="/">
-        <img src="/static/images/cg/cg_avatar.png" alt="旺萊寶 Mascot" class="brand-mascot" />
+        <img src="/static/images/cg/cg_avatar.webp" alt="旺萊寶 Mascot" class="brand-mascot" />
         <div class="brand-text">
           <span class="brand-name" data-company-short>{{ company.short_name[lang] }}</span>
           <span class="brand-sub">TAIWAN WANG LAI BIOTECH</span>
@@ -94,7 +94,7 @@
                 id="hero-mascot-video"
                 class="hero-cinema-video"
                 src="/static/videos/hero_mascot.mp4"
-                poster="/static/images/cg/hero_mascot.png?v=20261209f"
+                poster="/static/images/cg/hero_mascot.webp?v=20261216d"
                 autoplay
                 loop
                 muted
@@ -163,13 +163,13 @@
               <div class="pillar-img-wrap">
                 <video
                   id="pillar-straw-video"
-                  src="/static/videos/cg_straw_8h.mp4"
-                  poster="/static/images/cg/cg_paper_straw.png"
-                  autoplay
+                  class="lazy-video"
+                  data-src="/static/videos/cg_straw_8h.mp4"
+                  poster="/static/images/cg/cg_paper_straw.webp"
                   loop
                   muted
                   playsinline
-                  preload="metadata"
+                  preload="none"
                 ></video>
                 <button type="button" class="pillar-video-sound-btn video-sound-toggle" data-video-target="pillar-straw-video" aria-label="切換無膠紙吸管影片語音" title="點擊開啟無膠紙吸管 8 小時實測語音介紹">
                   <span class="sound-icon">🔇</span>
@@ -186,13 +186,13 @@
               <div class="pillar-img-wrap">
                 <video
                   id="pillar-machine-video"
-                  src="/static/videos/cg_machine.mp4"
-                  poster="/static/images/cg/cg_machine.png"
-                  autoplay
+                  class="lazy-video"
+                  data-src="/static/videos/cg_machine.mp4"
+                  poster="/static/images/cg/cg_machine.webp"
                   loop
                   muted
                   playsinline
-                  preload="metadata"
+                  preload="none"
                 ></video>
                 <button type="button" class="pillar-video-sound-btn video-sound-toggle" data-video-target="pillar-machine-video" aria-label="切換成型機影片語音" title="點擊開啟 1200W 成型機語音介紹">
                   <span class="sound-icon">🔇</span>
@@ -209,13 +209,13 @@
               <div class="pillar-img-wrap">
                 <video
                   id="pillar-noodles-video"
-                  src="/static/videos/cg_noodles.mp4"
+                  class="lazy-video"
+                  data-src="/static/videos/cg_noodles.mp4"
                   poster="/static/images/cg/cg_noodles_vinegar.svg"
-                  autoplay
                   loop
                   muted
                   playsinline
-                  preload="metadata"
+                  preload="none"
                 ></video>
                 <button type="button" class="pillar-video-sound-btn video-sound-toggle" data-video-target="pillar-noodles-video" aria-label="切換日曬麵影片語音" title="點擊開啟關廟日曬麵語音介紹">
                   <span class="sound-icon">🔇</span>
@@ -232,13 +232,13 @@
               <div class="pillar-img-wrap">
                 <video
                   id="pillar-aging-video"
-                  src="/static/videos/cg_sake_aging.mp4"
+                  class="lazy-video"
+                  data-src="/static/videos/cg_sake_aging.mp4"
                   poster="/static/images/cg/cg_sake_aging.svg"
-                  autoplay
                   loop
                   muted
                   playsinline
-                  preload="metadata"
+                  preload="none"
                 ></video>
                 <button type="button" class="pillar-video-sound-btn video-sound-toggle" data-video-target="pillar-aging-video" aria-label="切換醇化科技影片語音" title="點擊開啟醇化科技與果醋語音介紹">
                   <span class="sound-icon">🔇</span>
@@ -270,13 +270,13 @@
                 <div class="straw-video-wrap">
                   <video
                     id="spotlight-contrast-video"
-                    src="/static/videos/wanglai_contrast_20s.mp4"
+                    class="lazy-video"
+                    data-src="/static/videos/wanglai_contrast_20s.mp4"
                     poster="/static/images/cg/straw_contrast_poster.jpg"
-                    autoplay
                     loop
                     muted
                     playsinline
-                    preload="metadata"
+                    preload="none"
                   ></video>
                   <span class="straw-video-badge contrast">⚡ 20 秒實境對比：傳統紙吸管 vs. 旺萊 0% 膠紙吸管</span>
                   <button type="button" class="hero-video-sound-btn video-sound-toggle" data-video-target="spotlight-contrast-video" aria-label="切換20秒實境對比影片語音" title="點擊開啟 20 秒實境對比影片語音">
@@ -294,13 +294,13 @@
                 <div class="straw-video-wrap">
                   <video
                     id="spotlight-8h-video"
-                    src="/static/videos/cg_straw_8h.mp4"
-                    poster="/static/images/cg/cg_paper_straw.png"
-                    autoplay
+                    class="lazy-video"
+                    data-src="/static/videos/cg_straw_8h.mp4"
+                    poster="/static/images/cg/cg_paper_straw.webp"
                     loop
                     muted
                     playsinline
-                    preload="metadata"
+                    preload="none"
                   ></video>
                   <span class="straw-video-badge">🧋 09:00–17:00 實測耐泡 8 小時+</span>
                   <button type="button" class="hero-video-sound-btn video-sound-toggle" data-video-target="spotlight-8h-video" aria-label="切換8小時耐泡實測影片語音" title="點擊開啟 8 小時耐泡實測語音">
@@ -318,13 +318,13 @@
                 <div class="straw-video-wrap">
                   <video
                     id="spotlight-compost-video"
-                    src="/static/videos/cg_straw_compost.mp4"
-                    poster="/static/images/cg/cg_certifications.png"
-                    autoplay
+                    class="lazy-video"
+                    data-src="/static/videos/cg_straw_compost.mp4"
+                    poster="/static/images/cg/cg_certifications.webp"
                     loop
                     muted
                     playsinline
-                    preload="metadata"
+                    preload="none"
                   ></video>
                   <span class="straw-video-badge eco">🌱 100% 家庭堆肥分解</span>
                   <button type="button" class="hero-video-sound-btn video-sound-toggle" data-video-target="spotlight-compost-video" aria-label="切換家庭堆肥分解影片語音" title="點擊開啟環保分解語音介紹">
@@ -500,13 +500,13 @@
                   <div class="straw-video-wrap" style="border-radius:18px;box-shadow:var(--shadow-sm);">
                     <video
                       id="hl-machine-real3d-video"
-                      src="/static/videos/cg_machine_real3d.mp4"
-                      poster="/static/images/cg/cg_machine_3d_wide.png"
-                      autoplay
+                      class="lazy-video"
+                      data-src="/static/videos/cg_machine_real3d.mp4"
+                      poster="/static/images/cg/cg_machine_3d_wide.webp"
                       loop
                       muted
                       playsinline
-                      preload="metadata"
+                      preload="none"
                     ></video>
                     <span class="straw-video-badge">🎬 實機 1:1 3D CG 動畫</span>
                     <button type="button" class="hero-video-sound-btn video-sound-toggle" data-video-target="hl-machine-real3d-video" aria-label="切換3D成型機動畫語音" title="點擊開啟 1200W 實機 3D CG 語音介紹">
@@ -735,13 +735,13 @@
             <div class="cert-banner-art">
               <video
                 id="home-cert-video"
-                src="/static/videos/cg_certifications.mp4"
-                poster="/static/images/cg/cg_certifications.png"
-                autoplay
+                class="lazy-video"
+                data-src="/static/videos/cg_certifications.mp4"
+                poster="/static/images/cg/cg_certifications.webp"
                 loop
                 muted
                 playsinline
-                preload="metadata"
+                preload="none"
               ></video>
               <button type="button" class="pillar-video-sound-btn video-sound-toggle" data-video-target="home-cert-video" aria-label="切換國際認證影片語音" title="點擊開啟國際認證語音介紹">
                 <span class="sound-icon">🔇</span>
@@ -927,13 +927,13 @@
           <div class="certs-hero-cg">
             <video
               id="page-cert-video"
-              src="/static/videos/cg_certifications.mp4"
-              poster="/static/images/cg/cg_certifications.png"
-              autoplay
+              class="lazy-video"
+              data-src="/static/videos/cg_certifications.mp4"
+              poster="/static/images/cg/cg_certifications.webp"
               loop
               muted
               playsinline
-              preload="auto"
+              preload="none"
             ></video>
             <button type="button" class="hero-video-sound-btn video-sound-toggle" data-video-target="page-cert-video" aria-label="切換國際認證影片語音" title="點擊開啟國際認證語音介紹">
               <span class="sound-icon">🔇</span>
@@ -1288,7 +1288,7 @@
     </a>
 
     <button type="button" class="ai-fab" id="ai-fab" aria-label="Open AI Assistant">
-      <img src="/static/images/cg/cg_avatar.png" alt="旺萊寶 AI Assistant" class="ai-fab-img" />
+      <img src="/static/images/cg/cg_avatar.webp" alt="旺萊寶 AI Assistant" class="ai-fab-img" />
       <span class="ai-fab-pulse"></span>
     </button>
   </div>
@@ -1301,7 +1301,7 @@
     <div class="container footer-grid">
       <div>
         <div class="footer-brand">
-          <img src="/static/images/cg/cg_avatar.png" alt="Wang Lai" class="footer-avatar" />
+          <img src="/static/images/cg/cg_avatar.webp" alt="Wang Lai" class="footer-avatar" />
           <div>
             <strong data-company-full>{{ company.name[lang] }}</strong>
             <div class="footer-en">TAIWAN WANG LAI BIOTECH CO., LTD.</div>
@@ -1332,6 +1332,6 @@
   <audio id="tts-audio-player" preload="none"></audio>
 
   <script id="bootstrap-data" type="application/json">{{ bootstrap_json | safe }}</script>
-  <script src="/static/js/app.js?v=20261216c"></script>
+  <script src="/static/js/app.js?v=20261216d"></script>
 </body>
 </html>

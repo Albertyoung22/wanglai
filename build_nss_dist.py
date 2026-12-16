@@ -71,13 +71,20 @@ RewriteCond %{{REQUEST_FILENAME}} !-f
 RewriteCond %{{REQUEST_FILENAME}} !-d
 RewriteRule ^(products|tools|certifications|gallery|about|rfq)/?$ index.html [L,QSA]
 
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType text/html "access plus 0 seconds"
-    ExpiresByType text/css "access plus 7 days"
-    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
     ExpiresByType image/png "access plus 30 days"
     ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType video/mp4 "access plus 30 days"
     ExpiresByType audio/mpeg "access plus 30 days"
 </IfModule>
 """
@@ -661,6 +668,7 @@ def build_index_and_frontend():
     # Prefix all asset and route paths with /wanglai
     html = html.replace('href="/static/', f'href="{BASE_URL}/static/')
     html = html.replace('src="/static/', f'src="{BASE_URL}/static/')
+    html = html.replace('data-src="/static/', f'data-src="{BASE_URL}/static/')
     html = html.replace('poster="/static/', f'poster="{BASE_URL}/static/')
     html = html.replace('data-lightbox-src="/static/', f'data-lightbox-src="{BASE_URL}/static/')
     html = html.replace('"/static/images/cg/', f'"{BASE_URL}/static/images/cg/')

@@ -10,6 +10,7 @@ Enterprise Official Website & Smart RFQ Management Platform
 - Cloud Persistence: GitHub `cloud-backup` auto-backup ([skip ci]) & startup auto-restore + PostgreSQL + Google Sheets
 - /api/health & background Keep-Alive worker
 """
+import gzip
 import hashlib
 import hmac
 import json
@@ -62,6 +63,35 @@ from services.tts_service import get_or_create_tts_audio
 
 app = Flask(__name__)
 app.config.from_object(Config)
+
+_GZIP_MIME_PREFIXES = ("text/", "application/javascript", "application/json", "image/svg+xml")
+
+
+@app.after_request
+def _optimize_http_response(response: Response) -> Response:
+    # Long-term browser caching for static assets (CSS/JS use ?v= cache busting)
+    if request.path.startswith("/static/") and response.status_code == 200:
+        response.headers["Cache-Control"] = "public, max-age=2592000"
+
+    # On-the-fly Gzip compression for text/JSON/CSS/JS payloads > 1 KB
+    if (
+        response.status_code == 200
+        and not response.direct_passthrough
+        and "Content-Encoding" not in response.headers
+        and "gzip" in request.headers.get("Accept-Encoding", "").lower()
+    ):
+        ct = response.content_type or ""
+        if any(ct.startswith(p) for p in _GZIP_MIME_PREFIXES):
+            data = response.get_data()
+            if len(data) > 1024:
+                compressed = gzip.compress(data, compresslevel=6)
+                response.set_data(compressed)
+                response.headers["Content-Encoding"] = "gzip"
+                response.headers["Content-Length"] = str(len(compressed))
+                vary = response.headers.get("Vary", "")
+                if "Accept-Encoding" not in vary:
+                    response.headers["Vary"] = f"{vary}, Accept-Encoding".strip(", ")
+    return response
 
 # ---------------------------------------------------------------------------
 # Startup Cloud Restore & Background Keep-Alive

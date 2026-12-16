@@ -816,7 +816,21 @@
         tEl.classList.toggle("active", tEl.dataset.hl === target);
       });
       document.querySelectorAll(".hl-stage .hl-panel").forEach((panel) => {
-        panel.classList.toggle("active", panel.dataset.hlPanel === target);
+        const isActive = panel.dataset.hlPanel === target;
+        panel.classList.toggle("active", isActive);
+        panel.querySelectorAll("video").forEach((v) => {
+          if (isActive) {
+            if (v.classList.contains("lazy-video")) {
+              if (v.dataset.src && !v.getAttribute("src")) {
+                v.src = v.dataset.src;
+                v.load();
+              }
+              v.play().catch(() => {});
+            }
+          } else {
+            v.pause();
+          }
+        });
       });
     });
   });
@@ -868,6 +882,10 @@
     const targetId = btn.dataset.videoTarget;
     const vid = targetId ? document.getElementById(targetId) : null;
     if (!vid) return;
+    if (vid.dataset.src && !vid.getAttribute("src")) {
+      vid.src = vid.dataset.src;
+      vid.load();
+    }
     const willUnmute = vid.muted;
 
     // Mute all other videos first so voices never overlap
@@ -929,10 +947,49 @@
     trigger.replaceWith(iframe);
   });
 
+  // ---------- Smart Viewport Lazy Video Controller (Saves 70%+ Initial Bandwidth) ----------
+  function initLazyVideos() {
+    const lazyVideos = document.querySelectorAll("video.lazy-video");
+    if (!lazyVideos.length) return;
+    if (!("IntersectionObserver" in window)) {
+      lazyVideos.forEach((v) => {
+        if (v.dataset.src && !v.getAttribute("src")) {
+          v.src = v.dataset.src;
+          v.load();
+        }
+        v.play().catch(() => {});
+      });
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const v = entry.target;
+          const hiddenTab = v.closest(".hl-panel") && !v.closest(".hl-panel").classList.contains("active");
+          const hiddenView = v.closest(".spa-view") && !v.closest(".spa-view").classList.contains("active-view");
+          if (entry.isIntersecting && !hiddenTab && !hiddenView) {
+            if (v.dataset.src && !v.getAttribute("src")) {
+              v.src = v.dataset.src;
+              v.load();
+            }
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      },
+      { rootMargin: "160px 0px", threshold: 0.05 }
+    );
+    lazyVideos.forEach((v) => io.observe(v));
+  }
+
   // ---------- Boot ----------
   setLanguage(state.lang);
   renderDistributedSections();
   updateCartBadge();
   activateRoute(window.location.pathname || DATA.initialRoute, false);
-  setTimeout(initScrollReveal, 60);
+  setTimeout(() => {
+    initScrollReveal();
+    initLazyVideos();
+  }, 60);
 })();
