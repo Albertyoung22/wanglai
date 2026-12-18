@@ -423,6 +423,7 @@ def _render_spa_page(route_path: str):
         cdn = Config.MEDIA_CDN_BASE
         html = html.replace('"/static/videos/', f'"{cdn}/static/videos/')
         html = html.replace('"/static/images/original/', f'"{cdn}/static/images/original/')
+        html = html.replace('"/static/images/cg/', f'"{cdn}/static/images/cg/')
     return html
 
 
