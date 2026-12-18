@@ -43,5 +43,12 @@ class Config:
     )
     KEEP_ALIVE_INTERVAL = int(os.environ.get("KEEP_ALIVE_INTERVAL", "480"))  # 8 min (< Render 15 min idle timeout)
 
+    # Free Global CDN offload for heavy static media (videos + original photos) on Render
+    # Saves ~99% of Render's 5 GB monthly outbound bandwidth quota automatically!
+    MEDIA_CDN_BASE = os.environ.get(
+        "MEDIA_CDN_BASE",
+        "https://cdn.jsdelivr.net/gh/Albertyoung22/wanglai@main" if os.environ.get("RENDER") else "",
+    ).rstrip("/")
+
     # Site canonical URL
     SITE_URL = os.environ.get("SITE_URL", "https://www.tw0909.com").rstrip("/")

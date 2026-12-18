@@ -403,7 +403,7 @@ def _render_spa_page(route_path: str):
         "routes": SPA_PAGES,
         "originalArchive": ORIGINAL_ARCHIVE,
     }
-    return render_template(
+    html = render_template(
         "index.html",
         lang=lang,
         page_title=meta["title"][lang],
@@ -419,6 +419,11 @@ def _render_spa_page(route_path: str):
         initial_section=meta["section"],
         bootstrap_json=json.dumps(bootstrap_data, ensure_ascii=False),
     )
+    if Config.MEDIA_CDN_BASE:
+        cdn = Config.MEDIA_CDN_BASE
+        html = html.replace('"/static/videos/', f'"{cdn}/static/videos/')
+        html = html.replace('"/static/images/original/', f'"{cdn}/static/images/original/')
+    return html
 
 
 @app.route("/")
