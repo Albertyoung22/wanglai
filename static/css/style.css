@@ -3283,6 +3283,122 @@ img {
   }
 }
 
+/* ==================== 2D PHYSICS BOBA ENDURANCE LAB ==================== */
+.boba-physics-lab {
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
+  border: 1.5px solid #cde6d6;
+  border-radius: 22px;
+  padding: 1.45rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.boba-lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.boba-lab-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--emerald-deep);
+  margin: 0.35rem 0 0.25rem;
+}
+
+.boba-lab-sub {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  max-width: 600px;
+}
+
+.boba-lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.boba-canvas-wrap {
+  background: radial-gradient(circle at 50% 25%, #fffdf7 0%, #f1f7f3 100%);
+  border: 1px solid #d7eadf;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.boba-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+#boba-physics-canvas {
+  width: 100%;
+  height: 340px;
+  display: block;
+}
+
+.boba-status-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+}
+
+.boba-badge {
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.boba-badge.neutral { background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
+.boba-badge.warn { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.boba-badge.bad { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.boba-badge.good { background: #dcfce7; color: #0f3d2e; border-color: #86efac; }
+
+.boba-slider-box {
+  background: #ffffff;
+  border: 1px solid #dce7e0;
+  border-radius: 14px;
+  padding: 0.85rem 1.05rem;
+}
+
+.boba-slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.45rem;
+}
+
+.boba-slider-label strong {
+  font-size: 1.08rem;
+  color: var(--emerald-deep);
+}
+
+.boba-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 720px) {
+  .boba-physics-lab { padding: 1.1rem 0.95rem; }
+  #boba-physics-canvas { height: 310px; }
+  .boba-status-row { grid-template-columns: 1fr; }
+  .boba-slider-ticks span:nth-child(3),
+  .boba-slider-ticks span:nth-child(4) { display: none; }
+}
+
 .footer-orig-pill {
   background: rgba(234, 179, 8, 0.2);
   border: 1px solid rgba(253, 224, 71, 0.5);

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261217a" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261219a" />
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">{{ json_ld | safe }}</script>
@@ -381,6 +381,45 @@
                 <div>
                   <strong>全規格供應</strong>
                   <p>6mm（咖啡／果汁）、8mm（手搖茶飲／冰沙）、12mm（珍珠奶茶），支援 18cm / 21cm 與平口／斜口客製</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive 2D Physics Engine: 0-8h Boba Straw Endurance Lab -->
+            <div class="boba-physics-lab" id="boba-physics-lab">
+              <div class="boba-lab-head">
+                <div>
+                  <span class="pillar-tag">⚡ 互動物理引擎實測</span>
+                  <h3 class="boba-lab-title">動手實測：0 → 8 小時珍奶耐泡對比模擬器</h3>
+                  <p class="boba-lab-sub">拉動下方時間軸、點擊「一鍵戳膜」，或直接用滑鼠／手指在杯中攪動珍珠與冰塊，親眼見證耐泡 8 小時差距！</p>
+                </div>
+                <div class="boba-lab-actions">
+                  <button type="button" class="btn btn-sm btn-soft" id="btn-boba-pierce">💥 一鍵戳膜實測</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="btn-boba-autoplay">▶ 自動快轉 0 → 8 小時</button>
+                </div>
+              </div>
+
+              <div class="boba-canvas-wrap">
+                <canvas id="boba-physics-canvas" aria-label="0 到 8 小時珍奶紙吸管耐泡物理對比模擬"></canvas>
+              </div>
+
+              <div class="boba-status-row">
+                <div class="boba-badge neutral" id="boba-status-left">傳統紙吸管：剛插入（尚稱正常）</div>
+                <div class="boba-badge good" id="boba-status-right">旺萊無膠紙吸管：✅ 一戳即破封膜・硬挺順吸</div>
+              </div>
+
+              <div class="boba-slider-box">
+                <div class="boba-slider-label">
+                  <span>⏱️ 模擬浸泡時間：</span>
+                  <strong id="boba-hours-val">0.0 小時</strong>
+                </div>
+                <input type="range" id="boba-hours-slider" class="range-slider" min="0" max="8" step="0.1" value="0" aria-label="浸泡小時數" />
+                <div class="boba-slider-ticks">
+                  <span>0h 剛戳膜</span>
+                  <span>0.5h（傳統開始軟化）</span>
+                  <span>2h</span>
+                  <span>5h</span>
+                  <span>8h（旺萊依然硬挺）</span>
                 </div>
               </div>
             </div>
@@ -1379,5 +1418,6 @@
 
   <script id="bootstrap-data" type="application/json">{{ bootstrap_json | safe }}</script>
   <script src="/static/js/app.js?v=20261216f"></script>
+  <script src="/static/js/boba_physics.js?v=20261219a" defer></script>
 </body>
 </html>

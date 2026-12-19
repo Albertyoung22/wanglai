@@ -818,6 +818,9 @@ def build_index_and_frontend():
     app_js = app_js.replace(old_chat, new_chat)
 
     (DIST_DIR / "static" / "js" / "app_nss.js").write_text(app_js, encoding="utf-8")
+    boba_src = BASE_DIR / "static" / "js" / "boba_physics.js"
+    if boba_src.exists():
+        shutil.copy2(boba_src, DIST_DIR / "static" / "js" / "boba_physics.js")
     print("Built dist_nss/index.html and static/js/app_nss.js")
 
 
