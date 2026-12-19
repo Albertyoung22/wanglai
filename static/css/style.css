@@ -3398,6 +3398,54 @@ img {
   .boba-slider-ticks span:nth-child(4) { display: none; }
 }
 
+/* ==================== 2D PHYSICS ESG FALLING-STACK WALL ==================== */
+.esg-physics-box {
+  margin: 1.15rem 0 1.25rem;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f8fcf9 0%, #eff8f2 100%);
+  border: 1.5px solid #cde6d6;
+}
+
+.esg-physics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--emerald-deep);
+}
+
+.esg-canvas-wrap {
+  background: #ffffff;
+  border: 1px solid #d5e8dc;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.esg-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+#esg-physics-canvas {
+  width: 100%;
+  height: 220px;
+  display: block;
+}
+
+.esg-physics-caption {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  text-align: center;
+  font-weight: 600;
+}
+
 .footer-orig-pill {
   background: rgba(234, 179, 8, 0.2);
   border: 1px solid rgba(253, 224, 71, 0.5);

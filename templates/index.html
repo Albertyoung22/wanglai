@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261219b" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261219c" />
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">{{ json_ld | safe }}</script>
@@ -947,6 +947,18 @@
                 </div>
               </div>
 
+              <!-- 2D Physics ESG Falling-Stack Wall -->
+              <div class="esg-physics-box">
+                <div class="esg-physics-head">
+                  <span>🌱 ESG 減塑實體掉落堆疊牆（拖曳左側數量拉桿即時掉落！）</span>
+                  <button type="button" class="btn btn-sm btn-soft" id="btn-esg-shake">🎉 搖晃堆疊</button>
+                </div>
+                <div class="esg-canvas-wrap">
+                  <canvas id="esg-physics-canvas" aria-label="ESG 減塑實體掉落堆疊物理模擬"></canvas>
+                </div>
+                <div class="esg-physics-caption" id="esg-physics-caption">拉動訂購數量，感受減塑能量球累積的真實份量！</div>
+              </div>
+
               <button type="button" class="btn btn-primary btn-block" id="btn-apply-calc" data-i18n="calc_btn_apply">
                 {{ ui.calc_btn_apply }}
               </button>
@@ -1419,5 +1431,6 @@
   <script id="bootstrap-data" type="application/json">{{ bootstrap_json | safe }}</script>
   <script src="/static/js/app.js?v=20261216f"></script>
   <script src="/static/js/boba_physics.js?v=20261219a" defer></script>
+  <script src="/static/js/esg_physics.js?v=20261219c" defer></script>
 </body>
 </html>
