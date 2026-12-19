@@ -2626,8 +2626,8 @@ img {
 
 .straw-videos-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
   margin-bottom: 1.85rem;
 }
 
@@ -2642,13 +2642,12 @@ img {
 }
 
 .straw-video-card.featured {
-  grid-column: 1 / -1;
   border: 1.5px solid #9fd4b5;
   box-shadow: var(--shadow-md);
 }
 
 .straw-video-card.featured figcaption strong {
-  font-size: 1.08rem;
+  font-size: 0.98rem;
 }
 
 .straw-video-wrap {
