@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261219c" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261219d" />
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">{{ json_ld | safe }}</script>
@@ -572,6 +572,23 @@
                 </div>
               </div>
 
+              <!-- #5 Interactive 3D Straw 360° & 1200W Packing Physics Lab -->
+              <div class="physics-lab-card">
+                <div class="physics-lab-head">
+                  <div>
+                    <strong>⚙️ 互動 3D 結構檢視 × 1200W 出料裝箱物理模擬</strong>
+                    <span id="m3d-counter">🖱️ 拖曳上方吸管可 360° 旋轉檢視無接縫結構</span>
+                  </div>
+                  <div class="physics-lab-btns">
+                    <button type="button" class="btn btn-sm btn-primary" id="btn-m3d-straw">🔄 360° 3D 吸管結構</button>
+                    <button type="button" class="btn btn-sm btn-soft" id="btn-m3d-pack">📦 1200W 高速出料裝箱</button>
+                  </div>
+                </div>
+                <div class="physics-canvas-frame">
+                  <canvas id="machine-3d-canvas" aria-label="360度 3D 紙吸管與 1200W 成型機出料裝箱物理模擬"></canvas>
+                </div>
+              </div>
+
               <div class="yt-strip">
                 <div class="yt-strip-head">
                   <span class="yt-strip-title" data-i18n="yt_strip_machine">{{ ui.yt_strip_machine }}</span>
@@ -746,6 +763,35 @@
                   <div style="text-align:center;">
                     <img src="/static/images/original/liquid-aging-device_01_Pre-and-Post-Treatment-Data-Comparison-s.png" alt="Spinning Sufi Lab Data" data-lightbox-src="/static/images/original/liquid-aging-device_01_Pre-and-Post-Treatment-Data-Comparison-s.png" data-lightbox-cap="Spinning Sufi 液體醇化裝置實驗數據前後對比報告" loading="lazy" />
                     <p class="hl-img-hint">🔍 實驗室數據前後對比圖</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- #3A 6-Fruit Bouncing Jar + #4 Spinning Sufi Vortex Particle Field -->
+              <div class="dual-physics-grid">
+                <div class="physics-lab-card">
+                  <div class="physics-lab-head">
+                    <div>
+                      <strong>🍍 六大鮮果果醋・可撥動彈跳球</strong>
+                      <span>滑鼠撥動或搖一搖手機，點擊任一鮮果球立即展開大圖！</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-soft" id="btn-vinegar-shake">🎉 搖一搖</button>
+                  </div>
+                  <div class="physics-canvas-frame">
+                    <canvas id="vinegar-balls-canvas" aria-label="六大鮮果果醋物理彈跳球互動"></canvas>
+                  </div>
+                </div>
+
+                <div class="physics-lab-card dark-sufi">
+                  <div class="physics-lab-head">
+                    <div>
+                      <strong>🌀 Spinning Sufi 旋轉蘇菲・物理漩渦粒子場</strong>
+                      <span id="sufi-vortex-status">✨ 醇化中：澤爾多維奇旋轉動能場引導分子圓潤有序排列</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-gold" id="btn-sufi-toggle">🔀 切換觀看：未醇化</button>
+                  </div>
+                  <div class="physics-canvas-frame dark-frame">
+                    <canvas id="sufi-vortex-canvas" aria-label="Spinning Sufi 旋轉蘇菲物理漩渦粒子場模擬"></canvas>
                   </div>
                 </div>
               </div>
@@ -1015,6 +1061,22 @@
               <span class="sound-label">開啟影片語音</span>
             </button>
           </div>
+
+          <!-- #3B 8 Global Certifications Interactive Bouncing Jar -->
+          <div class="physics-lab-card" style="margin-bottom:1.6rem;">
+            <div class="physics-lab-head">
+              <div>
+                <strong>🏆 八大國際權威認證・互動物理彈跳球</strong>
+                <span>滑鼠撥動或搖一搖手機，點擊任一認證徽章立即查看說明！</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-soft" id="btn-certs-shake">🎉 搖一搖徽章</button>
+            </div>
+            <div class="physics-canvas-frame">
+              <canvas id="certs-balls-canvas" aria-label="八大國際認證物理彈跳球互動"></canvas>
+            </div>
+            <div class="certs-balls-info" id="certs-balls-info">👆 點擊上方任一國際認證球，立即查看詳細認證亮點！</div>
+          </div>
+
           <div class="certs-grid" id="certs-grid"></div>
 
           <!-- Real Patent & Certification Scans -->
@@ -1432,5 +1494,6 @@
   <script src="/static/js/app.js?v=20261216f"></script>
   <script src="/static/js/boba_physics.js?v=20261219a" defer></script>
   <script src="/static/js/esg_physics.js?v=20261219c" defer></script>
+  <script src="/static/js/interactive_labs.js?v=20261219d" defer></script>
 </body>
 </html>
