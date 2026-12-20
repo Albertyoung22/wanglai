@@ -16,6 +16,7 @@ VOICE_MAP = {
     "en": "en-US-AriaNeural",
     "ja": "ja-JP-NanamiNeural",
     "ko": "ko-KR-SunHiNeural",
+    "vi": "vi-VN-HoaiMyNeural",
 }
 
 

@@ -66,7 +66,15 @@
     const totalKg = (qty * gramPerStraw) / 1000;
     const kgPerBall = totalKg / count;
     if (captionEl) {
-      captionEl.textContent = `目前累積 ${count} 顆減塑能量球（每顆 ≈ 減少 ${kgPerBall.toFixed(1)} kg 塑膠垃圾）· 滑鼠可撥動推疊！`;
+      const lang = document.documentElement.lang || "zh-TW";
+      const msgs = {
+        "zh-TW": `目前累積 ${count} 顆減塑能量球（每顆 ≈ 減少 ${kgPerBall.toFixed(1)} kg 塑膠垃圾）· 滑鼠可撥動推疊！`,
+        en: `${count} eco-impact orbs stacked (~${kgPerBall.toFixed(1)} kg plastic avoided each) · Flick or shake!`,
+        ja: `${count} 個の脱プラボールが積載中（1個あたり約 ${kgPerBall.toFixed(1)} kg 削減）· マウスで動かせます！`,
+        ko: `현재 ${count}개의 친환경 볼 적재 (개당 약 ${kgPerBall.toFixed(1)} kg 플라스틱 절감) · 마우스로 밀어보세요!`,
+        vi: `Đang tích lũy ${count} bóng năng lượng xanh (mỗi bóng ≈ giảm ${kgPerBall.toFixed(1)} kg rác nhựa) · Kéo chuột để tương tác!`,
+      };
+      captionEl.textContent = msgs[lang] || msgs["zh-TW"];
     }
 
     while (sim.bodies.length < sim.targetCount) {
@@ -234,6 +242,7 @@
   qtyInput?.addEventListener("input", syncFromCalculator);
   diaSelect?.addEventListener("change", syncFromCalculator);
   btnShake?.addEventListener("click", shakeStack);
+  window.addEventListener("wanglai:langchange", syncFromCalculator);
 
   // Also resize & trigger fresh drop when user navigates to /tools SPA view
   if ("IntersectionObserver" in window) {

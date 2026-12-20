@@ -798,7 +798,29 @@
           "h": "三、實測結果與採購建議",
           "p": "經實測，旺萊一體成型無膠紙吸管浸泡冷熱飲逾 8 小時仍保持挺立、不散開，且室溫可保存長達 2 年，是連鎖手搖飲與飯店餐飲升級永續包材的首選。"
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "category": "Manufacturing",
+          "title": "Glue-Free Paper Straw Process: 5-Step Single-Sheet Thermo-Compression vs. Spiral Winding",
+          "excerpt": "How Bossway's patented single-sheet process achieves 0% chemical adhesive, 8+ hour durability, and zero paper taste."
+        },
+        "ja": {
+          "category": "製法技術",
+          "title": "無接着紙ストロー製造工程の完全解説：単紙熱圧5ステップ vs 従来の螺旋巻",
+          "excerpt": "Bossway特許の単紙一体成形で接着剤0%・8時間耐久・無臭を実現する秘密。"
+        },
+        "ko": {
+          "category": "제조 공정",
+          "title": "무접착 종이빨대 제조 공정 완전 분석: 단일 원지 열압착 5단계 vs 기존 나선권취",
+          "excerpt": "Bossway 특허 기술로 접착제 0%, 8시간 내구성, 무취를 구현하는 핵심 공법."
+        },
+        "vi": {
+          "category": "Quy trình",
+          "title": "Quy trình sản xuất ống hút giấy không keo: 5 bước ép nhiệt nguyên khối vs Quấn xoắn",
+          "excerpt": "Khám phá công nghệ ép 1 tờ giấy Bossway: 0% keo hóa học, bền trên 8 giờ, không mùi giấy."
+        }
+      }
     },
     {
       "id": "art-boba-12mm",
@@ -823,7 +845,29 @@
           "h": "三、免費樣品實測建議",
           "p": "建議連鎖茶飲採購直接申請免費樣品，實際投入自家冰珍奶、百香果等酸鹼飲品中測試 8 小時耐泡表現與顧客口碑。"
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "category": "Boba Sourcing",
+          "title": "What Diameter for Bubble Tea Straws? 12mm Reinforced Beveled Tip Buying Guide",
+          "excerpt": "Essential guide for boba chains: 12mm/13mm inner bore, film-piercing stiffness, and standard export carton specs."
+        },
+        "ja": {
+          "category": "タピオカ調達",
+          "title": "タピオカストローの口径選び：12mm強化斜めカット仕様と調達ガイド",
+          "excerpt": "12mm/13mm内径、カップフィルム貫通強度、標準梱包箱数の完全まとめ。"
+        },
+        "ko": {
+          "category": "버블티 구매",
+          "title": "버블티 빨대 구경 선택법: 12mm 강화 사선컷 규격 및 프랜차이즈 구매 가이드",
+          "excerpt": "12mm/13mm 내경, 실링 필름 관통 강도, 표준 박스 포장 규격 총정리."
+        },
+        "vi": {
+          "category": "Trà sữa",
+          "title": "Ống hút trà sữa trân châu đường kính bao nhiêu mm? Cẩm nang chọn đầu vát 12mm",
+          "excerpt": "Hướng dẫn chọn ống 12mm/13mm, độ cứng chọc màng ly và quy cách đóng thùng cho chuỗi F&B."
+        }
+      }
     },
     {
       "id": "art-size-guide",
@@ -853,7 +897,29 @@
           "h": "三、即時試算報價與箱數",
           "p": "您可以直接使用本頁上方的「智慧規格試算與 ESG 減塑工具」，輸入預計數量與包裝方式即可立即查看參考單價、裝箱數與減塑減碳數據。"
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "category": "Sizing Chart",
+          "title": "How to Choose Straw Diameter & Length: 6/8/12mm & 18/21cm Cup Matching Chart",
+          "excerpt": "Match coffee, juice, tea, smoothies, and 700ml cups with the exact diameter and length to avoid excess stock."
+        },
+        "ja": {
+          "category": "サイズ選定",
+          "title": "ドリンク別ストロー口径・長さの選び方：6/8/12mm ＆ 18/21cm 対照表",
+          "excerpt": "コーヒー、茶、スムージー、700ccカップに最適なサイズを一目で確認。"
+        },
+        "ko": {
+          "category": "규격 선택",
+          "title": "음료 매장 빨대 구경·길이 선택 가이드: 6/8/12mm 및 18/21cm 컵 대조표",
+          "excerpt": "커피, 주스, 스무디, 700cc 컵에 딱 맞는 구경과 길이 공식."
+        },
+        "vi": {
+          "category": "Chọn kích cỡ",
+          "title": "Cách chọn đường kính & chiều dài ống hút: Bảng đối chiếu 6/8/12mm & 18/21cm",
+          "excerpt": "Đối chiếu chuẩn kích cỡ cho cà phê, nước ép, trà sữa và ly 700ml tránh tồn kho."
+        }
+      }
     },
     {
       "id": "art-pfas-certs",
@@ -880,7 +946,29 @@
           "h": "三、正本檢驗報告查閱",
           "p": "所有專利證書與檢驗報告高解析正本皆已公開於官網「國際認證與專利」專區，歡迎隨時點選放大檢視或於詢價時索取完整 PDF 檔。"
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "category": "Certifications",
+          "title": "How to Verify PFAS-Free Compostable Straws: OK compost HOME, FLUSTIX & FDA Checklist",
+          "excerpt": "Global buyers now ban PFAS coatings—review the 8 international test reports and certifications before sourcing."
+        },
+        "ja": {
+          "category": "国際認証",
+          "title": "PFASフリー生分解性ストローの証明方法：OK compost HOME・FLUSTIX・FDA確認リスト",
+          "excerpt": "欧米日のPFAS規制に対応するための8大国際認証・検査報告書チェックリスト。"
+        },
+        "ko": {
+          "category": "국제 인증",
+          "title": "퇴비화 빨대의 PFAS-Free 검증법: OK compost HOME·FLUSTIX·FDA 체크리스트",
+          "excerpt": "글로벌 PFAS 규제 대응을 위해 구매 전 반드시 확인해야 할 8대 인증 리스트."
+        },
+        "vi": {
+          "category": "Chứng nhận",
+          "title": "Cách xác minh ống hút giấy không PFAS: Danh mục kiểm tra OK compost HOME, FLUSTIX & FDA",
+          "excerpt": "Các thị trường Âu-Mỹ-Nhật cấm PFAS — kiểm tra trọn bộ 8 chứng nhận quốc tế trước khi nhập hàng."
+        }
+      }
     },
     {
       "id": "art-machine-roi",
@@ -906,7 +994,29 @@
             "全球專利護城河：涵蓋台灣、美國、中國多國發明與新型專利，支援整廠規劃、操作培訓與區域授權。"
           ]
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "category": "Turnkey ROI",
+          "title": "1200W Single-Piece Straw Machine ROI: Energy & Floor Space vs. Legacy 5000W Lines",
+          "excerpt": "Compare 75% power savings, 70% smaller footprint, food-grade stainless steel, and global patent licensing."
+        },
+        "ja": {
+          "category": "設備投資",
+          "title": "1200W一体型紙ストロー成形機の投資評価：従来5000W機との電力・面積比較",
+          "excerpt": "消費電力75%削減、設置面積70%削減、食品グレードステンレスの優位性を比較。"
+        },
+        "ko": {
+          "category": "설비 투자",
+          "title": "1200W 일체형 종이빨대 성형기 투자 분석: 기존 5000W 대비 전력·공간 비교",
+          "excerpt": "전력 75% 절감, 공간 70% 절약, 100% 식품등급 스테인리스 및 글로벌 라이선스."
+        },
+        "vi": {
+          "category": "Đầu tư máy",
+          "title": "Đánh giá đầu tư máy làm ống hút 1200W: So sánh điện năng & diện tích với máy 5000W",
+          "excerpt": "Tiết kiệm 75% điện năng, 70% diện tích xưởng, inox thực phẩm và chuyển giao sáng chế."
+        }
+      }
     },
     {
       "id": "art-supplier-checklist",
@@ -932,7 +1042,29 @@
           "h": "二、快速索樣與客製打樣流程",
           "p": "點擊下方「申請免費樣品 / 線上詢價」或直接加入官方 LINE（@742mmdwz），告知您的飲品類型與需求口徑，專員將儘速安排寄送實測樣品包。"
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "category": "Vendor Audit",
+          "title": "How to Choose a Taiwan Glue-Free Straw Factory: 8 Buyer Audit Criteria & Free Samples",
+          "excerpt": "Evaluate raw paper traceability, patents, 8h soaking tests, and ink-free laser logo engraving capabilities."
+        },
+        "ja": {
+          "category": "工場選定",
+          "title": "台湾の無接着紙ストロー工場の選び方：8つの選定基準と無料サンプル試験",
+          "excerpt": "原紙トレーサビリティ、特許、8時間耐久、レーザー刻印まで選定ポイントを解説。"
+        },
+        "ko": {
+          "category": "공장 선정",
+          "title": "대만 무접착 종이빨대 제조사 선정법: 8가지 검증 기준 및 무료 샘플 테스트",
+          "excerpt": "원지 이력, 특허, 8시간 내구성, 무잉크 레이저 각인 역량 체크리스트."
+        },
+        "vi": {
+          "category": "Chọn nhà máy",
+          "title": "Cách chọn nhà máy ống hút giấy Đài Loan uy tín: 8 tiêu chí đánh giá & nhận mẫu thử",
+          "excerpt": "Đánh giá nguồn giấy, bằng sáng chế, thực nghiệm 8 giờ và năng lực khắc Laser logo."
+        }
+      }
     },
     {
       "id": "art-esg-impact",
@@ -949,7 +1081,29 @@
           "h": "二、兼顧顧客體驗才能讓 ESG 真正落地",
           "p": "許多餐飲品牌導入傳統紙吸管後因顧客抱怨「軟爛、有紙味」而被迫退回塑膠吸管。台灣旺萊耐泡 8 小時無膠紙吸管讓品牌同時達成「ESG 減塑目標」與「零客訴飲用體驗」。"
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "category": "ESG Impact",
+          "title": "Chain F&B ESG Plastic-Reduction Guide: Calculating Plastic & CO2 Avoided",
+          "excerpt": "Quantify kilograms of single-use plastic and CO2e saved per million straws for corporate ESG reports."
+        },
+        "ja": {
+          "category": "ESG持続可能",
+          "title": "飲食チェーン向けESG脱プラ移行ガイド：プラスチック・CO2削減量の試算",
+          "excerpt": "100万本導入あたりの脱プラ量・CO2削減効果を定量化しESGレポートに活用。"
+        },
+        "ko": {
+          "category": "ESG 지속가능",
+          "title": "외식 프랜차이즈 ESG 탈플라스틱 가이드: 플라스틱 및 탄소 감축량 계산",
+          "excerpt": "100만 개 도입 시 절감되는 플라스틱·탄소 배출량을 ESG 보고서 데이터로 산출."
+        },
+        "vi": {
+          "category": "ESG Bền vững",
+          "title": "Cẩm nang chuyển đổi giảm nhựa ESG cho chuỗi F&B: Tính toán lượng nhựa & CO2 cắt giảm",
+          "excerpt": "Định lượng số kg rác nhựa và CO2 tiết kiệm trên mỗi triệu ống hút cho báo cáo ESG."
+        }
+      }
     },
     {
       "id": "art-oem-laser",
@@ -970,7 +1124,29 @@
           "h": "二、建議最小訂購量（MOQ）與交期",
           "p": "標準規格建議 MOQ 為 30,000～50,000 支（依口徑而定）；客製雷射打標或專屬紙包印刷可直接於線上詢價單上傳 AI / PDF / PNG 品牌圖檔，由業務團隊提供精準報價與打樣時程。"
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "category": "OEM / ODM",
+          "title": "Custom Paper Straw Packaging & Ink-Free Laser Logo Engraving FAQ",
+          "excerpt": "Compare bulk cartons, individual paper wraps, ink-free laser branding, and MOQ requirements."
+        },
+        "ja": {
+          "category": "OEM / ODM",
+          "title": "紙ストロー個包装 ＆ 無インク・レーザーロゴ刻印のOEM/ODMよくある質問",
+          "excerpt": "バルク・紙個包装・レーザー刻印の違いと最小発注数（MOQ）を解説。"
+        },
+        "ko": {
+          "category": "OEM / ODM",
+          "title": "맞춤형 종이빨대 포장 및 무잉크 레이저 로고 각인 OEM/ODM FAQ",
+          "excerpt": "벌크·개별 종이포장·레이저 각인 옵션과 최소 주문 수량(MOQ) 안내."
+        },
+        "vi": {
+          "category": "OEM / ODM",
+          "title": "Câu hỏi thường gặp về đóng gói tùy chỉnh & khắc Laser Logo không mực OEM/ODM",
+          "excerpt": "So sánh đóng thùng rời, bọc giấy từng ống, khắc Laser thương hiệu và MOQ."
+        }
+      }
     },
     {
       "id": "art-global-trend",
@@ -987,7 +1163,29 @@
           "h": "二、台灣專利技術走向全球展會",
           "p": "台灣旺萊生技已多次代表台灣參與日本、越南、馬來西亞等國際大型環保與食品展會，並榮獲日本《產經新聞》專題報導，憑藉單張無膠專利與八大國際認證，協助海內外代理商與連鎖品牌無障礙接軌全球法規。"
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "category": "Market Trends",
+          "title": "2026 Global Plastic-Ban & Zero-PFAS Regulations: Preparing Export Brands",
+          "excerpt": "Track Taiwan, Japan, EU, and North America single-use bans and capture 100% home-compostable demand."
+        },
+        "ja": {
+          "category": "市場トレンド",
+          "title": "2026年 世界の脱プラ・PFAS規制トレンド：飲食・輸出ブランドの先行戦略",
+          "excerpt": "台湾・日本・EU・北米の規制動向と家庭用コンポスト認証包材の商機。"
+        },
+        "ko": {
+          "category": "시장 트렌드",
+          "title": "2026 글로벌 탈플라스틱 및 무PFAS 규제 동향: 수출 브랜드 선제 대응 전략",
+          "excerpt": "대만·일본·EU·북미 규제 변화와 100% 가정 퇴비화 패키징 시장 기회."
+        },
+        "vi": {
+          "category": "Xu hướng",
+          "title": "Xu hướng luật cấm nhựa & không PFAS toàn cầu 2026: Chiến lược cho thương hiệu xuất khẩu",
+          "excerpt": "Cập nhật quy định Đài Loan, Nhật Bản, EU, Bắc Mỹ và cơ hội bao bì phân hủy tại nhà."
+        }
+      }
     }
   ]
 }

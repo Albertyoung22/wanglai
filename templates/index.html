@@ -60,6 +60,7 @@
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="ja">日本語</button>
           <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="vi">VN</button>
         </div>
 
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
@@ -157,7 +158,7 @@
           <div class="section-head">
             <div class="mascot-guide-pill">
               <img src="/static/images/cg/hero_mascot.webp" alt="旺萊寶 3D CG 導覽" class="mascot-guide-img" loading="lazy" />
-              <span>🍍 旺萊寶帶您逛：點選任一核心領域，立刻瀏覽完整規格與實拍！</span>
+              <span data-i18n="mascot_pillars">{{ ui.mascot_pillars }}</span>
             </div>
             <h2 class="section-title" data-i18n="sec_pillars_title">{{ ui.sec_pillars_title }}</h2>
             <p class="section-sub" data-i18n="sec_pillars_sub">{{ ui.sec_pillars_sub }}</p>
@@ -183,7 +184,7 @@
               <div class="pillar-body">
                 <span class="pillar-tag">6mm · 8mm · 12/13mm</span>
                 <h3 data-cat-label="paper-straw">專利無膠紙吸管</h3>
-                <p>單張紙一體成型，0% 膠水、0% 塑膠，耐浸泡 8 小時以上。</p>
+                <p data-i18n="pillar_desc_straw">{{ ui.pillar_desc_straw }}</p>
               </div>
             </article>
             <article class="pillar-card" data-jump-cat="machinery">
@@ -206,7 +207,7 @@
               <div class="pillar-body">
                 <span class="pillar-tag">1200W · 700×150cm</span>
                 <h3 data-cat-label="machinery">成型機與整廠輸出</h3>
-                <p>100% 食品級不鏽鋼、節省 75% 電耗，支援全球專利授權。</p>
+                <p data-i18n="pillar_desc_machine">{{ ui.pillar_desc_machine }}</p>
               </div>
             </article>
             <article class="pillar-card" data-jump-cat="agro-food">
@@ -229,7 +230,7 @@
               <div class="pillar-body">
                 <span class="pillar-tag">五道日曬 · 24個月純釀</span>
                 <h3 data-cat-label="agro-food">農產加工與養生食品</h3>
-                <p>關廟竹托盤日曬蕎麥麵與六大產地鮮果 24 個月純釀果醋。</p>
+                <p data-i18n="pillar_desc_food">{{ ui.pillar_desc_food }}</p>
               </div>
             </article>
             <article class="pillar-card" data-jump-cat="beverage-tech">
@@ -252,7 +253,7 @@
               <div class="pillar-body">
                 <span class="pillar-tag">147香米 · Spinning Sufi</span>
                 <h3 data-cat-label="beverage-tech">職人酒品與醇化科技</h3>
-                <p>一起醉台灣清酒、強蒡威士忌與澤爾多維奇物理液體醇化。</p>
+                <p data-i18n="pillar_desc_tech">{{ ui.pillar_desc_tech }}</p>
               </div>
             </article>
           </div>
@@ -266,7 +267,7 @@
             <div class="straw-spotlight-head">
               <div class="mascot-guide-pill">
                 <img src="/static/images/cg/cg_paper_straw.webp" alt="旺萊寶無膠紙吸管 3D CG" class="mascot-guide-img" loading="lazy" />
-                <span>🧋 旺萊寶實測：從早喝到晚 8 小時依然硬挺、0% 白膠！</span>
+                <span data-i18n="mascot_spot">{{ ui.mascot_spot }}</span>
               </div>
               <span class="pillar-tag" data-i18n="spot_eyebrow">{{ ui.spot_eyebrow }}</span>
               <h2 class="straw-spotlight-title" data-i18n="spot_title">{{ ui.spot_title }}</h2>
@@ -351,36 +352,36 @@
               <div class="straw-feature-item">
                 <span class="sf-check">✅</span>
                 <div>
-                  <strong>實測耐泡 8 小時以上</strong>
-                  <p>從早喝到晚依然挺立、不軟化、不散開</p>
+                  <strong data-i18n="spot_feat_1_t">{{ ui.spot_feat_1_t }}</strong>
+                  <p data-i18n="spot_feat_1_d">{{ ui.spot_feat_1_d }}</p>
                 </div>
               </div>
               <div class="straw-feature-item">
                 <span class="sf-check">✅</span>
                 <div>
-                  <strong>0% 化學白膠、0% 塑膠淋膜、0% PFAS</strong>
-                  <p>單張食品級原紙一體成型，無紙味更安心</p>
+                  <strong data-i18n="spot_feat_2_t">{{ ui.spot_feat_2_t }}</strong>
+                  <p data-i18n="spot_feat_2_d">{{ ui.spot_feat_2_d }}</p>
                 </div>
               </div>
               <div class="straw-feature-item">
                 <span class="sf-check">✅</span>
                 <div>
-                  <strong>12mm 強化斜口設計</strong>
-                  <p>專為珍珠奶茶打造，一戳即破封膜、珍珠不卡管</p>
+                  <strong data-i18n="spot_feat_3_t">{{ ui.spot_feat_3_t }}</strong>
+                  <p data-i18n="spot_feat_3_d">{{ ui.spot_feat_3_d }}</p>
                 </div>
               </div>
               <div class="straw-feature-item">
                 <span class="sf-check">✅</span>
                 <div>
-                  <strong>國際環保認證</strong>
-                  <p>通過 OK compost HOME、FLUSTIX 等多項認證，100% 家庭堆肥分解</p>
+                  <strong data-i18n="spot_feat_4_t">{{ ui.spot_feat_4_t }}</strong>
+                  <p data-i18n="spot_feat_4_d">{{ ui.spot_feat_4_d }}</p>
                 </div>
               </div>
               <div class="straw-feature-item wide">
                 <span class="sf-check">✅</span>
                 <div>
-                  <strong>全規格供應</strong>
-                  <p>6mm（咖啡／果汁）、8mm（手搖茶飲／冰沙）、12mm（珍珠奶茶），支援 18cm / 21cm 與平口／斜口客製</p>
+                  <strong data-i18n="spot_feat_5_t">{{ ui.spot_feat_5_t }}</strong>
+                  <p data-i18n="spot_feat_5_d">{{ ui.spot_feat_5_d }}</p>
                 </div>
               </div>
             </div>
@@ -389,13 +390,13 @@
             <div class="boba-physics-lab" id="boba-physics-lab">
               <div class="boba-lab-head">
                 <div>
-                  <span class="pillar-tag">⚡ 互動物理引擎實測</span>
-                  <h3 class="boba-lab-title">動手實測：0 → 8 小時珍奶耐泡對比模擬器</h3>
-                  <p class="boba-lab-sub">拉動下方時間軸、點擊「一鍵戳膜」，或直接用滑鼠／手指在杯中攪動珍珠與冰塊，親眼見證耐泡 8 小時差距！</p>
+                  <span class="pillar-tag" data-i18n="boba_tag">{{ ui.boba_tag }}</span>
+                  <h3 class="boba-lab-title" data-i18n="boba_title">{{ ui.boba_title }}</h3>
+                  <p class="boba-lab-sub" data-i18n="boba_sub">{{ ui.boba_sub }}</p>
                 </div>
                 <div class="boba-lab-actions">
-                  <button type="button" class="btn btn-sm btn-soft" id="btn-boba-pierce">💥 一鍵戳膜實測</button>
-                  <button type="button" class="btn btn-sm btn-primary" id="btn-boba-autoplay">▶ 自動快轉 0 → 8 小時</button>
+                  <button type="button" class="btn btn-sm btn-soft" id="btn-boba-pierce" data-i18n="boba_btn_pierce">{{ ui.boba_btn_pierce }}</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="btn-boba-autoplay" data-i18n="boba_btn_auto">{{ ui.boba_btn_auto }}</button>
                 </div>
               </div>
 
@@ -410,16 +411,16 @@
 
               <div class="boba-slider-box">
                 <div class="boba-slider-label">
-                  <span>⏱️ 模擬浸泡時間：</span>
+                  <span data-i18n="boba_slider_lbl">{{ ui.boba_slider_lbl }}</span>
                   <strong id="boba-hours-val">0.0 小時</strong>
                 </div>
                 <input type="range" id="boba-hours-slider" class="range-slider" min="0" max="8" step="0.1" value="0" aria-label="浸泡小時數" />
                 <div class="boba-slider-ticks">
-                  <span>0h 剛戳膜</span>
-                  <span>0.5h（傳統開始軟化）</span>
+                  <span data-i18n="boba_tick_0">{{ ui.boba_tick_0 }}</span>
+                  <span data-i18n="boba_tick_05">{{ ui.boba_tick_05 }}</span>
                   <span>2h</span>
                   <span>5h</span>
-                  <span>8h（旺萊依然硬挺）</span>
+                  <span data-i18n="boba_tick_8">{{ ui.boba_tick_8 }}</span>
                 </div>
               </div>
             </div>
@@ -459,7 +460,7 @@
           <div class="section-head">
             <div class="mascot-guide-pill">
               <img src="/static/images/cg/cg_machine.webp" alt="旺萊寶成型機 3D CG" class="mascot-guide-img" loading="lazy" />
-              <span>⚙️ 切換下方分頁，旺萊寶帶您一次看懂紙吸管、成型機、日曬麵與果醋！</span>
+              <span data-i18n="mascot_hl">{{ ui.mascot_hl }}</span>
             </div>
             <h2 class="section-title" data-i18n="hl_sec_title">{{ ui.hl_sec_title }}</h2>
             <p class="section-sub" data-i18n="hl_sec_sub">{{ ui.hl_sec_sub }}</p>
@@ -576,12 +577,12 @@
               <div class="physics-lab-card">
                 <div class="physics-lab-head">
                   <div>
-                    <strong>⚙️ 互動 3D 結構檢視 × 1200W 出料裝箱物理模擬</strong>
+                    <strong data-i18n="m3d_title">{{ ui.m3d_title }}</strong>
                     <span id="m3d-counter">🖱️ 拖曳上方吸管可 360° 旋轉檢視無接縫結構</span>
                   </div>
                   <div class="physics-lab-btns">
-                    <button type="button" class="btn btn-sm btn-primary" id="btn-m3d-straw">🔄 360° 3D 吸管結構</button>
-                    <button type="button" class="btn btn-sm btn-soft" id="btn-m3d-pack">📦 1200W 高速出料裝箱</button>
+                    <button type="button" class="btn btn-sm btn-primary" id="btn-m3d-straw" data-i18n="m3d_btn_straw">{{ ui.m3d_btn_straw }}</button>
+                    <button type="button" class="btn btn-sm btn-soft" id="btn-m3d-pack" data-i18n="m3d_btn_pack">{{ ui.m3d_btn_pack }}</button>
                   </div>
                 </div>
                 <div class="physics-canvas-frame">
@@ -772,10 +773,10 @@
                 <div class="physics-lab-card">
                   <div class="physics-lab-head">
                     <div>
-                      <strong>🍍 六大鮮果果醋・可撥動彈跳球</strong>
-                      <span>滑鼠撥動或搖一搖手機，點擊任一鮮果球立即展開大圖！</span>
+                      <strong data-i18n="vinegar_jar_title">{{ ui.vinegar_jar_title }}</strong>
+                      <span data-i18n="vinegar_jar_sub">{{ ui.vinegar_jar_sub }}</span>
                     </div>
-                    <button type="button" class="btn btn-sm btn-soft" id="btn-vinegar-shake">🎉 搖一搖</button>
+                    <button type="button" class="btn btn-sm btn-soft" id="btn-vinegar-shake" data-i18n="vinegar_jar_shake">{{ ui.vinegar_jar_shake }}</button>
                   </div>
                   <div class="physics-canvas-frame">
                     <canvas id="vinegar-balls-canvas" aria-label="六大鮮果果醋物理彈跳球互動"></canvas>
@@ -785,7 +786,7 @@
                 <div class="physics-lab-card dark-sufi">
                   <div class="physics-lab-head">
                     <div>
-                      <strong>🌀 Spinning Sufi 旋轉蘇菲・物理漩渦粒子場</strong>
+                      <strong data-i18n="sufi_vortex_title">{{ ui.sufi_vortex_title }}</strong>
                       <span id="sufi-vortex-status">✨ 醇化中：澤爾多維奇旋轉動能場引導分子圓潤有序排列</span>
                     </div>
                     <button type="button" class="btn btn-sm btn-gold" id="btn-sufi-toggle">🔀 切換觀看：未醇化</button>
@@ -870,7 +871,7 @@
           <div class="section-head">
             <div class="mascot-guide-pill">
               <img src="/static/images/cg/cg_paper_straw.webp" alt="旺萊寶產品中心 3D CG" class="mascot-guide-img" loading="lazy" />
-              <span>📦 支援分類篩選、語音介紹與一鍵加入詢價清單！</span>
+              <span data-i18n="mascot_products">{{ ui.mascot_products }}</span>
             </div>
             <h2 class="section-title" data-i18n="sec_products_title">{{ ui.sec_products_title }}</h2>
             <p class="section-sub" data-i18n="sec_products_sub">{{ ui.sec_products_sub }}</p>
@@ -996,13 +997,13 @@
               <!-- 2D Physics ESG Falling-Stack Wall -->
               <div class="esg-physics-box">
                 <div class="esg-physics-head">
-                  <span>🌱 ESG 減塑實體掉落堆疊牆（拖曳左側數量拉桿即時掉落！）</span>
-                  <button type="button" class="btn btn-sm btn-soft" id="btn-esg-shake">🎉 搖晃堆疊</button>
+                  <span data-i18n="esg_wall_title">{{ ui.esg_wall_title }}</span>
+                  <button type="button" class="btn btn-sm btn-soft" id="btn-esg-shake" data-i18n="esg_wall_shake">{{ ui.esg_wall_shake }}</button>
                 </div>
                 <div class="esg-canvas-wrap">
                   <canvas id="esg-physics-canvas" aria-label="ESG 減塑實體掉落堆疊物理模擬"></canvas>
                 </div>
-                <div class="esg-physics-caption" id="esg-physics-caption">拉動訂購數量，感受減塑能量球累積的真實份量！</div>
+                <div class="esg-physics-caption" id="esg-physics-caption" data-i18n="esg_wall_cap">{{ ui.esg_wall_cap }}</div>
               </div>
 
               <button type="button" class="btn btn-primary btn-block" id="btn-apply-calc" data-i18n="calc_btn_apply">
@@ -1016,7 +1017,7 @@
             <div class="section-head" style="margin-top: 4rem;">
               <div class="mascot-guide-pill">
                 <img src="/static/images/cg/cg_avatar.webp" alt="旺萊寶 FAQ 3D CG" class="mascot-guide-img" loading="lazy" />
-                <span>💡 採購最常問的耐泡實測、MOQ、雷射打標與認證一次解答！</span>
+                <span data-i18n="mascot_faq">{{ ui.mascot_faq }}</span>
               </div>
               <h2 class="section-title" data-i18n="sec_faq_title">{{ ui.sec_faq_title }}</h2>
             </div>
@@ -1027,10 +1028,10 @@
           <div class="section-head" style="margin-top: 4rem;">
             <div class="mascot-guide-pill">
               <img src="/static/images/cg/hero_mascot.webp" alt="旺萊寶產業專欄 3D CG" class="mascot-guide-img" loading="lazy" />
-              <span>📖 點擊任一專文，直接在站內閱讀完整採購攻略與一鍵索樣！</span>
+              <span data-i18n="mascot_articles">{{ ui.mascot_articles }}</span>
             </div>
-            <h2 class="section-title">產業知識與採購指南專欄</h2>
-            <p class="section-sub">深入解析無膠紙吸管製程、口徑與長度選購、PFAS-Free 國際法規及整廠設備投資評估</p>
+            <h2 class="section-title" data-i18n="sec_articles_title">{{ ui.sec_articles_title }}</h2>
+            <p class="section-sub" data-i18n="sec_articles_sub">{{ ui.sec_articles_sub }}</p>
           </div>
           <div class="articles-grid" id="original-articles-grid"></div>
         </div>
@@ -1066,15 +1067,15 @@
           <div class="physics-lab-card" style="margin-bottom:1.6rem;">
             <div class="physics-lab-head">
               <div>
-                <strong>🏆 八大國際權威認證・互動物理彈跳球</strong>
-                <span>滑鼠撥動或搖一搖手機，點擊任一認證徽章立即查看說明！</span>
+                <strong data-i18n="certs_jar_title">{{ ui.certs_jar_title }}</strong>
+                <span data-i18n="certs_jar_sub">{{ ui.certs_jar_sub }}</span>
               </div>
-              <button type="button" class="btn btn-sm btn-soft" id="btn-certs-shake">🎉 搖一搖徽章</button>
+              <button type="button" class="btn btn-sm btn-soft" id="btn-certs-shake" data-i18n="certs_jar_shake">{{ ui.certs_jar_shake }}</button>
             </div>
             <div class="physics-canvas-frame">
               <canvas id="certs-balls-canvas" aria-label="八大國際認證物理彈跳球互動"></canvas>
             </div>
-            <div class="certs-balls-info" id="certs-balls-info">👆 點擊上方任一國際認證球，立即查看詳細認證亮點！</div>
+            <div class="certs-balls-info" id="certs-balls-info" data-i18n="certs_jar_hint">{{ ui.certs_jar_hint }}</div>
           </div>
 
           <div class="certs-grid" id="certs-grid"></div>
@@ -1083,10 +1084,10 @@
           <div class="section-head" style="margin-top:3.5rem;">
             <div class="mascot-guide-pill">
               <img src="/static/images/cg/cg_certifications.webp" alt="旺萊寶國際認證 3D CG" class="mascot-guide-img" loading="lazy" />
-              <span>🏆 全部證書與各國專利正本皆可點擊放大檢視！</span>
+              <span data-i18n="mascot_cert_scans">{{ ui.mascot_cert_scans }}</span>
             </div>
-            <h2 class="section-title">國際檢驗報告與各國專利證書</h2>
-            <p class="section-sub">點擊任一證書可放大檢視高解析正本（ISO 22000、HACCP、美國／台灣／中國發明與新型專利、PEFC、FDA、PFAS-Free、BIO 堆肥檢測）</p>
+            <h2 class="section-title" data-i18n="sec_cert_scans_title">{{ ui.sec_cert_scans_title }}</h2>
+            <p class="section-sub" data-i18n="sec_cert_scans_sub">{{ ui.sec_cert_scans_sub }}</p>
           </div>
           <div class="photo-gallery-grid" id="cert-scans-grid"></div>
         </div>
@@ -1169,7 +1170,7 @@
             <div class="founder-story-head">
               <div class="mascot-guide-pill">
                 <img src="/static/images/cg/cg_avatar.webp" alt="旺萊寶品牌故事 3D CG" class="mascot-guide-img" loading="lazy" />
-                <span>💛 良心，是台灣旺萊每一項發明的起點</span>
+                <span data-i18n="mascot_founder">{{ ui.mascot_founder }}</span>
               </div>
               <span class="founder-story-eyebrow">創辦人的故事 · 2019.10.11</span>
               <h2 class="founder-story-title">良心，是所有發明的起點。</h2>
@@ -1221,9 +1222,9 @@
           <div class="section-head" style="margin-top:3.5rem;">
             <div class="mascot-guide-pill">
               <img src="/static/images/cg/hero_mascot.webp" alt="旺萊寶獲獎榮耀 3D CG" class="mascot-guide-img" loading="lazy" />
-              <span>🏅 榮獲日本《產經新聞》報導與 2019 TWSA 盲測大獎！</span>
+              <span data-i18n="mascot_press">{{ ui.mascot_press }}</span>
             </div>
-            <h2 class="section-title">國際媒體報導與獲獎榮耀</h2>
+            <h2 class="section-title" data-i18n="sec_press_title">{{ ui.sec_press_title }}</h2>
             <p class="section-sub">獲日本產經新聞、台灣媒體專題報導，並榮獲 2019 TWSA 台灣世界葡萄酒暨烈酒盲酒選比賽多項大獎</p>
           </div>
 
@@ -1285,7 +1286,7 @@
 
           <!-- Founder & International Exhibitions -->
           <div class="section-head" style="margin-top:3.5rem;">
-            <h2 class="section-title">研發核心與全球參展紀實（日本・越南・馬來西亞）</h2>
+            <h2 class="section-title" data-i18n="sec_exhib_title">{{ ui.sec_exhib_title }}</h2>
             <p class="section-sub">由黃董事長與研發團隊領軍，持續將台灣無膠專利紙吸管與永續生技推向國際舞台</p>
           </div>
           <div class="photo-gallery-grid" id="about-exhibitions-grid"></div>
@@ -1325,7 +1326,7 @@
           <div class="section-head">
             <div class="mascot-guide-pill">
               <img src="/static/images/cg/hero_mascot.webp" alt="旺萊寶線上詢價 3D CG" class="mascot-guide-img" loading="lazy" />
-              <span>📩 填寫送出即寄發確認信，也歡迎直接加官 LINE 免費索樣！</span>
+              <span data-i18n="mascot_rfq">{{ ui.mascot_rfq }}</span>
             </div>
             <h2 class="section-title" data-i18n="sec_rfq_title">{{ ui.sec_rfq_title }}</h2>
             <p class="section-sub" data-i18n="sec_rfq_sub">{{ ui.sec_rfq_sub }}</p>
@@ -1340,7 +1341,7 @@
               <div id="rfq-cart-list" class="rfq-cart-list"></div>
               <div class="rfq-line-box">
                 <div class="rfq-line-info">
-                  <strong>💬 官方 LINE 即時諮詢與樣品申請</strong>
+                  <strong data-i18n="rfq_line_title">{{ ui.rfq_line_title }}</strong>
                   <span>加入台灣旺萊生技官方帳號 <code>{{ company.line_id }}</code>，專員線上回覆採購、代工與代理需求。</span>
                 </div>
                 <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="btn btn-line btn-sm btn-block">
@@ -1491,9 +1492,9 @@
   <audio id="tts-audio-player" preload="none"></audio>
 
   <script id="bootstrap-data" type="application/json">{{ bootstrap_json | safe }}</script>
-  <script src="/static/js/app.js?v=20261216f"></script>
-  <script src="/static/js/boba_physics.js?v=20261219a" defer></script>
-  <script src="/static/js/esg_physics.js?v=20261219c" defer></script>
-  <script src="/static/js/interactive_labs.js?v=20261219d" defer></script>
+  <script src="/static/js/app.js?v=20261220a"></script>
+  <script src="/static/js/boba_physics.js?v=20261220a" defer></script>
+  <script src="/static/js/esg_physics.js?v=20261220a" defer></script>
+  <script src="/static/js/interactive_labs.js?v=20261220a" defer></script>
 </body>
 </html>

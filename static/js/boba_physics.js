@@ -120,37 +120,103 @@
     });
   }
 
+  const BOBA_I18N = {
+    "zh-TW": {
+      unit: "小時",
+      left0: "傳統紙吸管：剛插入（尚稱正常）",
+      left1: "傳統紙吸管：⚠️ 30 分鐘開始軟化、紙味浮現",
+      left2: "傳統紙吸管：❌ 螺旋接縫散開、管壁軟塌",
+      left3: "傳統紙吸管：❌ 嚴重軟爛崩解、掉紙屑",
+      right0: "旺萊無膠紙吸管：✅ 一戳即破封膜・硬挺順吸",
+      right1: (h) => `旺萊無膠紙吸管：✅ 已浸泡 ${h} 小時・完全不軟化`,
+      right2: (h) => `旺萊無膠紙吸管：✅ 實測 ${h} 小時依然硬挺・0% 白膠`,
+      cupLeft: "市售傳統螺旋紙吸管",
+      cupRight: "台灣旺萊無膠專利紙吸管",
+    },
+    en: {
+      unit: "hrs",
+      left0: "Legacy Straw: Just inserted (OK for now)",
+      left1: "Legacy Straw: ⚠️ Softening at 30 min, papery taste",
+      left2: "Legacy Straw: ❌ Spiral seams unravelling & drooping",
+      left3: "Legacy Straw: ❌ Collapsed & shedding pulp flakes",
+      right0: "Wang Lai Straw: ✅ Clean film pierce · Rigid & smooth",
+      right1: (h) => `Wang Lai Straw: ✅ Soaked ${h}h · Zero softening`,
+      right2: (h) => `Wang Lai Straw: ✅ Rigid at ${h}h · 0% Glue`,
+      cupLeft: "Legacy Spiral Straw",
+      cupRight: "Wang Lai Glue-Free Straw",
+    },
+    ja: {
+      unit: "時間",
+      left0: "従来紙ストロー：挿入直後（まだ正常）",
+      left1: "従来紙ストロー：⚠️ 30分で軟化・紙臭が発生",
+      left2: "従来紙ストロー：❌ 螺旋の継ぎ目が剥がれ折れ曲がる",
+      left3: "従来紙ストロー：❌ 完全にふやけて崩壊",
+      right0: "旺萊無接着ストロー：✅ フィルム一突き・しっかり硬い",
+      right1: (h) => `旺萊無接着ストロー：✅ ${h}時間浸漬・全くふやけない`,
+      right2: (h) => `旺萊無接着ストロー：✅ ${h}時間後も硬挺・接着剤0%`,
+      cupLeft: "従来の螺旋紙ストロー",
+      cupRight: "台湾旺萊 無接着特許ストロー",
+    },
+    ko: {
+      unit: "시간",
+      left0: "일반 종이빨대: 방금 삽입 (정상)",
+      left1: "일반 종이빨대: ⚠️ 30분 만에 연화·종이 냄새",
+      left2: "일반 종이빨대: ❌ 나선 이음새 풀림·휘어짐",
+      left3: "일반 종이빨대: ❌ 심하게 눅눅해져 붕괴",
+      right0: "왕라이 무접착 빨대: ✅ 필름 깔끔 관통·견고함",
+      right1: (h) => `왕라이 무접착 빨대: ✅ ${h}시간 침지·연화 제로`,
+      right2: (h) => `왕라이 무접착 빨대: ✅ ${h}시간 후에도 탄탄·접착제 0%`,
+      cupLeft: "일반 나선 종이빨대",
+      cupRight: "대만 왕라이 무접착 빨대",
+    },
+    vi: {
+      unit: "giờ",
+      left0: "Ống thường: Vừa cắm vào (tạm ổn)",
+      left1: "Ống thường: ⚠️ 30 phút bắt đầu mềm, có mùi giấy",
+      left2: "Ống thường: ❌ Bung mối xoắn, mềm gãy thân ống",
+      left3: "Ống thường: ❌ Mềm rã hoàn toàn, rụng vụn giấy",
+      right0: "Ống Wang Lai: ✅ Chọc màng cực nhẹ · Cứng vững",
+      right1: (h) => `Ống Wang Lai: ✅ Đã ngâm ${h} giờ · Không hề mềm`,
+      right2: (h) => `Ống Wang Lai: ✅ Thực nghiệm ${h} giờ vẫn cứng · 0% Keo`,
+      cupLeft: "Ống hút giấy xoắn thường",
+      cupRight: "Ống hút không keo Wang Lai",
+    },
+  };
+
+  function getL() {
+    const lang = document.documentElement.lang || "zh-TW";
+    return BOBA_I18N[lang] || BOBA_I18N["zh-TW"];
+  }
+
   function updateStatusBadges() {
     const h = sim.hours;
-    if (hoursValEl) hoursValEl.textContent = `${h.toFixed(1)} 小時`;
+    const L = getL();
+    if (hoursValEl) hoursValEl.textContent = `${h.toFixed(1)} ${L.unit}`;
     if (slider && Number(slider.value) !== h) slider.value = h.toFixed(1);
 
     if (statusLeft) {
       if (h < 0.4) {
-        statusLeft.textContent = "傳統紙吸管：剛插入（尚稱正常）";
+        statusLeft.textContent = L.left0;
         statusLeft.className = "boba-badge neutral";
       } else if (h < 1.2) {
-        statusLeft.textContent = "傳統紙吸管：⚠️ 30 分鐘開始軟化、紙味浮現";
+        statusLeft.textContent = L.left1;
         statusLeft.className = "boba-badge warn";
       } else if (h < 3.5) {
-        statusLeft.textContent = "傳統紙吸管：❌ 螺旋接縫散開、管壁軟塌";
+        statusLeft.textContent = L.left2;
         statusLeft.className = "boba-badge bad";
       } else {
-        statusLeft.textContent = "傳統紙吸管：❌ 嚴重軟爛崩解、掉紙屑";
+        statusLeft.textContent = L.left3;
         statusLeft.className = "boba-badge bad";
       }
     }
     if (statusRight) {
-      if (h < 0.5) {
-        statusRight.textContent = "旺萊無膠紙吸管：✅ 一戳即破封膜・硬挺順吸";
-      } else if (h < 4.0) {
-        statusRight.textContent = `旺萊無膠紙吸管：✅ 已浸泡 ${h.toFixed(1)} 小時・完全不軟化`;
-      } else {
-        statusRight.textContent = `旺萊無膠紙吸管：✅ 實測 ${h.toFixed(1)} 小時依然硬挺・0% 白膠`;
-      }
+      if (h < 0.5) statusRight.textContent = L.right0;
+      else if (h < 4.0) statusRight.textContent = L.right1(h.toFixed(1));
+      else statusRight.textContent = L.right2(h.toFixed(1));
       statusRight.className = "boba-badge good";
     }
   }
+  window.addEventListener("wanglai:langchange", updateStatusBadges);
 
   function stepPhysics() {
     sim.t += 0.035;
@@ -507,7 +573,8 @@
     ctx.fillStyle = isWanglai ? "#0f3d2e" : "#7c2d12";
     ctx.font = '700 13px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
     ctx.textAlign = "center";
-    ctx.fillText(isWanglai ? "台灣旺萊無膠專利紙吸管" : "市售傳統螺旋紙吸管", cx, botY + 20);
+    const L = getL();
+    ctx.fillText(isWanglai ? L.cupRight : L.cupLeft, cx, botY + 20);
     ctx.restore();
   }
 

@@ -168,9 +168,11 @@
     renderProducts();
     renderCertifications();
     renderFaqs();
+    renderArticles();
     renderCart();
     recalcEstimator();
     initChatWelcome();
+    window.dispatchEvent(new CustomEvent("wanglai:langchange", { detail: { lang } }));
   }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -800,34 +802,40 @@
         .join("");
     }
 
-    // 4. Industry Insights & Technical Articles inside /tools (100% In-Site Reader Modal — zero external redirect)
+    // 4. Industry Insights & Technical Articles inside /tools (100% In-Site Reader Modal — 5-Language)
+    renderArticles();
+  }
+
+  function renderArticles() {
     const artEl = document.getElementById("original-articles-grid");
-    if (artEl && !artEl.dataset.rendered) {
-      artEl.dataset.rendered = "1";
-      const articles = archive.articles || [];
-      artEl.innerHTML = articles
-        .map(
-          (a, idx) => `
+    if (!artEl) return;
+    const articles = DATA.originalArchive?.articles || [];
+    artEl.innerHTML = articles
+      .map((a, idx) => {
+        const loc = (a.i18n && a.i18n[state.lang]) || null;
+        const cat = loc ? loc.category : a.category;
+        const title = loc ? loc.title : a.title;
+        const excerpt = loc ? loc.excerpt : (a.excerpt || "");
+        return `
         <article class="article-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
             <span class="article-date">📅 ${a.date}</span>
-            ${a.category ? `<span class="tag-pill">${a.category}</span>` : ""}
+            ${cat ? `<span class="tag-pill">${cat}</span>` : ""}
           </div>
-          <h4>${a.title}</h4>
-          <p>${a.excerpt || ""}</p>
-          <button type="button" class="article-link" data-article-idx="${idx}" style="background:none;border:none;padding:0;cursor:pointer;font-family:inherit;">閱讀完整專文 →</button>
-        </article>`
-        )
-        .join("");
+          <h4>${title}</h4>
+          <p>${excerpt}</p>
+          <button type="button" class="article-link" data-article-idx="${idx}" style="background:none;border:none;padding:0;cursor:pointer;font-family:inherit;">${t("btn_read_article")}</button>
+        </article>`;
+      })
+      .join("");
 
-      artEl.querySelectorAll("[data-article-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const art = articles[Number(btn.dataset.articleIdx)];
-          if (!art) return;
-          openArticleModal(art);
-        });
+    artEl.querySelectorAll("[data-article-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const art = articles[Number(btn.dataset.articleIdx)];
+        if (!art) return;
+        openArticleModal(art);
       });
-    }
+    });
   }
 
   function openArticleModal(art) {

@@ -196,12 +196,14 @@ SPA_PAGES: Dict[str, Dict[str, Dict[str, str]]] = {
             "en": "TAIWAN WANG LAI BIOTECH CO., LTD. | Glue-Free Patented Paper Straws & Biotech",
             "ja": "台湾旺萊生技株式会社 | 特許無接着紙ストロー・農産加工・バイオ研究開発",
             "ko": "대만 왕라이 바이오텍 | 무접착 특허 종이빨대·농산가공 및 바이오 연구개발",
+            "vi": "TAIWAN WANG LAI BIOTECH | Ống Hút Giấy Không Keo Độc Quyền & Công Nghệ Sinh Học",
         },
         "desc": {
             "zh-TW": "台灣旺萊生技（www.tw0909.com）專注100%生物分解無膠專利紙吸管、1200W成型機、日曬蕎麥麵、24個月果醋、台灣清酒與專利液體醇化科技，具八大國際認證。",
             "en": "Patented single-piece glue-free & PFAS-free paper straws, 1200W forming machines, sun-dried buckwheat noodles, 24-month fruit vinegar, Taiwanese sake, and vortex aging tech.",
             "ja": "接着剤不使用の特許紙ストロー、1200W成形機、天日干しそば、24ヶ月熟成果実酢、台湾清酒、特許液体熟成装置を開発・製造。",
             "ko": "무접착제 특허 종이빨대, 1200W 성형기, 햇볕 건조 메밀국수, 24개월 과일식초, 대만 사케 및 특허 액체 숙성 장치 선도 기업.",
+            "vi": "Ống hút giấy nguyên khối không keo & không PFAS bền trên 8 giờ, máy sản xuất 1200W, mì kiều mạch phơi nắng, giấm trái cây 24 tháng, rượu sake và công nghệ ủ lỏng Spinning Sufi.",
         },
     },
     "/products": {
@@ -211,12 +213,14 @@ SPA_PAGES: Dict[str, Dict[str, Dict[str, str]]] = {
             "en": "Products & Specifications Center | Taiwan Wang Lai Biotech",
             "ja": "製品・仕様検索センター | 台湾旺萊生技株式会社",
             "ko": "제품 및 규격 검색 센터 | 대만 왕라이 바이오텍",
+            "vi": "Trung Tâm Sản Phẩm & Thông Số | Taiwan Wang Lai Biotech",
         },
         "desc": {
             "zh-TW": "瀏覽 6mm/8mm/12mm 無膠專利紙吸管、1200W 成型機、日曬養生蕎麥麵、24個月純釀果醋、一起醉清酒、強蒡威士忌與專利液體醇化裝置。",
             "en": "Explore 6mm/8mm/12mm glue-free paper straws, 1200W forming machinery, sun-dried buckwheat noodles, 24-month fruit vinegar, sake, whisky, and liquid aging devices.",
             "ja": "6/8/12mm無接着紙ストロー、1200W成形機、天日干しそば、24ヶ月果実酢、清酒・ウイスキー、液体熟成装置の全仕様を検索。",
             "ko": "6/8/12mm 무접착 종이빨대, 1200W 성형기, 메밀국수, 24개월 과일식초, 사케·위스키 및 액체 숙성 장치 전체 규격 확인.",
+            "vi": "Khám phá ống hút giấy không keo 6/8/12mm, máy sản xuất 1200W, mì kiều mạch phơi nắng, giấm trái cây 24 tháng, rượu sake và thiết bị ủ rượu.",
         },
     },
     "/tools": {
@@ -226,12 +230,14 @@ SPA_PAGES: Dict[str, Dict[str, Dict[str, str]]] = {
             "en": "Smart Spec Calculator & ESG Plastic Reduction Optimizer | Wang Lai Biotech",
             "ja": "スマート仕様試算・ESG脱プラ計算機 | 台湾旺萊生技",
             "ko": "스마트 규격 계산기 및 ESG 절감 시뮬레이터 | 왕라이 바이오텍",
+            "vi": "Công Cụ Tính Thông Số & Giảm Nhựa ESG | Taiwan Wang Lai Biotech",
         },
         "desc": {
             "zh-TW": "即時試算無膠紙吸管客製口徑、包裝方案、參考報價、紙箱數、塑膠廢棄物減量與碳排節省效益。",
             "en": "Instantly estimate custom paper straw pricing, carton volume, plastic waste avoided, and CO2 reduction.",
             "ja": "紙ストローの口径・包装・数量から参考単価、箱数、プラスチック削減量、CO2削減効果を即時計算。",
             "ko": "종이빨대 구경·포장·수량별 예상 단가, 박스 수, 플라스틱 폐기물 및 탄소 감축량을 즉시 계산하세요.",
+            "vi": "Ước tính nhanh đơn giá, số thùng carton, lượng rác nhựa cắt giảm và lượng CO2 tiết kiệm.",
         },
     },
     "/certifications": {
@@ -241,12 +247,14 @@ SPA_PAGES: Dict[str, Dict[str, Dict[str, str]]] = {
             "en": "8 Global Certifications (OK compost HOME, FLUSTIX, FDA, Halal, ISO22000) | Wang Lai Biotech",
             "ja": "8大国際認証（OK compost HOME・FLUSTIX・FDA・ハラール・ISO22000）| 台湾旺萊生技",
             "ko": "8대 국제 인증 (OK compost HOME·FLUSTIX·FDA·할랄·ISO22000) | 대만 왕라이 바이오텍",
+            "vi": "8 Chứng Nhận Quốc Tế (OK compost HOME, FLUSTIX, FDA, Halal, ISO22000) | Wang Lai Biotech",
         },
         "desc": {
             "zh-TW": "完整公開歐盟家庭堆肥、FLUSTIX 減塑認證、美國 FDA、PEFC 森林、SGS 無 PFAS、ISO22000、HACCP 與印尼 MUI 清真認證。",
             "en": "Verified by EU TÜV OK compost HOME, FLUSTIX Plastic Reduction, US FDA, PEFC, SGS PFAS-Free, ISO22000, HACCP, and Indonesia MUI Halal.",
             "ja": "EU家庭用コンポスト、FLUSTIX、米国FDA、PEFC、SGS、ISO22000、HACCP、MUIハラール認証の詳細。",
             "ko": "EU 가정용 퇴비화, FLUSTIX 플라스틱 저감 인증, 미국 FDA, PEFC, SGS, ISO22000, HACCP, 인도네시아 MUI 할랄 인증 안내.",
+            "vi": "Chứng nhận EU TÜV OK compost HOME, FLUSTIX, FDA Hoa Kỳ, PEFC, SGS không PFAS, ISO22000, HACCP và MUI Halal.",
         },
     },
     "/gallery": {
@@ -256,12 +264,14 @@ SPA_PAGES: Dict[str, Dict[str, Dict[str, str]]] = {
             "en": "Original Website Photo Gallery, Patent Certificates & Archive | Wang Lai Biotech",
             "ja": "公式サイト実写ギャラリー・特許証書・技術アーカイブ | 台湾旺萊生技",
             "ko": "공식 웹사이트 실사 갤러리·특허 증서 및 기술 아카이브 | 대만 왕라이 바이오텍",
+            "vi": "Thư Viện Ảnh Thực Tế & Bằng Sáng Chế | Taiwan Wang Lai Biotech",
         },
         "desc": {
             "zh-TW": "完整收錄台灣旺萊生技原官網 59 張實拍照片（紙吸管、1200W成型機、專利證書、日曬蕎麥麵、6種口味純釀果醋、清酒威士忌與海外展覽）及完整技術資料。",
             "en": "Browse all 59 authentic photos from www.tw0909.com including paper straws, 1200W machinery, patent certificates, buckwheat noodles, fruit vinegar, sake, and global exhibitions.",
             "ja": "公式サイトの全59枚の実写写真（紙ストロー、成形機、特許証書、そば、果実酢、清酒、海外展示会）と技術資料を完全収録。",
             "ko": "공식 웹사이트의 모든 실사 사진 59장(종이빨대, 성형기, 특허 증서, 메밀국수, 과일식초, 사케, 해외 전시회)과 전체 기술 자료.",
+            "vi": "Xem trọn bộ 59 ảnh thực tế ống hút giấy, máy 1200W, bằng sáng chế, mì kiều mạch, giấm trái cây và triển lãm quốc tế.",
         },
     },
     "/about": {
@@ -271,12 +281,14 @@ SPA_PAGES: Dict[str, Dict[str, Dict[str, str]]] = {
             "en": "About Taiwan Wang Lai Biotech | Tainan Jiali HQ & Showroom",
             "ja": "企業情報・台南佳里ショールーム | 台湾旺萊生技株式会社",
             "ko": "회사 소개 및 타이난 자리 쇼룸 | 대만 왕라이 바이오텍",
+            "vi": "Về Taiwan Wang Lai Biotech | Trụ Sở & Showroom Đài Nam",
         },
         "desc": {
             "zh-TW": "董事長黃淇笙（建明）帶領台灣旺萊生技深耕台南佳里，以無膠專利紙吸管與農產生技研發服務全球客戶。",
             "en": "Led by Chairman Chi-Sheng Huang in Jiali, Tainan — pioneering sustainable packaging and artisan Taiwanese biotech.",
             "ja": "台南佳里を拠点に代表取締役会長 黃淇笙（建明）が率いる台湾旺萊生技の理念・アクセス情報。",
             "ko": "대만 타이난 자리구에 위치한 대만 왕라이 바이오텍의 비전, 연혁 및 오시는 길 안내.",
+            "vi": "Dưới sự dẫn dắt của Chủ tịch Chi-Sheng Huang tại Đài Nam — tiên phong bao bì xanh và công nghệ sinh học Đài Loan.",
         },
     },
     "/rfq": {
@@ -286,12 +298,14 @@ SPA_PAGES: Dict[str, Dict[str, Dict[str, str]]] = {
             "en": "Online Request for Quotation (RFQ) | Taiwan Wang Lai Biotech",
             "ja": "オンラインお見積り依頼（RFQ）| 台湾旺萊生技株式会社",
             "ko": "온라인 스마트 견적 요청 (RFQ) | 대만 왕라이 바이오텍",
+            "vi": "Yêu Cầu Báo Giá Trực Tuyến (RFQ) | Taiwan Wang Lai Biotech",
         },
         "desc": {
             "zh-TW": "多品項詢價與圖檔規格書上傳，支援 OEM/ODM 客製紙吸管、1200W 成型機整廠授權與農產食品批發。",
             "en": "Submit multi-item RFQ with artwork uploads for custom paper straws, 1200W machinery licensing, and artisan foods.",
             "ja": "複数品目の見積りと図面添付に対応。OEM紙ストロー・成形機・農産食品のお問い合わせはこちら。",
             "ko": "다중 품목 견적 및 디자인 파일 업로드 지원. OEM 종이빨대, 1200W 성형기, 농산 가공식품 문의.",
+            "vi": "Gửi yêu cầu báo giá đa sản phẩm kèm file thiết kế cho ống hút giấy OEM/ODM, máy 1200W và thực phẩm nông sản.",
         },
     },
 }

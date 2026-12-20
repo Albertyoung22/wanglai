@@ -9,14 +9,14 @@ from data.catalog import COMPANY_INFO, FAQS, PRODUCTS, CERTIFICATIONS
 
 def answer_user_query(query: str, lang: str = "zh-TW") -> Dict[str, Any]:
     q = (query or "").strip().lower()
-    if lang not in ("zh-TW", "en", "ja", "ko"):
+    if lang not in ("zh-TW", "en", "ja", "ko", "vi"):
         lang = "zh-TW"
 
     if not q:
         return {"reply": "", "suggestions": []}
 
     # 1. Contact / Address / Showroom intent
-    contact_kw = ["電話", "手機", "地址", "聯絡", "信箱", "展示中心", "董事長", "統編", "line", "官方line", "官line", "fb", "facebook", "粉專", "粉絲頁", "contact", "phone", "address", "email", "showroom", "連絡", "住所", "연락", "주소", "전화"]
+    contact_kw = ["電話", "手機", "地址", "聯絡", "信箱", "展示中心", "董事長", "統編", "line", "官方line", "官line", "fb", "facebook", "粉專", "粉絲頁", "contact", "phone", "address", "email", "showroom", "連絡", "住所", "연락", "주소", "전화", "liên hệ", "điện thoại", "địa chỉ"]
     if any(k in q for k in contact_kw):
         replies = {
             "zh-TW": (
@@ -59,6 +59,16 @@ def answer_user_query(query: str, lang: str = "zh-TW") -> Dict[str, Any]:
                 f"• 본사: {COMPANY_INFO['address']['ko']}\n"
                 f"• 전시 센터: {COMPANY_INFO['showroom']['ko']}"
             ),
+            "vi": (
+                f"📞 Liên hệ Công ty TNHH Công nghệ Sinh học Wang Lai Đài Loan:\n"
+                f"• Đại diện: {COMPANY_INFO['contact_person']['vi']}\n"
+                f"• LINE chính thức: {COMPANY_INFO['line_id']} ({COMPANY_INFO['line_url']})\n"
+                f"• Facebook: {COMPANY_INFO['facebook_url']}\n"
+                f"• Di động: {COMPANY_INFO['mobile']} | ĐT: {COMPANY_INFO['phone']}\n"
+                f"• Email: {COMPANY_INFO['email']}\n"
+                f"• Trụ sở: {COMPANY_INFO['address']['vi']}\n"
+                f"• Showroom: {COMPANY_INFO['showroom']['vi']}"
+            ),
         }
         return {"reply": replies[lang], "action_route": "/rfq"}
 
@@ -94,6 +104,7 @@ def answer_user_query(query: str, lang: str = "zh-TW") -> Dict[str, Any]:
             "en": f"🍍 Recommended: {top['name']['en']}\n{top['summary']['en']}\nKey Specs: {specs_preview}\nFeel free to add it to your RFQ cart in the Products center!",
             "ja": f"🍍 おすすめ製品「{top['name']['ja']}」：\n{top['summary']['ja']}\n主な仕様：{specs_preview}",
             "ko": f"🍍 추천 제품 「{top['name']['ko']}」:\n{top['summary']['ko']}\n주요 규격: {specs_preview}",
+            "vi": f"🍍 Sản phẩm đề xuất 「{top['name']['vi']}」:\n{top['summary']['vi']}\nThông số chính: {specs_preview}",
         }
         return {"reply": intro[lang], "action_route": "/products"}
 
@@ -120,6 +131,9 @@ def answer_user_query(query: str, lang: str = "zh-TW") -> Dict[str, Any]:
         ),
         "ko": (
             "🍍 문의해 주셔서 감사합니다! 대만 왕라이 바이오텍은 무접착 특허 종이빨대, 1200W 초절전 성형기, 햇볕 건조 메밀국수, 24개월 과일식초, 대만 사케 및 특허 액체 숙성 장치를 제공합니다. MOQ나 국제 인증에 대해 물어보세요!"
+        ),
+        "vi": (
+            "🍍 Cảm ơn bạn đã liên hệ! Taiwan Wang Lai Biotech chuyên cung cấp ống hút giấy không keo đạt bằng sáng chế (6/8/12mm), máy sản xuất 1200W siêu tiết kiệm điện, mì kiều mạch phơi nắng, giấm trái cây ủ 24 tháng, rượu sake Đài Loan và thiết bị ủ rượu Spinning Sufi. Hãy hỏi về MOQ, chứng nhận hoặc nhấn Báo giá ngay!"
         ),
     }
     return {"reply": fallback[lang], "action_route": "/rfq"}
