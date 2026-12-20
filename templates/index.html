@@ -477,23 +477,15 @@
             <div class="hl-panel active" data-hl-panel="straw">
               <div class="hl-panel-grid">
                 <div>
-                  <span class="pillar-tag">Bossway 專利單張熱壓</span>
+                  <span class="pillar-tag" data-i18n="straw_tag">{{ ui.straw_tag }}</span>
                   <h3 class="hl-title" data-i18n="hl_straw_title">{{ ui.hl_straw_title }}</h3>
-                  <table class="compare-table">
-                    <thead>
-                      <tr><th>比較項目</th><th>傳統螺旋紙吸管</th><th class="win-col">旺萊專利紙吸管</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><td>耐浸泡時間</td><td>約 30 分鐘軟化散開</td><td class="win-col"><strong>8 小時以上挺立</strong></td></tr>
-                      <tr><td>黏著劑與口感</td><td>需化學白膠、有紙味</td><td class="win-col"><strong>0% 膠水、無異味</strong></td></tr>
-                      <tr><td>紙材結構</td><td>3 條紙帶多層纏繞</td><td class="win-col"><strong>1 張食品級原紙</strong></td></tr>
-                      <tr><td>耐熱與保存</td><td>耐溫低、易受潮</td><td class="win-col"><strong>耐熱 60°C · 保存 2 年</strong></td></tr>
-                    </tbody>
+                  <table class="compare-table" data-i18n-html="straw_table_html">
+                    {{ ui.straw_table_html | safe }}
                   </table>
                 </div>
                 <div class="hl-visual">
                   <img src="/static/images/original/eco-friendly-paper-straws-the-sustainable-choice-for-a-better-planet_22_paper_straws_comparison_en.png" alt="Paper Straw Comparison" data-lightbox-src="/static/images/original/eco-friendly-paper-straws-the-sustainable-choice-for-a-better-planet_22_paper_straws_comparison_en.png" data-lightbox-cap="旺萊一體成型紙吸管 vs. 傳統紙吸管實測對比（點擊放大）" loading="lazy" />
-                  <p class="hl-img-hint">🔍 點擊實拍圖可放大檢視細節</p>
+                  <p class="hl-img-hint" data-i18n="hint_zoom_detail">{{ ui.hint_zoom_detail }}</p>
                 </div>
               </div>
 
@@ -507,25 +499,25 @@
                     <button type="button" class="yt-lite-trigger" data-yt-id="yMKqbpwzle8" data-yt-title="台灣旺萊 Bossway 一體成型紙吸管浸泡 48 小時縮時測試" aria-label="播放：浸泡 48 小時縮時測試">
                       <img src="https://i.ytimg.com/vi/yMKqbpwzle8/hqdefault.jpg" alt="浸泡 48 小時縮時測試" loading="lazy" />
                       <span class="yt-play-btn" aria-hidden="true"></span>
-                      <span class="yt-badge">48h 縮時實測</span>
+                      <span class="yt-badge" data-i18n="yt_s1_b">{{ ui.yt_s1_b }}</span>
                     </button>
-                    <p class="yt-lite-cap">一體成型紙吸管浸泡 48 小時測試（縮時攝影）</p>
+                    <p class="yt-lite-cap" data-i18n="yt_s1_c">{{ ui.yt_s1_c }}</p>
                   </article>
                   <article class="yt-lite-card">
                     <button type="button" class="yt-lite-trigger" data-yt-id="7AUIGqaijzA" data-yt-title="紙吸管承受度吊環測試" aria-label="播放：紙吸管承受度吊環測試">
                       <img src="https://i.ytimg.com/vi/7AUIGqaijzA/hqdefault.jpg" alt="紙吸管承受度吊環測試" loading="lazy" />
                       <span class="yt-play-btn" aria-hidden="true"></span>
-                      <span class="yt-badge">耐重實測</span>
+                      <span class="yt-badge" data-i18n="yt_s2_b">{{ ui.yt_s2_b }}</span>
                     </button>
-                    <p class="yt-lite-cap">紙吸管承受度吊環測試</p>
+                    <p class="yt-lite-cap" data-i18n="yt_s2_c">{{ ui.yt_s2_c }}</p>
                   </article>
                   <article class="yt-lite-card">
                     <button type="button" class="yt-lite-trigger" data-yt-id="QYl0kmfuarU" data-yt-title="Bossway 實測插飲料封膜" aria-label="播放：實測戳破飲料封膜">
                       <img src="https://i.ytimg.com/vi/QYl0kmfuarU/hqdefault.jpg" alt="Bossway 實測插飲料封膜" loading="lazy" />
                       <span class="yt-play-btn" aria-hidden="true"></span>
-                      <span class="yt-badge">封膜實測</span>
+                      <span class="yt-badge" data-i18n="yt_s3_b">{{ ui.yt_s3_b }}</span>
                     </button>
-                    <p class="yt-lite-cap">Bossway 實測一戳即破飲料封膜</p>
+                    <p class="yt-lite-cap" data-i18n="yt_s3_c">{{ ui.yt_s3_c }}</p>
                   </article>
                 </div>
               </div>
@@ -534,18 +526,10 @@
             <div class="hl-panel" data-hl-panel="machine">
               <div class="hl-panel-grid">
                 <div>
-                  <span class="pillar-tag">整廠輸出・全球專利授權</span>
+                  <span class="pillar-tag" data-i18n="machine_tag">{{ ui.machine_tag }}</span>
                   <h3 class="hl-title" data-i18n="hl_machine_title">{{ ui.hl_machine_title }}</h3>
-                  <table class="compare-table">
-                    <thead>
-                      <tr><th>設備規格</th><th>傳統螺旋纏繞機</th><th class="win-col">旺萊專利成型機</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><td>額定功率</td><td>&gt; 5,000 W 高耗電</td><td class="win-col"><strong>僅 1,200 W (省75%)</strong></td></tr>
-                      <tr><td>佔地面積</td><td>&gt; 700 × 500 cm</td><td class="win-col"><strong>700 × 150 cm (省70%)</strong></td></tr>
-                      <tr><td>機身材質</td><td>非全食品級不鏽鋼</td><td class="win-col"><strong>100% 食品級不鏽鋼</strong></td></tr>
-                      <tr><td>安全與定型</td><td>需膠水槽與烘乾</td><td class="win-col"><strong>免膠熱壓＋冷卻定型</strong></td></tr>
-                    </tbody>
+                  <table class="compare-table" data-i18n-html="machine_table_html">
+                    {{ ui.machine_table_html | safe }}
                   </table>
                 </div>
                 <div class="hl-visual" style="display:grid;gap:0.85rem;">
@@ -568,7 +552,7 @@
                   </div>
                   <div style="text-align:center;">
                     <img src="/static/images/original/eco-friendly-paper-straw-production-machine_44_Bossway_one-piece_formed_paper_straws_ma.png" alt="1200W Forming Machine" data-lightbox-src="/static/images/original/eco-friendly-paper-straw-production-machine_44_Bossway_one-piece_formed_paper_straws_ma.png" data-lightbox-cap="台灣旺萊 1200W 一體成型無膠紙吸管製造機實拍" loading="lazy" />
-                    <p class="hl-img-hint">🔍 點擊實拍圖可放大檢視機台</p>
+                    <p class="hl-img-hint" data-i18n="hint_zoom_machine">{{ ui.hint_zoom_machine }}</p>
                   </div>
                 </div>
               </div>
@@ -600,9 +584,9 @@
                     <button type="button" class="yt-lite-trigger" data-yt-id="45MV6EWQsKU" data-yt-title="單張紙一體成型！旺萊無膠紙吸管製程大公開" aria-label="播放：單張紙一體成型！旺萊無膠紙吸管製程大公開">
                       <img src="https://i.ytimg.com/vi/45MV6EWQsKU/hqdefault.jpg" alt="單張紙一體成型！旺萊無膠紙吸管製程大公開" loading="lazy" />
                       <span class="yt-play-btn" aria-hidden="true"></span>
-                      <span class="yt-badge">最新製程公開</span>
+                      <span class="yt-badge" data-i18n="yt_m1_b">{{ ui.yt_m1_b }}</span>
                     </button>
-                    <p class="yt-lite-cap">單張紙一體成型！旺萊無膠紙吸管製程大公開</p>
+                    <p class="yt-lite-cap" data-i18n="yt_m1_c">{{ ui.yt_m1_c }}</p>
                   </article>
                   <article class="yt-lite-card">
                     <div class="straw-video-wrap">
@@ -615,13 +599,13 @@
                         preload="metadata"
                       ></video>
                     </div>
-                    <p class="yt-lite-cap">🎬 BOSSWAY 專利紙吸管成型機 3D CG 完整介紹（含中文配音）</p>
+                    <p class="yt-lite-cap" data-i18n="yt_m2_c">{{ ui.yt_m2_c }}</p>
                   </article>
                   <article class="yt-lite-card">
                     <button type="button" class="yt-lite-trigger" data-yt-id="S1w4dWS2etk" data-yt-title="傳統捲管機 vs. Bossway 紙吸管成型機對比" aria-label="播放：傳統捲管機與 Bossway 成型機對比">
                       <img src="https://i.ytimg.com/vi/S1w4dWS2etk/hqdefault.jpg" alt="傳統捲管機 vs. Bossway 成型機對比" loading="lazy" />
                       <span class="yt-play-btn" aria-hidden="true"></span>
-                      <span class="yt-badge">機台對比</span>
+                      <span class="yt-badge" data-i18n="yt_m3_b">{{ ui.yt_m3_b }}</span>
                     </button>
                     <p class="yt-lite-cap">傳統螺旋捲管機 vs. Bossway 專利成型機對比</p>
                   </article>
@@ -632,9 +616,9 @@
             <div class="hl-panel" data-hl-panel="noodles">
               <div class="hl-panel-grid">
                 <div>
-                  <span class="pillar-tag">日本蕎麥工藝 × 台南關廟日曬</span>
+                  <span class="pillar-tag" data-i18n="noodles_tag">{{ ui.noodles_tag }}</span>
                   <h3 class="hl-title" data-i18n="hl_noodles_title">{{ ui.hl_noodles_title }}</h3>
-                  <p class="muted-text" style="margin-bottom:0.85rem;">遠赴日本汲取道地蕎麥製麵技藝，融合台南關廟傳統低溫自然日曬工法，賦予麵條濃郁香氣與彈牙口感，無油炸卻擁有拉麵般 Q 彈嚼勁。</p>
+                  <p class="muted-text" style="margin-bottom:0.85rem;" data-i18n="noodles_intro">{{ ui.noodles_intro }}</p>
                   <ol class="craft-steps">
                     <li><strong>1. 手工揉麵</strong>：依當日溫濕度精準調配水份與攪拌時間，成就順滑不黏的麵筋彈性。</li>
                     <li><strong>2. 多道壓延</strong>：反覆壓延增強延展性，無油炸卻擁有滑順 Q 彈拉麵口感。</li>
@@ -644,13 +628,13 @@
                   </ol>
                   <div class="noodle-flavors-grid">
                     <div class="flavor-pill" data-lightbox-src="/static/images/original/buckwheat-noodles_02_Guanmiao-Buckwheat-Noodles.png" data-lightbox-cap="關廟日曬養生蕎麥麵 — 經典原味蕎麥">
-                      <img src="/static/images/original/buckwheat-noodles_02_Guanmiao-Buckwheat-Noodles.png" alt="經典原味蕎麥麵" loading="lazy" /><span>經典原味</span>
+                      <img src="/static/images/original/buckwheat-noodles_02_Guanmiao-Buckwheat-Noodles.png" alt="經典原味蕎麥麵" loading="lazy" /><span data-i18n="noodles_f1">{{ ui.noodles_f1 }}</span>
                     </div>
                     <div class="flavor-pill" data-lightbox-src="/static/images/original/buckwheat-noodles_03_Guanmiao-Turmeric-Noodles.png" data-lightbox-cap="關廟日曬養生蕎麥麵 — 養生薑黃風味">
-                      <img src="/static/images/original/buckwheat-noodles_03_Guanmiao-Turmeric-Noodles.png" alt="養生薑黃蕎麥麵" loading="lazy" /><span>養生薑黃</span>
+                      <img src="/static/images/original/buckwheat-noodles_03_Guanmiao-Turmeric-Noodles.png" alt="養生薑黃蕎麥麵" loading="lazy" /><span data-i18n="noodles_f2">{{ ui.noodles_f2 }}</span>
                     </div>
                     <div class="flavor-pill" data-lightbox-src="/static/images/original/buckwheat-noodles_04_3Q-Noodles.png" data-lightbox-cap="關廟日曬養生蕎麥麵 — 3Q 綜合（火龍果／薑黃／抹茶）">
-                      <img src="/static/images/original/buckwheat-noodles_04_3Q-Noodles.png" alt="3Q 綜合日曬麵" loading="lazy" /><span>3Q 綜合</span>
+                      <img src="/static/images/original/buckwheat-noodles_04_3Q-Noodles.png" alt="3Q 綜合日曬麵" loading="lazy" /><span data-i18n="noodles_f3">{{ ui.noodles_f3 }}</span>
                     </div>
                   </div>
                 </div>
@@ -732,27 +716,27 @@
             <div class="hl-panel" data-hl-panel="vinegar">
               <div class="hl-panel-grid">
                 <div>
-                  <span class="pillar-tag">24 個月陳釀生醋 × 物理醇化</span>
+                  <span class="pillar-tag" data-i18n="vinegar_tag">{{ ui.vinegar_tag }}</span>
                   <h3 class="hl-title" data-i18n="hl_vinegar_title">{{ ui.hl_vinegar_title }}</h3>
-                  <p class="muted-text" style="margin-bottom:1rem;">嚴選台灣當季水果古法三階段發酵陳釀逾 24 個月；同時以澤爾多維奇旋轉動能原理柔化清酒與威士忌酒體。</p>
+                  <p class="muted-text" style="margin-bottom:1rem;" data-i18n="vinegar_intro">{{ ui.vinegar_intro }}</p>
                   <div class="vinegar-flavors-grid">
                     <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_10_fruit-vinegar_1_Pineapple.png" data-lightbox-cap="24個月純釀鳳梨果醋">
-                      <img src="/static/images/original/fruit-vinegar_10_fruit-vinegar_1_Pineapple.png" alt="Pineapple" loading="lazy" /><span>鳳梨</span>
+                      <img src="/static/images/original/fruit-vinegar_10_fruit-vinegar_1_Pineapple.png" alt="Pineapple" loading="lazy" /><span data-i18n="vf_1">{{ ui.vf_1 }}</span>
                     </div>
                     <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_11_fruit-vinegar_2_Mango.png" data-lightbox-cap="24個月純釀芒果果醋">
-                      <img src="/static/images/original/fruit-vinegar_11_fruit-vinegar_2_Mango.png" alt="Mango" loading="lazy" /><span>芒果</span>
+                      <img src="/static/images/original/fruit-vinegar_11_fruit-vinegar_2_Mango.png" alt="Mango" loading="lazy" /><span data-i18n="vf_2">{{ ui.vf_2 }}</span>
                     </div>
                     <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_12_fruit-vinegar_3_Lychee.png" data-lightbox-cap="24個月純釀荔枝果醋">
-                      <img src="/static/images/original/fruit-vinegar_12_fruit-vinegar_3_Lychee.png" alt="Lychee" loading="lazy" /><span>荔枝</span>
+                      <img src="/static/images/original/fruit-vinegar_12_fruit-vinegar_3_Lychee.png" alt="Lychee" loading="lazy" /><span data-i18n="vf_3">{{ ui.vf_3 }}</span>
                     </div>
                     <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_13_fruit-vinegar_4_Apple.png" data-lightbox-cap="24個月純釀蘋果果醋">
-                      <img src="/static/images/original/fruit-vinegar_13_fruit-vinegar_4_Apple.png" alt="Apple" loading="lazy" /><span>蘋果</span>
+                      <img src="/static/images/original/fruit-vinegar_13_fruit-vinegar_4_Apple.png" alt="Apple" loading="lazy" /><span data-i18n="vf_4">{{ ui.vf_4 }}</span>
                     </div>
                     <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_14_fruit-vinegar_5_Orange.png" data-lightbox-cap="24個月純釀柳橙果醋">
-                      <img src="/static/images/original/fruit-vinegar_14_fruit-vinegar_5_Orange.png" alt="Orange" loading="lazy" /><span>柳橙</span>
+                      <img src="/static/images/original/fruit-vinegar_14_fruit-vinegar_5_Orange.png" alt="Orange" loading="lazy" /><span data-i18n="vf_5">{{ ui.vf_5 }}</span>
                     </div>
                     <div class="flavor-pill" data-lightbox-src="/static/images/original/fruit-vinegar_15_fruit-vinegar_6_Pear.png" data-lightbox-cap="24個月純釀水梨果醋">
-                      <img src="/static/images/original/fruit-vinegar_15_fruit-vinegar_6_Pear.png" alt="Pear" loading="lazy" /><span>水梨</span>
+                      <img src="/static/images/original/fruit-vinegar_15_fruit-vinegar_6_Pear.png" alt="Pear" loading="lazy" /><span data-i18n="vf_6">{{ ui.vf_6 }}</span>
                     </div>
                   </div>
                 </div>
