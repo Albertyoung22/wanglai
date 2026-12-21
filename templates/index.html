@@ -21,6 +21,22 @@
 
   <link rel="stylesheet" href="/static/css/style.css?v=20261219d" />
 
+  {% if tracking and tracking.gtm_id %}
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ tracking.gtm_id }}');</script>
+  {% endif %}
+  {% if tracking and (tracking.ga4_id or tracking.ads_id) %}
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ tracking.ga4_id or tracking.ads_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    {% if tracking.ga4_id %}gtag('config', '{{ tracking.ga4_id }}');{% endif %}
+    {% if tracking.ads_id %}gtag('config', '{{ tracking.ads_id }}');{% endif %}
+  </script>
+  {% endif %}
+
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">{{ json_ld | safe }}</script>
 </head>
@@ -1476,7 +1492,7 @@
   <audio id="tts-audio-player" preload="none"></audio>
 
   <script id="bootstrap-data" type="application/json">{{ bootstrap_json | safe }}</script>
-  <script src="/static/js/app.js?v=20261220a"></script>
+  <script src="/static/js/app.js?v=20261221a"></script>
   <script src="/static/js/boba_physics.js?v=20261220a" defer></script>
   <script src="/static/js/esg_physics.js?v=20261220a" defer></script>
   <script src="/static/js/interactive_labs.js?v=20261220a" defer></script>

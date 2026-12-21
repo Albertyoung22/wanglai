@@ -577,6 +577,7 @@
         fb.className = "rfq-feedback success";
         fb.textContent = t("rfq_success").replace("{id}", json.id);
         fb.hidden = false;
+        wlTrack("generate_lead", { landing_page: "main_rfq", rfq_id: json.id || "", lang: state.lang });
         rfqForm.reset();
         state.cart = [];
         saveCart();
@@ -1050,6 +1051,30 @@
     );
     lazyVideos.forEach((v) => io.observe(v));
   }
+
+  // ---------- Conversion Tracking Helper (GA4 / GTM / Google Ads) ----------
+  function wlTrack(eventName, params = {}) {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, params);
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: eventName }, params));
+    } catch (_) {}
+  }
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    if (href.includes("lin.ee/") || href.includes("line.me")) {
+      wlTrack("click_line", { location: state.route || "/" });
+    } else if (href.startsWith("mailto:")) {
+      wlTrack("click_email", { location: state.route || "/" });
+    } else if (href.includes("wa.me/")) {
+      wlTrack("click_whatsapp", { location: state.route || "/" });
+    }
+  });
 
   // ---------- Boot ----------
   setLanguage(state.lang);

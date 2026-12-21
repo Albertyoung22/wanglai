@@ -52,3 +52,9 @@ class Config:
 
     # Site canonical URL
     SITE_URL = os.environ.get("SITE_URL", "https://www.tw0909.com").rstrip("/")
+
+    # Marketing & Conversion Tracking (set in Render / .env when ready; empty = disabled)
+    GA4_MEASUREMENT_ID = os.environ.get("GA4_MEASUREMENT_ID", "").strip()  # e.g. G-XXXXXXXXXX
+    GTM_CONTAINER_ID = os.environ.get("GTM_CONTAINER_ID", "").strip()      # e.g. GTM-XXXXXXX
+    GOOGLE_ADS_ID = os.environ.get("GOOGLE_ADS_ID", "").strip()            # e.g. AW-XXXXXXXXXX
+    WHATSAPP_NUMBER = os.environ.get("WHATSAPP_NUMBER", "").strip()        # digits only, e.g. 886975929905

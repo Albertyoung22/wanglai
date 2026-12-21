@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You for Your Inquiry | Taiwan Wang Lai Biotech</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  {% if tracking.gtm_id %}
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ tracking.gtm_id }}');</script>
+  {% endif %}
+  {% if tracking.ga4_id or tracking.ads_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ tracking.ga4_id or tracking.ads_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    {% if tracking.ga4_id %}gtag('config', '{{ tracking.ga4_id }}');{% endif %}
+    {% if tracking.ads_id %}gtag('config', '{{ tracking.ads_id }}');{% endif %}
+  </script>
+  {% endif %}
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f6faf7; color: #0f172a; margin: 0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .ty-card {
+      background: #fff; border: 1.5px solid #a7f3d0; border-radius: 24px;
+      max-width: 560px; width: 100%; padding: 2.5rem 2rem; text-align: center;
+      box-shadow: 0 20px 48px rgba(15, 61, 46, 0.1);
+    }
+    .ty-icon {
+      width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 1.1rem;
+      background: #ecfdf5; color: #15803d; display: flex; align-items: center;
+      justify-content: center; font-size: 2rem; font-weight: 900;
+    }
+    h1 { color: #0f3d2e; font-size: 1.75rem; margin: 0 0 0.65rem; }
+    p { color: #475569; line-height: 1.65; margin: 0 0 1rem; font-size: 0.96rem; }
+    .ref-pill {
+      display: inline-block; background: #ecfdf5; border: 1px solid #a7f3d0;
+      color: #0f3d2e; font-weight: 800; padding: 0.45rem 1rem; border-radius: 999px;
+      margin-bottom: 1.4rem; font-size: 0.9rem;
+    }
+    .ty-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.2rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.72rem 1.3rem; border-radius: 999px; font-weight: 800;
+      text-decoration: none; font-size: 0.9rem;
+    }
+    .btn-primary { background: linear-gradient(135deg, #0f3d2e, #15803d); color: #fff; }
+    .btn-line { background: #06c755; color: #fff; }
+    .btn-outline { border: 1.5px solid #0f3d2e; color: #0f3d2e; }
+  </style>
+</head>
+<body>
+  <main class="ty-card">
+    <div class="ty-icon">✓</div>
+    <h1>Thank You! Your Quote Request Is Received.</h1>
+    <div class="ref-pill" id="ty-ref" style="display:none;"></div>
+    <p>Our Taiwan export team will review your inquiry and reply by email within <strong>1 business day</strong> with specifications, lead time, and pricing.</p>
+    <p>Need faster assistance? Reach us directly via Official LINE or email at <a href="mailto:{{ company.email }}" style="color:#0f3d2e;font-weight:700;" data-track-event="click_email">{{ company.email }}</a>.</p>
+    <div class="ty-actions">
+      <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="btn btn-line" data-track-event="click_line">Official LINE {{ company.line_id }}</a>
+      <a href="{{ site_prefix }}/?lang=en" class="btn btn-primary">Explore Full Website</a>
+      <a href="{{ site_prefix }}/certifications?lang=en" class="btn btn-outline">View 8 Certifications</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const p = new URLSearchParams(window.location.search);
+      const ref = p.get("ref") || "";
+      const lp = p.get("lp") || "direct";
+      if (ref) {
+        const el = document.getElementById("ty-ref");
+        el.textContent = "Reference ID: " + ref;
+        el.style.display = "inline-block";
+      }
+      // Fire generate_lead once per reference ID if not already fired on submit
+      try {
+        const key = "wl_lead_fired_" + (ref || "ty");
+        if (!sessionStorage.getItem(key)) {
+          if (typeof window.gtag === "function") {
+            window.gtag("event", "generate_lead", { landing_page: lp, rfq_id: ref });
+          }
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: "generate_lead", landing_page: lp, rfq_id: ref });
+          sessionStorage.setItem(key, "1");
+        }
+      } catch (e) {}
+
+      document.addEventListener("click", function (e) {
+        const el = e.target.closest("[data-track-event]");
+        if (!el) return;
+        const ev = el.getAttribute("data-track-event");
+        if (typeof window.gtag === "function") window.gtag("event", ev, { landing_page: "thank-you" });
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: ev, landing_page: "thank-you" });
+      });
+    })();
+  </script>
+</body>
+</html>

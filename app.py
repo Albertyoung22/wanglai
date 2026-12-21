@@ -400,6 +400,165 @@ def _build_json_ld(path: str, lang: str) -> str:
     return json.dumps(graph, ensure_ascii=False)
 
 
+def _get_tracking_ctx() -> Dict[str, str]:
+    return {
+        "ga4_id": Config.GA4_MEASUREMENT_ID,
+        "gtm_id": Config.GTM_CONTAINER_ID,
+        "ads_id": Config.GOOGLE_ADS_ID,
+        "whatsapp_number": Config.WHATSAPP_NUMBER,
+    }
+
+
+EN_LANDING_PAGES = {
+    "straws": {
+        "slug": "straws",
+        "meta_title": "Glue-Free & PFAS-Free Paper Straws Wholesale | Taiwan Factory | Wang Lai Biotech",
+        "meta_desc": "Single-sheet thermo-pressed glue-free paper straws that stay rigid for 8+ hours. 0% glue, 0% plastic lining, 0% PFAS. OK compost HOME, FLUSTIX, FDA, Halal & ISO 22000 certified.",
+        "eyebrow": "🇹🇼 Direct Taiwan Manufacturer · 0% Glue · 0% PFAS",
+        "h1": "Glue-Free Paper Straws That Stay Rigid for 8+ Hours",
+        "sub": "Single-sheet thermo-pressed straws with 0% glue, 0% plastic lining and 0% PFAS — made in Taiwan for beverage brands, cafés and distributors.",
+        "cta_label": "Request a Quote",
+        "highlights": [
+            "8+ Hours Soggy-Free",
+            "0% Glue & 0% Plastic Lining",
+            "6mm / 8mm / 12mm Boba",
+            "OEM & Custom Packaging",
+        ],
+        "video_path": "/static/videos/wanglai_contrast_20s.mp4",
+        "poster_path": "/static/images/cg/straw_contrast_poster.jpg",
+        "video_badge": "▶ 20s Real Test: Legacy 30-Min Soggy vs. Wang Lai 8h+ Rigid",
+        "specs_title": "Full Wholesale Sizes & OEM Specifications",
+        "specs_sub": "Engineered from a single continuous sheet of food-grade paper — no papery taste, clean seal piercing, and 100% home compostable.",
+        "spec_cards": [
+            {
+                "tag": "6mm · Coffee & Juice",
+                "title": "6mm Standard Beverage Straws",
+                "desc": "Ideal for iced coffee, juices, cocktails and soft drinks. Available in 18cm / 21cm lengths, natural kraft or pure white, bulk or individually wrapped.",
+            },
+            {
+                "tag": "8mm · Tea & Smoothies",
+                "title": "8mm Tea & Smoothie Straws",
+                "desc": "Designed for iced tea, shakes and blended drinks. Maintains crisp rigidity for 8+ hours without unraveling or leaving a papery aftertaste.",
+            },
+            {
+                "tag": "12mm · Bubble Tea / Boba",
+                "title": "12mm Reinforced Beveled Boba Straws",
+                "desc": "Heavy-duty beveled tip pierces boba cup sealing films cleanly in one push while delivering smooth tapioca pearl flow. OEM laser-engraved logo supported.",
+            },
+        ],
+        "compare_title": "Why Beverage Brands Switch to Bossway One-Piece Straws",
+        "compare_sub": "Side-by-side comparison against conventional 3-ply spiral-wound paper straws.",
+        "compare_old_col": "Traditional Spiral Paper Straws",
+        "compare_new_col": "Wang Lai Glue-Free One-Piece Straws",
+        "compare_rows": [
+            ("Soak Endurance", "Softens & unravels in ~30 min", "Stays rigid for 8+ hours"),
+            ("Adhesives & Taste", "Uses chemical white glue, papery odor", "0% glue, 0% plastic lining, neutral taste"),
+            ("Paper Structure", "3-strip spiral winding", "1 single sheet food-grade thermo-pressed"),
+            ("PFAS & Compostability", "Often coated or hard to decompose", "0% PFAS · OK compost HOME & FLUSTIX certified"),
+            ("Boba Seal Piercing", "Tip bends easily on cup film", "Reinforced 12mm beveled tip pierces cleanly"),
+        ],
+        "faqs": [
+            {
+                "q": "Are they home compostable?",
+                "a": "Yes. Our straws are made from 100% food-grade paper with zero glue and zero plastic lining, certified to EU OK compost HOME and FLUSTIX plastic-free standards.",
+            },
+            {
+                "q": "Do they contain PFAS or plastic lining?",
+                "a": "No. They are 0% PFAS, 0% chemical adhesive, and 0% plastic lining, compliant with US FDA food-contact standards, ISO 22000, HACCP and MUI Halal.",
+            },
+            {
+                "q": "Can you do OEM printing and custom sizes?",
+                "a": "Yes. We support 6mm, 8mm and 12mm diameters, 18cm / 21cm lengths, flat or beveled tips, chemical-free laser-engraved logos, and custom individual paper wrapping.",
+            },
+            {
+                "q": "What is the MOQ and lead time?",
+                "a": "MOQ and production lead time depend on diameter, packaging format and OEM customization. Submit your target specs and quantity in the form to receive an exact schedule and quotation.",
+            },
+            {
+                "q": "Can we request samples?",
+                "a": "Yes. Please share your company details, country and preferred sizes in the quote form and our export team will confirm sample availability and shipping details.",
+            },
+        ],
+        "form_title": "Request Factory-Direct Wholesale Quote",
+        "form_sub": "Reply within 1 business day with spec sheet, MOQ, lead time and FOB/CIF pricing.",
+        "message_placeholder": "Tell us your target sizes (6mm / 8mm / 12mm), packaging (bulk / wrapped / OEM), estimated quantity and destination port...",
+        "default_sku": "WL-PS-12",
+        "default_prod_name": "Glue-Free Paper Straws Wholesale (6mm / 8mm / 12mm)",
+    },
+    "machine": {
+        "slug": "machine",
+        "meta_title": "1200W Glue-Free Paper Straw Making Machine | No Drying Oven | Taiwan Wang Lai",
+        "meta_desc": "Patented 1200W single-sheet one-piece paper straw forming machine. No glue tanks, no drying ovens, 75%+ power savings, 100% food-grade stainless steel. Turnkey lines from Taiwan.",
+        "eyebrow": "🇹🇼 Global Patented Equipment · Turnkey Lines & Licensing",
+        "h1": "1200W Glue-Free Paper Straw Machine — No Drying Oven",
+        "sub": "Single-sheet, one-piece forming with no glue tanks and no drying ovens. 75%+ less power than legacy spiral-winding lines.",
+        "cta_label": "Get Specs & Quote",
+        "highlights": [
+            "Only 1,200W Power (-75%)",
+            "No Glue Tank · No Drying Oven",
+            "100% Food-Grade Stainless Steel",
+            "Global Shipping & Licensing",
+        ],
+        "video_path": "/static/videos/cg_bossway_machine_full.mp4",
+        "poster_path": "/static/images/cg/cg_bossway_machine_full.jpg",
+        "video_badge": "▶ 3D CG Overview: 7-Station Automated Glue-Free Production Line",
+        "specs_title": "Key Engineering Advantages for Modern Factories",
+        "specs_sub": "Eliminate glue cleanup, drying tunnels and high energy bills with Taiwan Wang Lai's patented single-sheet thermo-pressing line.",
+        "spec_cards": [
+            {
+                "tag": "1,200W Ultra-Low Power",
+                "title": "75%+ Lower Electricity Cost",
+                "desc": "Consumes only 1,200W compared to 5,000W+ on legacy spiral machines — and eliminates energy-hungry drying ovens completely.",
+            },
+            {
+                "tag": "700 × 150 cm Footprint",
+                "title": "Compact 7-Station Automated Line",
+                "desc": "Integrates dual-roll auto paper splicing, laser mark sensing, glue-free thermo-forming, water-cooling shaping, speed sensor and dual-stage flying saw.",
+            },
+            {
+                "tag": "Turnkey & Patent Licensing",
+                "title": "100% Food-Grade Stainless Steel",
+                "desc": "Hygienic stainless steel construction with intuitive HMI touchscreen. Available for turnkey plant export, training and global patent licensing.",
+            },
+        ],
+        "compare_title": "1200W One-Piece Machine vs. Legacy 5000W Spiral Winding Machine",
+        "compare_sub": "Lower CAPEX footprint, lower OPEX electricity, and zero adhesive waste.",
+        "compare_old_col": "Legacy Spiral Winding Machine",
+        "compare_new_col": "Bossway 1200W One-Piece Machine",
+        "compare_rows": [
+            ("Rated Power", "> 5,000 W high consumption", "Only 1,200 W (75%+ power savings)"),
+            ("Factory Footprint", "> 700 × 500 cm + drying tunnel", "Compact 700 × 150 cm (-70% space)"),
+            ("Adhesive & Drying", "Requires glue tanks & drying ovens", "0% glue · No drying oven needed"),
+            ("Paper Feeding", "3 separate paper strips", "1 single continuous paper strip"),
+            ("Machine Body", "Partial painted steel", "100% food-grade stainless steel + HMI"),
+        ],
+        "faqs": [
+            {
+                "q": "Does the machine really need no glue and no drying oven?",
+                "a": "Yes. Our patented thermo-pressing and water-cooling stations form a single sheet of food-grade paper directly into a rigid straw with zero glue tanks and zero drying ovens.",
+            },
+            {
+                "q": "What straw sizes can one line produce?",
+                "a": "The machine supports standard 6mm, 8mm and 12mm boba paper straws (custom tooling available) as well as optional inline laser logo marking and individual paper wrapping.",
+            },
+            {
+                "q": "Do you provide turnkey installation and overseas shipping?",
+                "a": "Yes. We ship globally from Taiwan and offer complete turnkey production line consulting, technical training and regional patent licensing.",
+            },
+            {
+                "q": "How can I receive full technical specs, output data and pricing?",
+                "a": "Submit your company email, country and target monthly capacity in the quote form—our engineering export team will send the full machine dossier and quotation within 1 business day.",
+            },
+        ],
+        "form_title": "Get Full Machine Specs, Output Data & Quote",
+        "form_sub": "Direct from Taiwan Wang Lai Biotech — receive technical brochure, layout and turnkey pricing.",
+        "message_placeholder": "Tell us your target monthly output, straw sizes (6mm/8mm/12mm), whether you need wrapping/laser modules and destination country...",
+        "default_sku": "WL-MC-1200",
+        "default_prod_name": "1200W Patented Glue-Free Paper Straw Forming Machine",
+    },
+}
+
+
 def _render_spa_page(route_path: str):
     lang = _resolve_lang()
     meta = SPA_PAGES.get(route_path, SPA_PAGES["/"])
@@ -431,6 +590,7 @@ def _render_spa_page(route_path: str):
         certifications=CERTIFICATIONS,
         faqs=FAQS,
         initial_section=meta["section"],
+        tracking=_get_tracking_ctx(),
         bootstrap_json=json.dumps(bootstrap_data, ensure_ascii=False),
     )
     if Config.MEDIA_CDN_BASE:
@@ -474,6 +634,51 @@ def route_about():
 @app.route("/rfq")
 def route_rfq():
     return _render_spa_page("/rfq")
+
+
+@app.route("/en/straws")
+@app.route("/en/straws/")
+def route_en_straws():
+    lp = EN_LANDING_PAGES["straws"]
+    return render_template(
+        "en_landing.html",
+        lp=lp,
+        company=COMPANY_INFO,
+        tracking=_get_tracking_ctx(),
+        canonical_url=f"{Config.SITE_URL}/en/straws",
+        media_base=Config.MEDIA_CDN_BASE,
+        site_prefix="",
+        rfq_endpoint="/api/rfq",
+        thank_you_url="/thank-you",
+    )
+
+
+@app.route("/en/machine")
+@app.route("/en/machine/")
+def route_en_machine():
+    lp = EN_LANDING_PAGES["machine"]
+    return render_template(
+        "en_landing.html",
+        lp=lp,
+        company=COMPANY_INFO,
+        tracking=_get_tracking_ctx(),
+        canonical_url=f"{Config.SITE_URL}/en/machine",
+        media_base=Config.MEDIA_CDN_BASE,
+        site_prefix="",
+        rfq_endpoint="/api/rfq",
+        thank_you_url="/thank-you",
+    )
+
+
+@app.route("/thank-you")
+@app.route("/thank-you/")
+def route_thank_you():
+    return render_template(
+        "thank_you.html",
+        company=COMPANY_INFO,
+        tracking=_get_tracking_ctx(),
+        site_prefix="",
+    )
 
 
 @app.route("/admin")
@@ -535,9 +740,9 @@ def sitemap_xml():
     site_base = (request.url_root or Config.SITE_URL).rstrip("/")
     today = time.strftime("%Y-%m-%d", time.gmtime())
     urls = []
-    for route_path in SPA_PAGES.keys():
+    for route_path in list(SPA_PAGES.keys()) + ["/en/straws", "/en/machine"]:
         loc = f"{site_base}{route_path if route_path != '/' else '/'}"
-        prio = "1.0" if route_path == "/" else "0.8"
+        prio = "1.0" if route_path == "/" else ("0.9" if route_path.startswith("/en/") else "0.8")
         urls.append(f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>{prio}</priority></url>")
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

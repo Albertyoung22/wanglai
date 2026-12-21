@@ -18,7 +18,7 @@ from pathlib import Path
 
 import edge_tts
 
-from app import app, SPA_PAGES, _build_json_ld
+from app import app, SPA_PAGES, EN_LANDING_PAGES, _build_json_ld, _get_tracking_ctx
 from data.catalog import CATEGORIES, CERTIFICATIONS, COMPANY_INFO, FAQS, PRODUCTS, SUPPORTED_LANGS
 from data.i18n_ui import UI_TRANSLATIONS
 from services.tts_service import VOICE_MAP
@@ -822,7 +822,33 @@ def build_index_and_frontend():
         src_js = BASE_DIR / "static" / "js" / extra_js
         if src_js.exists():
             shutil.copy2(src_js, DIST_DIR / "static" / "js" / extra_js)
-    print("Built dist_nss/index.html and static/js/app_nss.js")
+
+    with app.app_context():
+        for slug, lp in EN_LANDING_PAGES.items():
+            lp_html = app.jinja_env.get_template("en_landing.html").render(
+                lp=lp,
+                company=COMPANY_INFO,
+                tracking=_get_tracking_ctx(),
+                canonical_url=f"https://fapolu.com.tw{BASE_URL}/en/{slug}",
+                media_base=BASE_URL,
+                site_prefix=BASE_URL,
+                rfq_endpoint=f"{BASE_URL}/api/rfq.php",
+                thank_you_url=f"{BASE_URL}/thank-you/",
+            )
+            lp_dir = DIST_DIR / "en" / slug
+            lp_dir.mkdir(parents=True, exist_ok=True)
+            (lp_dir / "index.html").write_text(lp_html, encoding="utf-8")
+
+        ty_html = app.jinja_env.get_template("thank_you.html").render(
+            company=COMPANY_INFO,
+            tracking=_get_tracking_ctx(),
+            site_prefix=BASE_URL,
+        )
+        ty_dir = DIST_DIR / "thank-you"
+        ty_dir.mkdir(parents=True, exist_ok=True)
+        (ty_dir / "index.html").write_text(ty_html, encoding="utf-8")
+
+    print("Built dist_nss/index.html, /en/straws, /en/machine, /thank-you, and static/js/app_nss.js")
 
 
 def write_seo_files():
@@ -830,9 +856,9 @@ def write_seo_files():
     robots = f"User-agent: *\nAllow: /\nDisallow: {BASE_URL}/admin.php\nDisallow: {BASE_URL}/api/\nSitemap: {site_base}/sitemap.xml\n"
     (DIST_DIR / "robots.txt").write_text(robots, encoding="utf-8")
     urls = []
-    for route_path in SPA_PAGES.keys():
+    for route_path in list(SPA_PAGES.keys()) + ["/en/straws", "/en/machine"]:
         loc = f"{site_base}{route_path if route_path != '/' else '/'}"
-        prio = "1.0" if route_path == "/" else "0.8"
+        prio = "1.0" if route_path == "/" else ("0.9" if route_path.startswith("/en/") else "0.8")
         urls.append(f"  <url><loc>{loc}</loc><changefreq>weekly</changefreq><priority>{prio}</priority></url>")
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

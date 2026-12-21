@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ lp.meta_title }}</title>
+  <meta name="description" content="{{ lp.meta_desc }}" />
+  <link rel="canonical" href="{{ canonical_url }}" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{ lp.meta_title }}" />
+  <meta property="og:description" content="{{ lp.meta_desc }}" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <meta property="og:image" content="{{ media_base }}{{ lp.poster_path }}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  {% if tracking.gtm_id %}
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ tracking.gtm_id }}');</script>
+  {% endif %}
+  {% if tracking.ga4_id or tracking.ads_id %}
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ tracking.ga4_id or tracking.ads_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    {% if tracking.ga4_id %}gtag('config', '{{ tracking.ga4_id }}');{% endif %}
+    {% if tracking.ads_id %}gtag('config', '{{ tracking.ads_id }}');{% endif %}
+  </script>
+  {% endif %}
+
+  <style>
+    :root {
+      --emerald-deep: #0f3d2e;
+      --emerald: #15803d;
+      --emerald-soft: #ecfdf5;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --border: #dbe7e0;
+      --surface: #ffffff;
+      --bg: #f6faf7;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(15, 61, 46, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    /* Top Bar */
+    .lp-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .lp-header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.75rem 0; gap: 1rem;
+    }
+    .lp-brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; color: var(--emerald-deep); }
+    .lp-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--emerald); }
+    .lp-brand small { display: block; font-size: 0.72rem; color: var(--ink-soft); font-weight: 600; }
+    .lp-nav { display: flex; align-items: center; gap: 0.9rem; font-size: 0.88rem; font-weight: 700; }
+    .lp-nav a.nav-link { color: var(--ink-soft); }
+    .lp-nav a.nav-link:hover { color: var(--emerald-deep); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.78rem 1.35rem; border-radius: 999px; font-weight: 800; font-size: 0.94rem;
+      border: 0; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--emerald-deep), var(--emerald)); color: #fff; box-shadow: 0 8px 20px rgba(15, 61, 46, 0.22); }
+    .btn-gold { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; }
+    .btn-outline { background: #fff; color: var(--emerald-deep); border: 1.5px solid var(--emerald-deep); }
+    .btn-sm { padding: 0.55rem 1.05rem; font-size: 0.84rem; }
+
+    /* Hero */
+    .lp-hero {
+      padding: 2.8rem 0 2.4rem;
+      background: radial-gradient(circle at 10% 10%, #dcfce7 0%, transparent 45%),
+                  radial-gradient(circle at 90% 20%, #fef3c7 0%, transparent 40%), var(--bg);
+    }
+    .lp-hero-grid {
+      display: grid; grid-template-columns: 1.02fr 1.08fr; gap: 2.2rem; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block; padding: 0.34rem 0.85rem; border-radius: 999px;
+      background: var(--emerald-soft); border: 1px solid #a7f3d0;
+      color: var(--emerald-deep); font-size: 0.78rem; font-weight: 800; margin-bottom: 0.9rem;
+    }
+    .lp-hero h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem); line-height: 1.18;
+      color: var(--emerald-deep); font-weight: 800; margin-bottom: 0.95rem;
+    }
+    .lp-hero p.lead {
+      font-size: 1.04rem; color: var(--ink-soft); margin-bottom: 1.35rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+    .hero-highlights {
+      display: flex; flex-wrap: wrap; gap: 0.55rem; list-style: none;
+    }
+    .hero-highlights li {
+      background: #fff; border: 1px solid var(--border); border-radius: 999px;
+      padding: 0.32rem 0.75rem; font-size: 0.8rem; font-weight: 700; color: var(--emerald-deep);
+    }
+    .video-card {
+      position: relative; border-radius: 22px; overflow: hidden;
+      background: #0f241c; border: 3px solid #fff; box-shadow: var(--shadow);
+      aspect-ratio: 16 / 9;
+    }
+    .video-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 3;
+      background: rgba(15, 61, 46, 0.88); color: #fef08a;
+      padding: 0.32rem 0.75rem; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--emerald-deep); color: #fff; padding: 1rem 0;
+    }
+    .trust-items {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 0.85rem 1.8rem; font-size: 0.88rem; font-weight: 700;
+    }
+    .trust-items span { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .trust-items span::before { content: "✓"; color: #86efac; font-weight: 900; }
+
+    /* Sections */
+    .lp-section { padding: 3rem 0; }
+    .lp-section.alt { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 2rem; }
+    .sec-head h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); color: var(--emerald-deep); font-weight: 800; margin-bottom: 0.45rem; }
+    .sec-head p { color: var(--ink-soft); font-size: 0.96rem; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .spec-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.45rem; box-shadow: var(--shadow);
+    }
+    .spec-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 800; color: var(--emerald);
+      background: var(--emerald-soft); padding: 0.24rem 0.65rem; border-radius: 999px; margin-bottom: 0.65rem;
+    }
+    .spec-card h3 { font-size: 1.08rem; color: var(--emerald-deep); margin-bottom: 0.45rem; }
+    .spec-card p { font-size: 0.9rem; color: var(--ink-soft); }
+
+    /* Comparison Table */
+    .compare-wrap {
+      overflow-x: auto; background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    table.compare { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    table.compare th, table.compare td { padding: 0.95rem 1.15rem; text-align: left; border-bottom: 1px solid var(--border); }
+    table.compare thead th { background: #f1f7f4; color: var(--emerald-deep); font-weight: 800; }
+    table.compare th.win, table.compare td.win { background: #ecfdf5; color: var(--emerald-deep); font-weight: 700; }
+
+    /* FAQ + Quote Split */
+    .split-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2rem; align-items: start; }
+    .faq-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 1rem 1.2rem; margin-bottom: 0.75rem;
+    }
+    .faq-item summary { font-weight: 800; color: var(--emerald-deep); cursor: pointer; font-size: 0.95rem; }
+    .faq-item p { margin-top: 0.55rem; color: var(--ink-soft); font-size: 0.9rem; }
+
+    /* 4-Field Quote Form */
+    .quote-card {
+      background: #fff; border: 2px solid #a7f3d0; border-radius: 22px;
+      padding: 1.85rem; box-shadow: 0 18px 40px rgba(15, 61, 46, 0.1);
+    }
+    .quote-card h3 { font-size: 1.35rem; color: var(--emerald-deep); margin-bottom: 0.35rem; }
+    .quote-card .sub { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 1.25rem; }
+    .form-field { margin-bottom: 0.95rem; }
+    .form-field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 0.32rem; }
+    .form-field input, .form-field textarea {
+      width: 100%; padding: 0.78rem 0.95rem; border: 1.5px solid var(--border);
+      border-radius: 12px; font: inherit; font-size: 0.94rem; background: #fbfdfb;
+    }
+    .form-field input:focus, .form-field textarea:focus {
+      outline: none; border-color: var(--emerald); background: #fff;
+    }
+    .form-status { margin-top: 0.75rem; font-size: 0.88rem; font-weight: 700; color: #b91c1c; min-height: 1.2em; }
+    .direct-contact {
+      margin-top: 1.15rem; padding-top: 1rem; border-top: 1px dashed var(--border);
+      display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; color: var(--ink-soft);
+    }
+    .direct-contact a { color: var(--emerald-deep); font-weight: 700; text-decoration: underline; }
+
+    /* Floating Contact Dock */
+    .lp-float {
+      position: fixed; right: 18px; bottom: 18px; z-index: 120;
+      display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+    }
+    .float-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 0.62rem 1rem;
+      border-radius: 999px; font-size: 0.84rem; font-weight: 800; color: #fff;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+    }
+    .float-pill.line { background: #06c755; }
+    .float-pill.wa { background: #25d366; }
+    .float-pill.mail { background: var(--emerald-deep); }
+
+    .lp-footer {
+      background: var(--emerald-deep); color: rgba(255,255,255,0.82);
+      padding: 1.8rem 0; font-size: 0.84rem; text-align: center;
+    }
+    .lp-footer a { color: #86efac; text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .lp-hero-grid, .cards-grid, .split-grid { grid-template-columns: 1fr; }
+      .lp-nav a.nav-link { display: none; }
+      .lp-footer { padding-bottom: 5.5rem; }
+    }
+  </style>
+</head>
+<body>
+  {% if tracking.gtm_id %}
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ tracking.gtm_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  {% endif %}
+
+  <header class="lp-header">
+    <div class="container lp-header-inner">
+      <a href="{{ site_prefix }}/?lang=en" class="lp-brand">
+        <img src="{{ media_base }}/static/images/cg/cg_avatar.webp" alt="Taiwan Wang Lai Biotech" />
+        <div>
+          Taiwan Wang Lai Biotech
+          <small>Direct Manufacturer · Made in Taiwan</small>
+        </div>
+      </a>
+      <nav class="lp-nav">
+        <a href="#specs" class="nav-link">Specifications</a>
+        <a href="#compare" class="nav-link">Comparison</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="{{ site_prefix }}/certifications?lang=en" class="nav-link">Certifications</a>
+        <a href="#quote-form" class="btn btn-primary btn-sm">{{ lp.cta_label }}</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="lp-hero">
+    <div class="container lp-hero-grid">
+      <div>
+        <span class="eyebrow">{{ lp.eyebrow }}</span>
+        <h1>{{ lp.h1 }}</h1>
+        <p class="lead">{{ lp.sub }}</p>
+        <div class="hero-actions">
+          <a href="#quote-form" class="btn btn-primary">{{ lp.cta_label }}</a>
+          <a href="#specs" class="btn btn-outline">View Specs</a>
+        </div>
+        <ul class="hero-highlights">
+          {% for h in lp.highlights %}
+          <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="video-card">
+        <video
+          src="{{ media_base }}{{ lp.video_path }}"
+          poster="{{ media_base }}{{ lp.poster_path }}"
+          controls
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        ></video>
+        <span class="video-badge">{{ lp.video_badge }}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="container trust-items">
+      <span>OK compost HOME</span>
+      <span>FLUSTIX Plastic-Free</span>
+      <span>US FDA Food Contact</span>
+      <span>MUI Halal</span>
+      <span>ISO 22000 &amp; HACCP</span>
+      <span>Made in Taiwan</span>
+    </div>
+  </div>
+
+  <section id="specs" class="lp-section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>{{ lp.specs_title }}</h2>
+        <p>{{ lp.specs_sub }}</p>
+      </div>
+      <div class="cards-grid">
+        {% for card in lp.spec_cards %}
+        <article class="spec-card">
+          <span class="spec-tag">{{ card.tag }}</span>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.desc }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="lp-section alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2>{{ lp.compare_title }}</h2>
+        <p>{{ lp.compare_sub }}</p>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>{{ lp.compare_old_col }}</th>
+              <th class="win">{{ lp.compare_new_col }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in lp.compare_rows %}
+            <tr>
+              <td><strong>{{ row[0] }}</strong></td>
+              <td>{{ row[1] }}</td>
+              <td class="win">{{ row[2] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="lp-section">
+    <div class="container split-grid">
+      <div>
+        <h2 style="font-size:1.6rem;color:var(--emerald-deep);margin-bottom:1rem;">Frequently Asked Questions</h2>
+        {% for item in lp.faqs %}
+        <details class="faq-item" {% if loop.first %}open{% endif %}>
+          <summary>{{ item.q }}</summary>
+          <p>{{ item.a }}</p>
+        </details>
+        {% endfor %}
+      </div>
+
+      <div id="quote-form" class="quote-card">
+        <h3>{{ lp.form_title }}</h3>
+        <p class="sub">{{ lp.form_sub }}</p>
+        <form id="lp-rfq-form">
+          <div class="form-field">
+            <label for="f-name">Name *</label>
+            <input id="f-name" name="name" type="text" required placeholder="Your full name" />
+          </div>
+          <div class="form-field">
+            <label for="f-email">Company Email *</label>
+            <input id="f-email" name="email" type="email" required placeholder="name@company.com" />
+          </div>
+          <div class="form-field">
+            <label for="f-country">Country *</label>
+            <input id="f-country" name="country" type="text" required placeholder="e.g. United States, UK, Australia, Germany" />
+          </div>
+          <div class="form-field">
+            <label for="f-message">Message / Quantity *</label>
+            <textarea id="f-message" name="message" rows="4" required placeholder="{{ lp.message_placeholder }}"></textarea>
+          </div>
+          <button type="submit" id="lp-submit-btn" class="btn btn-primary" style="width:100%;">{{ lp.cta_label }}</button>
+          <div id="lp-form-status" class="form-status" role="alert"></div>
+        </form>
+        <div class="direct-contact">
+          <span>Prefer direct contact?</span>
+          <a href="{{ company.line_url }}" target="_blank" rel="noopener" data-track-event="click_line">Official LINE {{ company.line_id }}</a>
+          <a href="mailto:{{ company.email }}" data-track-event="click_email">{{ company.email }}</a>
+          {% if tracking.whatsapp_number %}
+          <a href="https://wa.me/{{ tracking.whatsapp_number }}" target="_blank" rel="noopener" data-track-event="click_whatsapp">WhatsApp</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lp-float">
+    {% if tracking.whatsapp_number %}
+    <a href="https://wa.me/{{ tracking.whatsapp_number }}" target="_blank" rel="noopener" class="float-pill wa" data-track-event="click_whatsapp">💬 WhatsApp</a>
+    {% endif %}
+    <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="float-pill line" data-track-event="click_line">LINE {{ company.line_id }}</a>
+    <a href="mailto:{{ company.email }}" class="float-pill mail" data-track-event="click_email">✉ Email Factory</a>
+  </div>
+
+  <footer class="lp-footer">
+    <div class="container">
+      <p><strong>TAIWAN WANG LAI BIOTECH CO., LTD.</strong> · Jiali District, Tainan City, Taiwan · Tax ID {{ company.tax_id }}</p>
+      <p style="margin-top:0.35rem;">
+        <a href="{{ site_prefix }}/?lang=en">Full Website</a> ·
+        <a href="{{ site_prefix }}/en/straws">Glue-Free Paper Straws</a> ·
+        <a href="{{ site_prefix }}/en/machine">1200W Forming Machine</a> ·
+        <a href="{{ company.youtube_url }}" target="_blank" rel="noopener">YouTube</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const LP_SLUG = {{ lp.slug | tojson }};
+      const DEFAULT_SKU = {{ lp.default_sku | tojson }};
+      const DEFAULT_PROD_NAME = {{ lp.default_prod_name | tojson }};
+      const RFQ_ENDPOINT = {{ rfq_endpoint | tojson }};
+      const THANK_YOU_URL = {{ thank_you_url | tojson }};
+
+      function trackEvent(name, params) {
+        try {
+          if (typeof window.gtag === "function") {
+            window.gtag("event", name, params || {});
+          }
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push(Object.assign({ event: name }, params || {}));
+        } catch (e) {}
+      }
+
+      document.addEventListener("click", function (e) {
+        const el = e.target.closest("[data-track-event]");
+        if (!el) return;
+        trackEvent(el.getAttribute("data-track-event"), { landing_page: LP_SLUG });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"];
+      const utmData = {};
+      utmKeys.forEach(function (k) {
+        const v = params.get(k);
+        if (v) utmData[k] = v;
+      });
+      const utmSummary = Object.keys(utmData).length
+        ? "\n[Tracking: lp=/en/" + LP_SLUG + " | " + Object.entries(utmData).map(function (kv) { return kv[0] + "=" + kv[1]; }).join(" | ") + "]"
+        : "\n[Tracking: lp=/en/" + LP_SLUG + "]";
+
+      const form = document.getElementById("lp-rfq-form");
+      const statusEl = document.getElementById("lp-form-status");
+      const btn = document.getElementById("lp-submit-btn");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        statusEl.textContent = "";
+        btn.disabled = true;
+        const origLabel = btn.textContent;
+        btn.textContent = "Submitting...";
+
+        const name = document.getElementById("f-name").value.trim();
+        const email = document.getElementById("f-email").value.trim();
+        const country = document.getElementById("f-country").value.trim();
+        const message = document.getElementById("f-message").value.trim();
+        const domain = email.includes("@") ? email.split("@")[1] : name;
+
+        const payload = {
+          lang: "en",
+          company: domain || name,
+          contact_name: name,
+          email: email,
+          phone: "N/A (EN LP)",
+          country: country,
+          message: message + utmSummary,
+          items: [{ id: DEFAULT_SKU, sku: DEFAULT_SKU, name: DEFAULT_PROD_NAME, qty: 1, note: "EN Landing Page: /en/" + LP_SLUG }]
+        };
+
+        try {
+          const resp = await fetch(RFQ_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || "Submission failed. Please try again.");
+          }
+          const rfqId = (data.rfq && data.rfq.id) || data.id || "";
+          trackEvent("generate_lead", Object.assign({ landing_page: LP_SLUG, rfq_id: rfqId }, utmData));
+          try { sessionStorage.setItem("wl_lead_fired_" + rfqId, "1"); } catch (err) {}
+          const nextUrl = THANK_YOU_URL + "?ref=" + encodeURIComponent(rfqId) + "&lp=" + encodeURIComponent(LP_SLUG);
+          window.location.href = nextUrl;
+        } catch (err) {
+          statusEl.textContent = err.message || "Network error. Please email " + {{ company.email | tojson }};
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
