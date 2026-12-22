@@ -5,88 +5,105 @@
      3. 3D Interactive Export & Exhibition Globe (Taiwan HQ -> Global Arcs)
      ========================================================================== */
 
-  // ---------- 1. Web Audio API Procedural Micro-SFX ----------
+  // ---------- 1. Web Audio API Procedural Micro-SFX (Auto-unlocks on first pointerdown) ----------
   let audioCtx = null;
-  function getCtx() {
+  function ensureAudio() {
     if (!audioCtx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx) audioCtx = new Ctx();
     }
     if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
+      return audioCtx.resume().then(() => audioCtx).catch(() => audioCtx);
     }
-    return audioCtx;
+    return Promise.resolve(audioCtx);
   }
+
+  // Unlock Web Audio silently on the user's very first touch/click anywhere on the page
+  const unlockOnce = () => {
+    ensureAudio();
+    window.removeEventListener("pointerdown", unlockOnce);
+  };
+  window.addEventListener("pointerdown", unlockOnce, { passive: true });
 
   const SFX = {
     playPop() {
-      const ctx = getCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      // Crisp boba film pierce "pop"
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(140, now + 0.085);
-      gain.gain.setValueAtTime(0.22, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.095);
-
-      // Subtle ice clink right after pop
-      const osc2 = ctx.createOscillator();
-      const gain2 = ctx.createGain();
-      osc2.type = "triangle";
-      osc2.frequency.setValueAtTime(1480, now + 0.07);
-      osc2.frequency.exponentialRampToValueAtTime(980, now + 0.16);
-      gain2.gain.setValueAtTime(0.09, now + 0.07);
-      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-      osc2.connect(gain2).connect(ctx.destination);
-      osc2.start(now + 0.07);
-      osc2.stop(now + 0.18);
-    },
-    playBounce() {
-      const ctx = getCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(320, now);
-      osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.12);
-    },
-    playChime() {
-      const ctx = getCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      [660, 880].forEach((freq, i) => {
+      ensureAudio().then((ctx) => {
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Loud, unmistakable boba seal-pierce "POP!"
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now + i * 0.07);
-        gain.gain.setValueAtTime(0.11, now + i * 0.07);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(120, now + 0.12);
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
         osc.connect(gain).connect(ctx.destination);
-        osc.start(now + i * 0.07);
-        osc.stop(now + i * 0.07 + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.14);
+
+        // Sparkling ice-cube clink triad right after pop
+        [1560, 1980].forEach((f, idx) => {
+          const o2 = ctx.createOscillator();
+          const g2 = ctx.createGain();
+          const t0 = now + 0.08 + idx * 0.055;
+          o2.type = "triangle";
+          o2.frequency.setValueAtTime(f, t0);
+          o2.frequency.exponentialRampToValueAtTime(f * 0.72, t0 + 0.12);
+          g2.gain.setValueAtTime(0.22, t0);
+          g2.gain.exponentialRampToValueAtTime(0.001, t0 + 0.13);
+          o2.connect(g2).connect(ctx.destination);
+          o2.start(t0);
+          o2.stop(t0 + 0.14);
+        });
+      });
+    },
+    playBounce() {
+      ensureAudio().then((ctx) => {
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(360, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.13);
+        gain.gain.setValueAtTime(0.32, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      });
+    },
+    playChime() {
+      ensureAudio().then((ctx) => {
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [660, 990].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const t0 = now + i * 0.08;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.25, t0);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.28);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.30);
+        });
       });
     },
   };
   window.WanglaiSFX = SFX;
 
-  // Hook subtle micro-SFX to existing interactive physics buttons
+  // Hook clear micro-SFX to interactive physics & tab controls
   document.getElementById("btn-boba-pierce")?.addEventListener("click", () => SFX.playPop());
+  document.getElementById("btn-boba-autoplay")?.addEventListener("click", () => SFX.playBounce());
   document.getElementById("btn-esg-shake")?.addEventListener("click", () => SFX.playBounce());
   document.getElementById("btn-vinegar-shake")?.addEventListener("click", () => SFX.playBounce());
   document.getElementById("btn-certs-shake")?.addEventListener("click", () => SFX.playBounce());
   document.getElementById("btn-m3d-pack")?.addEventListener("click", () => SFX.playChime());
+  document.getElementById("btn-m3d-straw")?.addEventListener("click", () => SFX.playBounce());
+  document.getElementById("btn-sufi-toggle")?.addEventListener("click", () => SFX.playChime());
 
   // ---------- 2. Web Speech API Voice Input for AI Chat ----------
   const micBtn = document.getElementById("ai-mic-btn");
