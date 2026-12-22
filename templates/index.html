@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261219d" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261222a" />
 
   {% if tracking and tracking.gtm_id %}
   <!-- Google Tag Manager -->
@@ -1289,6 +1289,20 @@
             <h2 class="section-title" data-i18n="sec_exhib_title">{{ ui.sec_exhib_title }}</h2>
             <p class="section-sub">由黃董事長與研發團隊領軍，持續將台灣無膠專利紙吸管與永續生技推向國際舞台</p>
           </div>
+          <!-- 3D Interactive Global Export & Exhibition Globe -->
+          <div class="physics-lab-card dark-sufi" style="margin-bottom:1.6rem;">
+            <div class="physics-lab-head">
+              <div>
+                <strong data-i18n="globe_title">{{ ui.globe_title }}</strong>
+                <span data-i18n="globe_sub">{{ ui.globe_sub }}</span>
+              </div>
+            </div>
+            <div class="physics-canvas-frame dark-frame">
+              <canvas id="export-globe-canvas" aria-label="台灣旺萊生技 3D 全球外銷與參展互動地球儀"></canvas>
+            </div>
+            <div class="globe-node-info" id="globe-node-info">🇹🇼 台灣台南總部 — 台灣旺萊生技總部與展示中心</div>
+          </div>
+
           <div class="photo-gallery-grid" id="about-exhibitions-grid"></div>
 
           <div class="yt-strip" style="margin-top:2rem;">
@@ -1431,6 +1445,7 @@
       <div class="ai-chat-messages" id="ai-chat-messages"></div>
       <div class="ai-quick-chips" id="ai-quick-chips"></div>
       <form id="ai-chat-form" class="ai-chat-input-row">
+        <button type="button" id="ai-mic-btn" class="ai-mic-btn" title="點擊用說的向旺萊寶提問（支援 5 語系語音辨識）" aria-label="語音提問">🎤</button>
         <input type="text" id="ai-chat-input" data-i18n-placeholder="chat_placeholder" placeholder="{{ ui.chat_placeholder }}" autocomplete="off" />
         <button type="submit" class="ai-send-btn" data-i18n="chat_send">{{ ui.chat_send }}</button>
       </form>
@@ -1496,5 +1511,6 @@
   <script src="/static/js/boba_physics.js?v=20261220a" defer></script>
   <script src="/static/js/esg_physics.js?v=20261220a" defer></script>
   <script src="/static/js/interactive_labs.js?v=20261220a" defer></script>
+  <script src="/static/js/globe_audio_engine.js?v=20261222a" defer></script>
 </body>
 </html>
