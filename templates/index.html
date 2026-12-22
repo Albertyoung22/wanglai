@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261222a" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261222c" />
 
   {% if tracking and tracking.gtm_id %}
   <!-- Google Tag Manager -->
@@ -163,6 +163,38 @@
             <div class="metric-item">
               <span class="metric-num" data-i18n="stat_2_val">{{ ui.stat_2_val }}</span>
               <span class="metric-txt" data-i18n="stat_2_lbl">{{ ui.stat_2_lbl }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.5 Apple-Style Scroll Storytelling Stage: Single Paper Sheet -> 12mm Glue-Free Straw -->
+      <div class="scroll-story-track" id="scroll-story-track">
+        <div class="scroll-story-sticky">
+          <div class="container">
+            <div class="scroll-story-card">
+              <div class="scroll-story-head">
+                <div>
+                  <span class="pillar-tag" data-i18n="story_tag">{{ ui.story_tag }}</span>
+                  <h2 class="story-main-title" id="story-step-title">01｜單張食品級原紙進料</h2>
+                  <p class="story-main-desc" id="story-step-desc">嚴選 PEFC 永續森林原紙，無塑膠淋膜、無螢光劑、0% PFAS。</p>
+                </div>
+                <div class="story-step-pills" role="tablist" aria-label="製程階段">
+                  <button type="button" class="story-step-pill active" data-i18n="story_p1">{{ ui.story_p1 }}</button>
+                  <button type="button" class="story-step-pill" data-i18n="story_p2">{{ ui.story_p2 }}</button>
+                  <button type="button" class="story-step-pill" data-i18n="story_p3">{{ ui.story_p3 }}</button>
+                  <button type="button" class="story-step-pill" data-i18n="story_p4">{{ ui.story_p4 }}</button>
+                </div>
+              </div>
+
+              <div class="scroll-story-canvas-wrap">
+                <canvas id="scroll-story-canvas" aria-label="捲動敘事動畫：一張原紙到 12mm 無膠紙吸管"></canvas>
+              </div>
+
+              <div class="story-progress-bar">
+                <div class="story-progress-fill" id="story-prog-fill"></div>
+              </div>
+              <div class="story-scroll-hint" data-i18n="story_hint">{{ ui.story_hint }}</div>
             </div>
           </div>
         </div>
@@ -1512,5 +1544,6 @@
   <script src="/static/js/esg_physics.js?v=20261220a" defer></script>
   <script src="/static/js/interactive_labs.js?v=20261220a" defer></script>
   <script src="/static/js/globe_audio_engine.js?v=20261222b" defer></script>
+  <script src="/static/js/scroll_story.js?v=20261222c" defer></script>
 </body>
 </html>

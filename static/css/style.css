@@ -3624,6 +3624,116 @@ img {
   50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
 }
 
+/* ==================== APPLE-STYLE SCROLL STORYTELLING STAGE ==================== */
+.scroll-story-track {
+  position: relative;
+  height: 220vh;
+  padding: 1.5rem 0;
+  background: linear-gradient(180deg, var(--bg-ivory) 0%, #eff7f2 50%, var(--bg-ivory) 100%);
+}
+
+.scroll-story-sticky {
+  position: sticky;
+  top: 86px;
+}
+
+.scroll-story-card {
+  background: #ffffff;
+  border: 1.5px solid #cde6d6;
+  border-radius: 26px;
+  padding: 1.5rem 1.75rem 1.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.scroll-story-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.story-main-title {
+  font-size: clamp(1.22rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  color: var(--emerald-deep);
+  margin: 0.35rem 0 0.2rem;
+}
+
+.story-main-desc {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  max-width: 620px;
+}
+
+.story-step-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.story-step-pill {
+  border: 1px solid var(--border);
+  background: #f4faf6;
+  color: var(--ink-soft);
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.story-step-pill.active,
+.story-step-pill:hover {
+  background: var(--emerald-deep);
+  color: #fef08a;
+  border-color: var(--emerald-deep);
+}
+
+.scroll-story-canvas-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #d5e8dc;
+}
+
+#scroll-story-canvas {
+  width: 100%;
+  height: 330px;
+  display: block;
+}
+
+.story-progress-bar {
+  height: 6px;
+  background: #e5f0ea;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.85rem;
+}
+
+.story-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #15803d 0%, #eab308 100%);
+  border-radius: 999px;
+  transition: width 0.06s linear;
+}
+
+.story-scroll-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 720px) {
+  .scroll-story-track { height: 190vh; }
+  .scroll-story-card { padding: 1.1rem 1rem; }
+  #scroll-story-canvas { height: 270px; }
+}
+
 .footer-orig-pill {
   background: rgba(234, 179, 8, 0.2);
   border: 1px solid rgba(253, 224, 71, 0.5);

@@ -212,7 +212,13 @@ UI_TRANSLATIONS = {
         "vf_5": "柳橙",
         "vf_6": "水梨",
         "globe_title": "🌍 3D 全球外銷航線與國際參展互動地球儀",
-        "globe_sub": "拖曳可 360° 旋轉地球，點擊任一發光國家節點查看台灣旺萊在當地的專利、認證與參展實績！"
+        "globe_sub": "拖曳可 360° 旋轉地球，點擊任一發光國家節點查看台灣旺萊在當地的專利、認證與參展實績！",
+        "story_tag": "🎬 Apple 風格捲動敘事引擎",
+        "story_p1": "01 原紙進料",
+        "story_p2": "02 無膠捲合",
+        "story_p3": "03 1200W 熱壓",
+        "story_p4": "04 斜口成品",
+        "story_hint": "👇 慢慢往下捲動頁面（或點擊右上角步驟按鈕），觀看一張原紙如何零膠水變成 12mm 無膠紙吸管！"
     },
     "en": {
         "site_title": "TAIWAN WANG LAI BIOTECH CO., LTD. | Glue-Free Patented Paper Straws & Artisan Agro-Biotech",
@@ -421,7 +427,13 @@ UI_TRANSLATIONS = {
         "vf_5": "Orange",
         "vf_6": "Pear",
         "globe_title": "🌍 3D Global Export Routes & International Exhibitions Globe",
-        "globe_sub": "Drag to rotate 360° and click any glowing node to view Wang Lai's patents, certs & exhibitions worldwide!"
+        "globe_sub": "Drag to rotate 360° and click any glowing node to view Wang Lai's patents, certs & exhibitions worldwide!",
+        "story_tag": "🎬 Scroll-Driven Product Storytelling",
+        "story_p1": "01 Paper Sheet",
+        "story_p2": "02 Glue-Free Curl",
+        "story_p3": "03 1200W Press",
+        "story_p4": "04 45° Bevel",
+        "story_hint": "👇 Scroll down smoothly (or click any step above) to watch 1 sheet of paper transform into a glue-free 12mm boba straw!"
     },
     "ja": {
         "site_title": "台湾旺萊生技株式会社 | 特許無接着紙ストロー・農産加工・バイオ食品研究開発",
@@ -630,7 +642,13 @@ UI_TRANSLATIONS = {
         "vf_5": "オレンジ",
         "vf_6": "梨",
         "globe_title": "🌍 3D グローバル輸出ルート ＆ 海外展示会インタラクティブ地球儀",
-        "globe_sub": "ドラッグで360°回転し、各国の光るノードをクリックして特許・認証・出展実績を確認！"
+        "globe_sub": "ドラッグで360°回転し、各国の光るノードをクリックして特許・認証・出展実績を確認！",
+        "story_tag": "🎬 スクロール連動ストーリーテリング",
+        "story_p1": "01 原紙供給",
+        "story_p2": "02 無接着成形",
+        "story_p3": "03 1200W 熱圧",
+        "story_p4": "04 斜めカット",
+        "story_hint": "👇 下へスクロール（または上のボタンをクリック）して、1枚の紙が無接着12mmストローへ変わる様子をご覧ください！"
     },
     "ko": {
         "site_title": "대만 왕라이 바이오텍 주식회사 | 무접착 특허 종이빨대·농산가공 및 바이오 식품 연구개발",
@@ -839,7 +857,13 @@ UI_TRANSLATIONS = {
         "vf_5": "오렌지",
         "vf_6": "배",
         "globe_title": "🌍 3D 글로벌 수출 항로 및 해외 전시회 인터랙티브 지구본",
-        "globe_sub": "드래그로 360° 회전하고 빛나는 국가 노드를 클릭해 현지 특허·인증·전시 실적을 확인하세요!"
+        "globe_sub": "드래그로 360° 회전하고 빛나는 국가 노드를 클릭해 현지 특허·인증·전시 실적을 확인하세요!",
+        "story_tag": "🎬 스크롤 연동 스토리텔링 엔진",
+        "story_p1": "01 원지 공급",
+        "story_p2": "02 무접착 성형",
+        "story_p3": "03 1200W 열압착",
+        "story_p4": "04 사선컷 완성",
+        "story_hint": "👇 아래로 천천히 스크롤하거나 위 단계를 클릭해 원지 1장이 무접착 12mm 빨대로 변하는 과정을 확인하세요!"
     },
     "vi": {
         "site_title": "TAIWAN WANG LAI BIOTECH | Ống Hút Giấy Không Keo Độc Quyền & Công Nghệ Sinh Học",
@@ -1048,6 +1072,12 @@ UI_TRANSLATIONS = {
         "vf_5": "Cam",
         "vf_6": "Lê",
         "globe_title": "🌍 Quả Địa Cầu 3D Tương Tác — Xuất Khẩu & Triển Lãm Toàn Cầu",
-        "globe_sub": "Kéo để xoay 360° và nhấn vào từng quốc gia phát sáng để xem bằng sáng chế, chứng nhận & triển lãm!"
+        "globe_sub": "Kéo để xoay 360° và nhấn vào từng quốc gia phát sáng để xem bằng sáng chế, chứng nhận & triển lãm!",
+        "story_tag": "🎬 Hiệu ứng Cuộn Kể Chuyện Sản Phẩm",
+        "story_p1": "01 Nạp giấy",
+        "story_p2": "02 Cuộn không keo",
+        "story_p3": "03 Ép nhiệt 1200W",
+        "story_p4": "04 Cắt vát 45°",
+        "story_hint": "👇 Cuộn nhẹ xuống dưới (hoặc nhấn từng bước ở trên) để xem 1 tờ giấy biến thành ống hút 12mm không keo!"
     }
 }
