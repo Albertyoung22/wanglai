@@ -59,6 +59,23 @@
 
     if (push && window.location.pathname !== cleanPath) {
       window.history.pushState({ route: cleanPath }, "", cleanPath);
+      try {
+        const trackPayload = JSON.stringify({
+          path: cleanPath,
+          lang: state.lang || "zh-TW",
+          referrer: document.referrer || "",
+        });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon("/api/track", new Blob([trackPayload], { type: "application/json" }));
+        } else {
+          fetch("/api/track", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: trackPayload,
+            keepalive: true,
+          }).catch(() => {});
+        }
+      } catch (_) {}
     }
 
     document.querySelectorAll(".spa-view").forEach((el) => {

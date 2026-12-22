@@ -47,6 +47,7 @@ if _ORIGINAL_ARCHIVE_PATH.exists():
 else:
     ORIGINAL_ARCHIVE = {"pages": [], "photos": [], "articles": []}
 from services.ai_assistant import answer_user_query
+from services.analytics_service import AnalyticsService
 from services.backup_service import backup_service
 from services.facebook_service import (
     IMAGE_EXTS,
@@ -60,6 +61,8 @@ from services.facebook_service import (
 from services.mail_service import send_rfq_emails_async
 from services.storage import storage
 from services.tts_service import get_or_create_tts_audio
+
+analytics_service = AnalyticsService()
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -559,8 +562,29 @@ EN_LANDING_PAGES = {
 }
 
 
+def _record_visit(path: str, lang: str, referrer_override: str = "") -> None:
+    try:
+        fwd = request.headers.get("X-Forwarded-For", "")
+        ip = (fwd.split(",")[0].strip() if fwd else (request.remote_addr or ""))
+        ua = request.headers.get("User-Agent", "")
+        ref = referrer_override if referrer_override is not None and referrer_override != "" else request.headers.get("Referer", "")
+        host = request.host or ""
+        analytics_service.record_pageview(
+            path=path,
+            lang=lang,
+            user_agent=ua,
+            referrer=ref,
+            ip=ip,
+            host=host,
+            backup_callback=backup_service.backup_async,
+        )
+    except Exception:
+        pass
+
+
 def _render_spa_page(route_path: str):
     lang = _resolve_lang()
+    _record_visit(route_path, lang)
     meta = SPA_PAGES.get(route_path, SPA_PAGES["/"])
     canonical_url = f"{Config.SITE_URL}{route_path if route_path != '/' else ''}"
     bootstrap_data = {
@@ -639,6 +663,7 @@ def route_rfq():
 @app.route("/en/straws")
 @app.route("/en/straws/")
 def route_en_straws():
+    _record_visit("/en/straws", "en")
     lp = EN_LANDING_PAGES["straws"]
     return render_template(
         "en_landing.html",
@@ -656,6 +681,7 @@ def route_en_straws():
 @app.route("/en/machine")
 @app.route("/en/machine/")
 def route_en_machine():
+    _record_visit("/en/machine", "en")
     lp = EN_LANDING_PAGES["machine"]
     return render_template(
         "en_landing.html",
@@ -673,6 +699,7 @@ def route_en_machine():
 @app.route("/thank-you")
 @app.route("/thank-you/")
 def route_thank_you():
+    _record_visit("/thank-you", _resolve_lang())
     return render_template(
         "thank_you.html",
         company=COMPANY_INFO,
@@ -1085,6 +1112,41 @@ def api_admin_fb_post():
                 pass
 
     return jsonify(result), (200 if result.get("ok") else 400)
+
+
+@app.route("/api/track", methods=["POST"])
+def api_track_pageview():
+    data = request.get_json(silent=True) or {}
+    path = str(data.get("path") or "/")
+    lang = str(data.get("lang") or _resolve_lang())
+    ref = str(data.get("referrer") or "")
+    _record_visit(path, lang, referrer_override=ref)
+    return jsonify({"ok": True})
+
+
+@app.route("/api/admin/analytics", methods=["GET"])
+def api_admin_analytics():
+    err = _require_admin()
+    if err:
+        return err
+    try:
+        days = int(request.args.get("days", "14"))
+    except ValueError:
+        days = 14
+    return jsonify(analytics_service.get_summary(days=days))
+
+
+@app.route("/api/admin/analytics.csv", methods=["GET"])
+def api_admin_analytics_csv():
+    err = _require_admin()
+    if err:
+        return err
+    csv_text = analytics_service.export_csv()
+    return Response(
+        csv_text,
+        mimetype="text/csv; charset=utf-8",
+        headers={"Content-Disposition": "attachment; filename=wanglai_traffic_analytics.csv"},
+    )
 
 
 @app.route("/api/admin/backup", methods=["POST"])

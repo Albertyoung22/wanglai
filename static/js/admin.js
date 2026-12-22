@@ -36,8 +36,10 @@
       btn.classList.add("active");
       const target = btn.dataset.tab;
       document.getElementById("tab-rfqs").hidden = target !== "rfqs";
+      document.getElementById("tab-analytics").hidden = target !== "analytics";
       document.getElementById("tab-fb").hidden = target !== "fb";
       document.getElementById("tab-settings").hidden = target !== "settings";
+      if (target === "analytics") loadAnalytics();
       if (target === "fb") loadFbStatus();
     });
   });
@@ -163,8 +165,126 @@
   function loadDashboard() {
     loadRfqs();
     loadSettings();
+    loadAnalytics();
     loadFbStatus();
   }
+
+  // ---------- Built-in Traffic & Pageview Analytics ----------
+  const LANG_LABELS = {
+    "zh-TW": "🇹🇼 繁體中文",
+    en: "🇺🇸 English",
+    ja: "🇯🇵 日本語",
+    ko: "🇰🇷 한국어",
+    vi: "🇻🇳 Tiếng Việt",
+  };
+
+  const DEVICE_LABELS = {
+    mobile: "📱 手機 (Mobile)",
+    desktop: "💻 桌機 (Desktop)",
+    tablet: "📟 平板 (Tablet)",
+  };
+
+  function renderBarList(containerId, items, labelKey, countKey, labelMap = null) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    if (!items || !items.length) {
+      el.innerHTML = `<div style="color:#64748b;font-size:0.84rem;">尚無流量紀錄，請先瀏覽官網頁面即可自動累計。</div>`;
+      return;
+    }
+    const total = items.reduce((acc, it) => acc + (it[countKey] || 0), 0) || 1;
+    const maxVal = Math.max(...items.map((it) => it[countKey] || 0), 1);
+    el.innerHTML = items
+      .map((it) => {
+        const rawLbl = String(it[labelKey] || "-");
+        const lbl = (labelMap && labelMap[rawLbl]) || rawLbl.replace(/</g, "&lt;");
+        const val = it[countKey] || 0;
+        const pct = Math.round((val / total) * 100);
+        const wPct = Math.max(4, Math.round((val / maxVal) * 100));
+        const extraUv = it.uv !== undefined ? ` <span style="color:#64748b;font-weight:500;">(${it.uv} UV)</span>` : "";
+        return `
+        <div class="bar-item">
+          <div class="bar-item-head">
+            <span class="bar-item-label">${lbl}</span>
+            <span class="bar-item-val"><strong>${val}</strong>${extraUv} · ${pct}%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${wPct}%"></div></div>
+        </div>`;
+      })
+      .join("");
+  }
+
+  async function loadAnalytics() {
+    const days = document.getElementById("analytics-days")?.value || "14";
+    const res = await fetch(`/api/admin/analytics?days=${encodeURIComponent(days)}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data.ok) return;
+
+    const k = data.kpi || {};
+    const fmt = (obj) => `${(obj?.pv || 0).toLocaleString()} / ${(obj?.uv || 0).toLocaleString()}`;
+    const elTodayPv = document.getElementById("kpi-today-pv");
+    if (elTodayPv) elTodayPv.textContent = (k.today?.pv || 0).toLocaleString();
+    const setT = (id, v) => {
+      const e = document.getElementById(id);
+      if (e) e.textContent = v;
+    };
+    setT("an-today", fmt(k.today));
+    setT("an-7d", fmt(k.last_7d));
+    setT("an-30d", fmt(k.last_30d));
+    setT("an-all", fmt(k.all_time));
+    setT("analytics-updated", `最後更新：${data.generated_at || ""}`);
+
+    // Trend chart
+    const trendEl = document.getElementById("analytics-trend-chart");
+    const trend = data.daily_trend || [];
+    if (trendEl) {
+      const maxPv = Math.max(...trend.map((d) => d.pv), 1);
+      trendEl.innerHTML = trend
+        .map((d) => {
+          const pvH = Math.max(d.pv > 0 ? 6 : 2, Math.round((d.pv / maxPv) * 130));
+          const uvH = Math.max(d.uv > 0 ? 4 : 0, Math.round((d.uv / maxPv) * 130));
+          return `
+          <div class="trend-col" title="${d.day}｜瀏覽 ${d.pv} 次 / 獨立訪客 ${d.uv} 人">
+            <div class="trend-val">${d.pv || ""}</div>
+            <div class="trend-bars">
+              <div class="trend-bar-pv" style="height:${pvH}px"></div>
+              <div class="trend-bar-uv" style="height:${uvH}px"></div>
+            </div>
+            <div class="trend-lbl">${d.label}</div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    renderBarList("analytics-top-pages", data.top_pages, "path", "pv");
+    renderBarList("analytics-langs", data.by_lang, "lang", "pv", LANG_LABELS);
+    renderBarList("analytics-referrers", data.by_referrer, "referrer", "pv");
+    renderBarList("analytics-devices", data.by_device, "device", "pv", DEVICE_LABELS);
+
+    const tbody = document.getElementById("analytics-recent-tbody");
+    if (tbody) {
+      const rows = data.recent || [];
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.5rem;color:#64748b;">尚無造訪紀錄</td></tr>`;
+      } else {
+        tbody.innerHTML = rows
+          .map(
+            (r) => `
+          <tr>
+            <td style="white-space:nowrap;">${r.ts}</td>
+            <td><strong>${String(r.path || "/").replace(/</g, "&lt;")}</strong></td>
+            <td>${LANG_LABELS[r.lang] || r.lang}</td>
+            <td>${DEVICE_LABELS[r.device] || r.device}</td>
+            <td>${String(r.referrer || "-").replace(/</g, "&lt;")}</td>
+          </tr>`
+          )
+          .join("");
+      }
+    }
+  }
+
+  document.getElementById("analytics-days")?.addEventListener("change", loadAnalytics);
+  document.getElementById("btn-analytics-refresh")?.addEventListener("click", loadAnalytics);
 
   // ---------- Facebook Auto-Post Console ----------
   const FB_PRESETS = {

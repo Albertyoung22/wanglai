@@ -75,7 +75,7 @@ body {
 .crm-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
 .crm-main { max-width: 1280px; margin: 1.8rem auto; padding: 0 1.2rem; }
-.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
 .kpi-card {
   background: #fff;
   padding: 1.2rem 1.4rem;
@@ -250,6 +250,117 @@ body {
 .error-msg { color: #b91c1c; font-size: 0.84rem; margin-bottom: 0.8rem; }
 .success-msg { background: #ecfdf5; color: #065f46; padding: 0.8rem 1rem; border-radius: 10px; margin-top: 1rem; font-weight: 600; }
 
+.analytics-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.analytics-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.trend-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 185px;
+  padding: 12px 6px 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid #e2ece6;
+}
+
+.trend-col {
+  flex: 1;
+  min-width: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.trend-val {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f3d2e;
+  min-height: 14px;
+}
+
+.trend-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 132px;
+}
+
+.trend-bar-pv {
+  width: 13px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #15803d, #0f3d2e);
+  transition: height 0.3s ease;
+}
+
+.trend-bar-uv {
+  width: 9px;
+  border-radius: 4px 4px 0 0;
+  background: #eab308;
+  transition: height 0.3s ease;
+}
+
+.trend-lbl {
+  font-size: 0.72rem;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.bar-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  margin-bottom: 4px;
+  gap: 0.5rem;
+}
+
+.bar-item-label {
+  font-weight: 700;
+  color: #0f2c22;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-item-val {
+  font-size: 0.8rem;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.bar-track {
+  height: 8px;
+  background: #edf4f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #15803d, #22c55e);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
 @media (max-width: 900px) {
-  .kpi-row, .grid-2 { grid-template-columns: 1fr; }
+  .kpi-row, .grid-2, .analytics-kpi-grid, .analytics-grid-2 { grid-template-columns: 1fr; }
 }

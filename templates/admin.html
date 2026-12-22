@@ -46,12 +46,14 @@
         <div class="kpi-card"><span>總詢價單數</span><strong id="kpi-total">0</strong></div>
         <div class="kpi-card"><span>新進待處理 (New)</span><strong id="kpi-new">0</strong></div>
         <div class="kpi-card"><span>已報價 (Quoted)</span><strong id="kpi-quoted">0</strong></div>
+        <div class="kpi-card"><span>今日官網瀏覽 (PV)</span><strong id="kpi-today-pv">0</strong></div>
         <div class="kpi-card"><span>雲端備份狀態</span><strong id="kpi-backup">檢查中...</strong></div>
       </section>
 
       <!-- Tabs -->
       <div class="crm-tabs">
         <button type="button" class="tab-btn active" data-tab="rfqs">📋 詢價單管理 (RFQ Pipeline)</button>
+        <button type="button" class="tab-btn" data-tab="analytics">📊 流量與瀏覽統計</button>
         <button type="button" class="tab-btn" data-tab="fb">📘 FB 粉專自動發文</button>
         <button type="button" class="tab-btn" data-tab="settings">⚙️ 郵件通知 (SMTP) 與雲端備份設定</button>
       </div>
@@ -86,6 +88,88 @@
               <tr><td colspan="6" style="text-align:center;padding:2rem;">載入中...</td></tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- Tab: Traffic Analytics -->
+      <section id="tab-analytics" class="tab-panel" hidden>
+        <div class="toolbar" style="justify-content:space-between;flex-wrap:wrap;">
+          <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+            <select id="analytics-days">
+              <option value="7">近 7 天趨勢</option>
+              <option value="14" selected>近 14 天趨勢</option>
+              <option value="30">近 30 天趨勢</option>
+            </select>
+            <button type="button" id="btn-analytics-refresh" class="btn-outline">🔄 重新整理統計</button>
+            <span id="analytics-updated" style="font-size:0.8rem;color:#64748b;"></span>
+          </div>
+          <a href="/api/admin/analytics.csv" class="btn-emerald">📥 匯出流量明細 CSV</a>
+        </div>
+
+        <div class="analytics-kpi-grid">
+          <div class="kpi-card">
+            <span>今日瀏覽數 / 獨立訪客</span>
+            <strong id="an-today">0 / 0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>近 7 日瀏覽 / 獨立訪客</span>
+            <strong id="an-7d">0 / 0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>近 30 日瀏覽 / 獨立訪客</span>
+            <strong id="an-30d">0 / 0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>累計總瀏覽 / 獨立訪客</span>
+            <strong id="an-all">0 / 0</strong>
+          </div>
+        </div>
+
+        <div class="settings-card" style="margin-bottom:1.25rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem;">
+            <h2>📈 每日流量趨勢（瀏覽數 PV vs. 獨立訪客 UV）</h2>
+            <span style="font-size:0.8rem;color:#527065;">自動過濾機器人與系統健康檢查 · 隨 GitHub 雲端備份永久保存</span>
+          </div>
+          <div id="analytics-trend-chart" class="trend-chart">載入中...</div>
+        </div>
+
+        <div class="analytics-grid-2">
+          <div class="settings-card">
+            <h2>🔥 熱門瀏覽頁面（近 30 日）</h2>
+            <div id="analytics-top-pages" class="bar-list">載入中...</div>
+          </div>
+          <div class="settings-card">
+            <h2>🌐 訪客語系分布（近 30 日）</h2>
+            <div id="analytics-langs" class="bar-list">載入中...</div>
+          </div>
+          <div class="settings-card">
+            <h2>📣 流量來源 Referrer（近 30 日）</h2>
+            <div id="analytics-referrers" class="bar-list">載入中...</div>
+          </div>
+          <div class="settings-card">
+            <h2>📱 訪客裝置比例（近 30 日）</h2>
+            <div id="analytics-devices" class="bar-list">載入中...</div>
+          </div>
+        </div>
+
+        <div class="settings-card" style="margin-top:1.25rem;">
+          <h2>🕒 最近 25 筆即時造訪紀錄</h2>
+          <div class="table-wrap" style="margin-top:0.8rem;">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th>造訪時間 (台灣時間)</th>
+                  <th>瀏覽頁面</th>
+                  <th>語系</th>
+                  <th>裝置</th>
+                  <th>來源</th>
+                </tr>
+              </thead>
+              <tbody id="analytics-recent-tbody">
+                <tr><td colspan="5" style="text-align:center;padding:1.5rem;color:#64748b;">載入中...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
