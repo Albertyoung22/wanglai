@@ -818,7 +818,7 @@ def build_index_and_frontend():
     app_js = app_js.replace(old_chat, new_chat)
 
     (DIST_DIR / "static" / "js" / "app_nss.js").write_text(app_js, encoding="utf-8")
-    for extra_js in ("boba_physics.js", "esg_physics.js", "interactive_labs.js", "globe_audio_engine.js", "scroll_story.js"):
+    for extra_js in ("boba_physics.js", "esg_physics.js", "interactive_labs.js", "globe_audio_engine.js", "scroll_story.js", "straw_compare_engine.js"):
         src_js = BASE_DIR / "static" / "js" / extra_js
         if src_js.exists():
             shutil.copy2(src_js, DIST_DIR / "static" / "js" / extra_js)

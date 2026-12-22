@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261222c" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261222d" />
 
   {% if tracking and tracking.gtm_id %}
   <!-- Google Tag Manager -->
@@ -532,8 +532,14 @@
                   </table>
                 </div>
                 <div class="hl-visual">
-                  <img src="/static/images/original/eco-friendly-paper-straws-the-sustainable-choice-for-a-better-planet_22_paper_straws_comparison_en.png" alt="Paper Straw Comparison" data-lightbox-src="/static/images/original/eco-friendly-paper-straws-the-sustainable-choice-for-a-better-planet_22_paper_straws_comparison_en.png" data-lightbox-cap="旺萊一體成型紙吸管 vs. 傳統紙吸管實測對比（點擊放大）" loading="lazy" />
-                  <p class="hl-img-hint" data-i18n="hint_zoom_detail">{{ ui.hint_zoom_detail }}</p>
+                  <div class="compare-engine-box">
+                    <canvas id="straw-compare-canvas" aria-label="Bossway 一體成型無膠紙吸管 vs 傳統三層螺旋紙吸管互動原理動畫"></canvas>
+                    <div class="compare-engine-controls">
+                      <button type="button" class="btn btn-sm btn-soft" id="btn-cmp-water">💧 模擬泡水測試</button>
+                      <button type="button" class="btn btn-sm btn-soft" id="btn-cmp-speed">🐢 慢動作看細節</button>
+                      <button type="button" class="btn btn-sm btn-outline-voice" data-lightbox-src="/static/images/original/eco-friendly-paper-straws-the-sustainable-choice-for-a-better-planet_22_paper_straws_comparison_en.png" data-lightbox-cap="Bossway 一體成型紙吸管 vs. 傳統螺旋紙吸管原專利結構圖" data-i18n="hint_zoom_detail">{{ ui.hint_zoom_detail }}</button>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -1545,5 +1551,6 @@
   <script src="/static/js/interactive_labs.js?v=20261220a" defer></script>
   <script src="/static/js/globe_audio_engine.js?v=20261222b" defer></script>
   <script src="/static/js/scroll_story.js?v=20261222c" defer></script>
+  <script src="/static/js/straw_compare_engine.js?v=20261222d" defer></script>
 </body>
 </html>
