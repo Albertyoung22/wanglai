@@ -194,54 +194,94 @@
     const wrapX = w * 0.56;
     const flowOffset = (state.t * 38) % 24;
 
-    // Flat sheet top & bottom edges converging cleanly into cylinder
-    ctx.fillStyle = "rgba(235, 208, 167, 0.72)";
+    // Flat sheet top & bottom edges converging cleanly into cylinder (Bossway schematic)
+    ctx.fillStyle = "rgba(255, 253, 248, 0.94)";
     ctx.strokeStyle = "#0f3d2e";
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.9;
     ctx.beginPath();
     ctx.moveTo(22, topY - 22);
-    ctx.lineTo(wrapX - 24, topY - 22);
-    ctx.quadraticCurveTo(wrapX + 8, topY - 22, wrapX + 26, topY - 12);
+    ctx.lineTo(wrapX - 18, topY - 22);
+    ctx.quadraticCurveTo(wrapX + 10, topY - 22, wrapX + 28, topY - 12);
     ctx.lineTo(w - 22, topY - 12);
     ctx.lineTo(w - 22, topY + 12);
-    ctx.lineTo(wrapX + 26, topY + 12);
-    ctx.quadraticCurveTo(wrapX + 8, topY + 22, wrapX - 24, topY + 22);
+    ctx.lineTo(wrapX + 28, topY + 12);
+    ctx.quadraticCurveTo(wrapX + 10, topY + 22, wrapX - 18, topY + 22);
     ctx.lineTo(22, topY + 22);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    // Animated fiber flow ticks moving right along seamless tube
-    ctx.strokeStyle = "rgba(180, 128, 70, 0.35)";
-    ctx.lineWidth = 1.2;
-    for (let x = wrapX + 24 + flowOffset; x < w - 26; x += 24) {
+    // Inner mandrel visible through open left side before wrap
+    drawMandrel(22, wrapX + 12, topY, 9);
+
+    // Tapered front wrap fold lines (exact match to Bossway original schematic)
+    ctx.strokeStyle = "#0f3d2e";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(wrapX - 18, topY - 22);
+    ctx.quadraticCurveTo(wrapX + 6, topY - 12, wrapX + 28, topY);
+    ctx.quadraticCurveTo(wrapX + 6, topY + 12, wrapX - 18, topY + 22);
+    ctx.stroke();
+
+    // Central seamless heat-sealed line on the formed right tube
+    ctx.strokeStyle = state.waterMode ? "#15803d" : "#0f3d2e";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(wrapX + 28, topY);
+    ctx.lineTo(w - 22, topY);
+    ctx.stroke();
+
+    // Animated fiber flow chevrons moving right along seamless tube
+    ctx.strokeStyle = "rgba(21, 128, 61, 0.32)";
+    ctx.lineWidth = 1.3;
+    for (let x = wrapX + 30 + flowOffset; x < w - 28; x += 24) {
       ctx.beginPath();
-      ctx.moveTo(x, topY - 8);
-      ctx.lineTo(x + 8, topY - 8);
+      ctx.moveTo(x, topY - 7);
+      ctx.lineTo(x + 6, topY - 7);
+      ctx.moveTo(x, topY + 7);
+      ctx.lineTo(x + 6, topY + 7);
       ctx.stroke();
     }
 
     // Glowing golden heat-press node (0% Glue)
     const heatGlow = 0.55 + 0.45 * Math.sin(state.t * 4);
-    const hg = ctx.createRadialGradient(wrapX + 22, topY, 2, wrapX + 22, topY, 26);
-    hg.addColorStop(0, `rgba(250, 204, 21, ${0.7 * heatGlow})`);
+    const hg = ctx.createRadialGradient(wrapX + 28, topY, 2, wrapX + 28, topY, 26);
+    hg.addColorStop(0, `rgba(250, 204, 21, ${0.75 * heatGlow})`);
     hg.addColorStop(1, "rgba(250, 204, 21, 0)");
     ctx.fillStyle = hg;
     ctx.beginPath();
-    ctx.arc(wrapX + 22, topY, 26, 0, Math.PI * 2);
+    ctx.arc(wrapX + 28, topY, 26, 0, Math.PI * 2);
     ctx.fill();
 
-    // Curved wrap arrows (matching original diagram!)
-    ctx.strokeStyle = "#15803d";
+    // Animated curved wrap arrows with arrowheads (matching original Bossway diagram!)
+    const wrapPulse = Math.sin(state.t * 4.5) * 2.5;
+    ctx.strokeStyle = "#b91c1c";
+    ctx.fillStyle = "#b91c1c";
     ctx.lineWidth = 2;
+    // Top curved arrow wrapping downward into mandrel
     ctx.beginPath();
-    ctx.arc(wrapX - 18, topY - 22, 11, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.arc(wrapX - 24, topY - 19, 12, Math.PI * 1.15, Math.PI * 1.95);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(wrapX - 18, topY + 22, 11, Math.PI * 0.1, Math.PI * 0.9);
+    ctx.moveTo(wrapX - 12, topY - 15 + wrapPulse * 0.4);
+    ctx.lineTo(wrapX - 17, topY - 22 + wrapPulse * 0.4);
+    ctx.lineTo(wrapX - 8, topY - 21 + wrapPulse * 0.4);
+    ctx.closePath();
+    ctx.fill();
+    // Bottom curved arrow wrapping upward into mandrel
+    ctx.beginPath();
+    ctx.arc(wrapX - 24, topY + 19, 12, Math.PI * 0.05, Math.PI * 0.85);
     ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(wrapX - 12, topY + 15 - wrapPulse * 0.4);
+    ctx.lineTo(wrapX - 17, topY + 22 - wrapPulse * 0.4);
+    ctx.lineTo(wrapX - 8, topY + 21 - wrapPulse * 0.4);
+    ctx.closePath();
+    ctx.fill();
 
-    drawArrow(w * 0.68, topY + 24, w * 0.86, topY + 24, "#15803d");
+    // Animated output direction arrow on right
+    const arrowSlide = (state.t * 14) % 10;
+    drawArrow(w * 0.67 + arrowSlide * 0.4, topY + 24, w * 0.86 + arrowSlide * 0.4, topY + 24, "#b91c1c");
 
     // Badge on right
     ctx.fillStyle = state.waterMode ? "#15803d" : "#0f3d2e";
@@ -259,27 +299,33 @@
     // Central mandrel
     drawMandrel(22, w - 22, botY, 9);
 
-    // 3 diagonal paper strips feeding from bottom-left
+    // 3 diagonal paper strips feeding from bottom-left + animated feed arrows (matching original schematic!)
     const stripBaseX = w * 0.24;
-    ctx.strokeStyle = "#7c2d12";
+    ctx.strokeStyle = "#334155";
     ctx.lineWidth = 1.6;
     for (let s = 0; s < 3; s++) {
-      const sx = stripBaseX + s * 22;
-      ctx.fillStyle = s % 2 === 0 ? "#f5ebd9" : "#e9d8be";
+      const sx = stripBaseX + s * 24;
+      ctx.fillStyle = s % 2 === 0 ? "#ffffff" : "#f8f4ec";
       ctx.beginPath();
-      ctx.moveTo(sx - 58, botY + 52);
-      ctx.lineTo(sx - 44, botY + 52);
+      ctx.moveTo(sx - 66, botY + 54);
+      ctx.lineTo(sx - 50, botY + 54);
       ctx.lineTo(sx + 10, botY + 11);
-      ctx.lineTo(sx - 4, botY + 11);
+      ctx.lineTo(sx - 6, botY + 11);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
+
+      // Animated feed arrow along each strip
+      const feedP = ((state.t * 0.7 + s * 0.33) % 1);
+      const ax0 = sx - 52 + feedP * 28;
+      const ay0 = botY + 46 - feedP * 20;
+      drawArrow(ax0, ay0, ax0 + 13, ay0 - 9.5, "#b91c1c");
     }
 
     // Spirally wound tube with visible diagonal seams (peels open in waterMode!)
-    const spiralStart = stripBaseX - 4;
-    const spiralEnd = w - 42;
-    const peel = state.waterProgress * 9;
+    const spiralStart = stripBaseX - 6;
+    const spiralEnd = w - 64;
+    const peel = state.waterProgress * 10;
     const segStep = 22;
     const shift = (state.t * 32) % segStep;
 
@@ -288,10 +334,10 @@
       const xA = Math.max(spiralStart, x);
       const xB = Math.min(spiralEnd, x + segStep - 1);
       if (xB <= xA) continue;
-      const peelY = xA > w * 0.55 ? peel * ((xA - w * 0.55) / (w * 0.45)) : 0;
-      ctx.fillStyle = state.waterProgress > 0.3 && xA > w * 0.55 ? "#d6c3a5" : "#ffffff";
-      ctx.strokeStyle = state.waterProgress > 0.3 && xA > w * 0.55 ? "#dc2626" : "#7c2d12";
-      ctx.lineWidth = 1.5;
+      const peelY = xA > w * 0.52 ? peel * ((xA - w * 0.52) / (w * 0.48)) : 0;
+      ctx.fillStyle = state.waterProgress > 0.3 && xA > w * 0.52 ? "#e2cfb2" : "#ffffff";
+      ctx.strokeStyle = state.waterProgress > 0.3 && xA > w * 0.52 ? "#dc2626" : "#1e293b";
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(xA, botY - 12 - peelY);
       ctx.lineTo(xB, botY - 12 - peelY * 0.4);
@@ -300,10 +346,24 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
+
+      // Subtle white-glue bead indicator along spiral seam
+      if (!state.waterMode && xA > spiralStart + 6) {
+        ctx.fillStyle = "rgba(245, 158, 11, 0.55)";
+        ctx.beginPath();
+        ctx.arc(xA + 4, botY, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
     ctx.restore();
 
-    drawArrow(w * 0.55, botY + 26, w * 0.74, botY + 26, "#b45309");
+    drawArrow(w * 0.54 + arrowSlide * 0.4, botY + 28, w * 0.72 + arrowSlide * 0.4, botY + 28, "#b91c1c");
+
+    // Bold "Others" label on lower-right (matching original schematic)
+    ctx.fillStyle = "#475569";
+    ctx.font = '800 15px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = "right";
+    ctx.fillText("Others", w - 16, botY + 34);
 
     // Glue / Water failure label
     ctx.fillStyle = state.waterMode ? "#dc2626" : "#b45309";
@@ -327,6 +387,15 @@
     if (state.visible) render();
     requestAnimationFrame(loop);
   }
+
+  canvas.style.cursor = "pointer";
+  canvas.addEventListener("click", () => {
+    state.waterMode = !state.waterMode;
+    if (window.WanglaiSFX) {
+      state.waterMode ? window.WanglaiSFX.playPop() : window.WanglaiSFX.playBounce();
+    }
+    updateButtons();
+  });
 
   btnWater?.addEventListener("click", () => {
     state.waterMode = !state.waterMode;
