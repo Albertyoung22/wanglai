@@ -69,7 +69,7 @@ RewriteRule ^admin/?$ admin.php [L]
 # Clean SPA routes
 RewriteCond %{{REQUEST_FILENAME}} !-f
 RewriteCond %{{REQUEST_FILENAME}} !-d
-RewriteRule ^(products|tools|certifications|gallery|about|rfq)/?$ index.html [L,QSA]
+RewriteRule ^(products|tools|labs|certifications|gallery|about|rfq)/?$ index.html [L,QSA]
 
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
@@ -680,7 +680,7 @@ def build_index_and_frontend():
         html,
     )
     html = html.replace('href="/admin"', f'href="{BASE_URL}/admin.php"')
-    for r in ("/products", "/tools", "/certifications", "/gallery", "/about", "/rfq"):
+    for r in ("/products", "/tools", "/labs", "/certifications", "/gallery", "/about", "/rfq"):
         html = html.replace(f'href="{r}"', f'href="{BASE_URL}{r}"')
     html = html.replace('href="/" class="brand-logo"', f'href="{BASE_URL}/" class="brand-logo"')
     html = html.replace('href="/" class="nav-link"', f'href="{BASE_URL}/" class="nav-link"')
@@ -818,7 +818,7 @@ def build_index_and_frontend():
     app_js = app_js.replace(old_chat, new_chat)
 
     (DIST_DIR / "static" / "js" / "app_nss.js").write_text(app_js, encoding="utf-8")
-    for extra_js in ("boba_physics.js", "esg_physics.js", "interactive_labs.js", "globe_audio_engine.js", "scroll_story.js", "straw_compare_engine.js"):
+    for extra_js in ("boba_physics.js", "esg_physics.js", "interactive_labs.js", "globe_audio_engine.js", "scroll_story.js", "straw_compare_engine.js", "labs_engines.js"):
         src_js = BASE_DIR / "static" / "js" / extra_js
         if src_js.exists():
             shutil.copy2(src_js, DIST_DIR / "static" / "js" / extra_js)

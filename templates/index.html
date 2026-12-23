@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261222d" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261223a" />
 
   {% if tracking and tracking.gtm_id %}
   <!-- Google Tag Manager -->
@@ -56,6 +56,7 @@
         <a href="/" class="nav-link" data-spa-route="/" data-i18n="nav_home">{{ ui.nav_home }}</a>
         <a href="/products" class="nav-link" data-spa-route="/products" data-i18n="nav_products">{{ ui.nav_products }}</a>
         <a href="/tools" class="nav-link" data-spa-route="/tools" data-i18n="nav_tools">{{ ui.nav_tools }}</a>
+        <a href="/labs" class="nav-link" data-spa-route="/labs" data-i18n="nav_labs">{{ ui.nav_labs }}</a>
         <a href="/certifications" class="nav-link" data-spa-route="/certifications" data-i18n="nav_certs">{{ ui.nav_certs }}</a>
         <a href="/about" class="nav-link" data-spa-route="/about" data-i18n="nav_about">{{ ui.nav_about }}</a>
         <a href="/rfq" class="nav-link nav-rfq-pill" data-spa-route="/rfq">
@@ -163,38 +164,6 @@
             <div class="metric-item">
               <span class="metric-num" data-i18n="stat_2_val">{{ ui.stat_2_val }}</span>
               <span class="metric-txt" data-i18n="stat_2_lbl">{{ ui.stat_2_lbl }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 1.5 Apple-Style Scroll Storytelling Stage: Single Paper Sheet -> 12mm Glue-Free Straw -->
-      <div class="scroll-story-track" id="scroll-story-track">
-        <div class="scroll-story-sticky">
-          <div class="container">
-            <div class="scroll-story-card">
-              <div class="scroll-story-head">
-                <div>
-                  <span class="pillar-tag" data-i18n="story_tag">{{ ui.story_tag }}</span>
-                  <h2 class="story-main-title" id="story-step-title">01｜單張食品級原紙進料</h2>
-                  <p class="story-main-desc" id="story-step-desc">嚴選 PEFC 永續森林原紙，無塑膠淋膜、無螢光劑、0% PFAS。</p>
-                </div>
-                <div class="story-step-pills" role="tablist" aria-label="製程階段">
-                  <button type="button" class="story-step-pill active" data-i18n="story_p1">{{ ui.story_p1 }}</button>
-                  <button type="button" class="story-step-pill" data-i18n="story_p2">{{ ui.story_p2 }}</button>
-                  <button type="button" class="story-step-pill" data-i18n="story_p3">{{ ui.story_p3 }}</button>
-                  <button type="button" class="story-step-pill" data-i18n="story_p4">{{ ui.story_p4 }}</button>
-                </div>
-              </div>
-
-              <div class="scroll-story-canvas-wrap">
-                <canvas id="scroll-story-canvas" aria-label="捲動敘事動畫：一張原紙到 12mm 無膠紙吸管"></canvas>
-              </div>
-
-              <div class="story-progress-bar">
-                <div class="story-progress-fill" id="story-prog-fill"></div>
-              </div>
-              <div class="story-scroll-hint" data-i18n="story_hint">{{ ui.story_hint }}</div>
             </div>
           </div>
         </div>
@@ -1076,6 +1045,128 @@
       </div>
     </section>
 
+    <!-- ==================== SECTION: INTERACTIVE LABS ==================== -->
+    <section id="view-labs" class="spa-view" data-view="labs">
+      <div class="section-block" style="padding-bottom:0;">
+        <div class="container">
+          <div class="section-head">
+            <span class="pillar-tag">🔬 4 大即時物理・流體・生態互動引擎</span>
+            <h2 class="section-title" data-i18n="sec_labs_title">{{ ui.sec_labs_title }}</h2>
+            <p class="section-sub" data-i18n="sec_labs_sub">{{ ui.sec_labs_sub }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab Unit 1: Apple-Style Scroll Storytelling Stage (Relocated from Home) -->
+      <div class="scroll-story-track" id="scroll-story-track">
+        <div class="scroll-story-sticky">
+          <div class="container">
+            <div class="scroll-story-card">
+              <div class="scroll-story-head">
+                <div>
+                  <span class="pillar-tag" data-i18n="story_tag">{{ ui.story_tag }}</span>
+                  <h2 class="story-main-title" id="story-step-title">01｜單張食品級原紙進料</h2>
+                  <p class="story-main-desc" id="story-step-desc">嚴選 PEFC 永續森林原紙，無塑膠淋膜、無螢光劑、0% PFAS。</p>
+                </div>
+                <div class="story-step-pills" role="tablist" aria-label="製程階段">
+                  <button type="button" class="story-step-pill active" data-i18n="story_p1">{{ ui.story_p1 }}</button>
+                  <button type="button" class="story-step-pill" data-i18n="story_p2">{{ ui.story_p2 }}</button>
+                  <button type="button" class="story-step-pill" data-i18n="story_p3">{{ ui.story_p3 }}</button>
+                  <button type="button" class="story-step-pill" data-i18n="story_p4">{{ ui.story_p4 }}</button>
+                </div>
+              </div>
+
+              <div class="scroll-story-canvas-wrap">
+                <canvas id="scroll-story-canvas" aria-label="捲動敘事動畫：一張原紙到 12mm 無膠紙吸管"></canvas>
+              </div>
+
+              <div class="story-progress-bar">
+                <div class="story-progress-fill" id="story-prog-fill"></div>
+              </div>
+              <div class="story-scroll-hint" data-i18n="story_hint">{{ ui.story_hint }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab Units 2, 3, 4: Interactive Fluid, Mechanics & Biodegradation Engines -->
+      <div class="section-block" style="padding-top:1.5rem;">
+        <div class="container">
+          <div class="labs-engine-stack">
+            <!-- Unit 2: Carbonation Fluid & Nucleation Engine -->
+            <article class="lab-engine-card">
+              <div class="lab-engine-head">
+                <div>
+                  <span class="pillar-tag">🥤 引擎 02｜流體氣泡成核物理引擎</span>
+                  <h3>可樂碳酸氣泡發泡實測：為什麼普通紙吸管一插就狂冒泡？</h3>
+                  <p>模擬傳統螺旋紙吸管粗糙接縫引發劇烈 CO₂ 成核溢出 vs. 旺萊熱壓緻密管壁的平穩層流表現。</p>
+                </div>
+              </div>
+              <div class="lab-engine-controls">
+                <button type="button" class="btn btn-sm btn-primary" id="btn-coke-drop">⬆️ 取出吸管重置</button>
+                <button type="button" class="btn btn-sm btn-soft" id="btn-coke-micro">🔬 開啟微觀表面檢視</button>
+                <label class="lab-slider-group">
+                  飲品溫度：<input type="range" id="coke-temp-slider" min="4" max="25" value="12" />
+                  <span id="coke-temp-val">12°C</span>
+                </label>
+              </div>
+              <div class="lab-canvas-frame">
+                <canvas id="lab-coke-canvas" aria-label="可樂碳酸氣泡流體成核模擬引擎"></canvas>
+              </div>
+              <div class="lab-status-bar" id="coke-lab-status">模擬載入中...</div>
+            </article>
+
+            <!-- Unit 3: Cantilever Beam Load-Bending Physics Engine -->
+            <article class="lab-engine-card">
+              <div class="lab-engine-head">
+                <div>
+                  <span class="pillar-tag">⚡ 引擎 03｜懸臂樑彎矩力學物理引擎</span>
+                  <h3>紙吸管耐重吊環測試：浸泡時間 × 懸掛重量即時力學模擬</h3>
+                  <p>自由拖曳浸泡分鐘數與吊掛砝碼重量，對比傳統紙吸管軟化折斷與旺萊單張熱壓吸管的高剛性表現。</p>
+                </div>
+              </div>
+              <div class="lab-engine-controls">
+                <label class="lab-slider-group">
+                  吊掛重量：<input type="range" id="weight-load-slider" min="0" max="500" step="25" value="200" />
+                  <span id="weight-load-val">200 g</span>
+                </label>
+                <label class="lab-slider-group">
+                  浸泡時間：<input type="range" id="weight-soak-slider" min="0" max="480" step="15" value="60" />
+                  <span id="weight-soak-val">60 分鐘</span>
+                </label>
+              </div>
+              <div class="lab-canvas-frame">
+                <canvas id="lab-weight-canvas" aria-label="紙吸管懸臂樑彎矩力學模擬引擎"></canvas>
+              </div>
+              <div class="lab-status-bar" id="weight-lab-readout">模擬載入中...</div>
+            </article>
+
+            <!-- Unit 4: 180-Day Home Compost Cellular Biodegradation Engine -->
+            <article class="lab-engine-card">
+              <div class="lab-engine-head">
+                <div>
+                  <span class="pillar-tag">🌱 引擎 04｜微生物堆肥生態粒子引擎</span>
+                  <h3>OK compost HOME 180 天家庭堆肥生物分解生態模擬</h3>
+                  <p>拖曳時間軸觀察土壤微生物粒子如何於 180 天內將 0% 膠紙吸管完全分解為植物養分，對比塑膠吸管 450 年不腐。</p>
+                </div>
+              </div>
+              <div class="lab-engine-controls">
+                <button type="button" class="btn btn-sm btn-primary" id="btn-compost-auto">▶ 自動模擬 180 天</button>
+                <label class="lab-slider-group">
+                  分解天數：<input type="range" id="compost-day-slider" min="0" max="180" value="0" />
+                  <span id="compost-day-val">第 0 天</span>
+                </label>
+              </div>
+              <div class="lab-canvas-frame">
+                <canvas id="lab-compost-canvas" aria-label="180 天家庭堆肥微生物分解生態引擎"></canvas>
+              </div>
+              <div class="lab-status-bar" id="compost-lab-status">拖曳天數或點擊自動模擬觀察分解過程</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== SECTION: CERTIFICATIONS ==================== -->
     <section id="view-certifications" class="spa-view" data-view="certifications">
       <div class="section-block">
@@ -1523,6 +1614,7 @@
         <a href="/" data-spa-route="/" data-i18n="nav_home">{{ ui.nav_home }}</a>
         <a href="/products" data-spa-route="/products" data-i18n="nav_products">{{ ui.nav_products }}</a>
         <a href="/tools" data-spa-route="/tools" data-i18n="nav_tools">{{ ui.nav_tools }}</a>
+        <a href="/labs" data-spa-route="/labs" data-i18n="nav_labs">{{ ui.nav_labs }}</a>
         <a href="/certifications" data-spa-route="/certifications" data-i18n="nav_certs">{{ ui.nav_certs }}</a>
         <a href="/rfq" data-spa-route="/rfq" data-i18n="nav_rfq">{{ ui.nav_rfq }}</a>
         <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="footer-line-pill">LINE {{ company.line_id }}</a>
@@ -1545,12 +1637,13 @@
   <audio id="tts-audio-player" preload="none"></audio>
 
   <script id="bootstrap-data" type="application/json">{{ bootstrap_json | safe }}</script>
-  <script src="/static/js/app.js?v=20261221a"></script>
+  <script src="/static/js/app.js?v=20261223a"></script>
   <script src="/static/js/boba_physics.js?v=20261220a" defer></script>
   <script src="/static/js/esg_physics.js?v=20261220a" defer></script>
   <script src="/static/js/interactive_labs.js?v=20261220a" defer></script>
   <script src="/static/js/globe_audio_engine.js?v=20261222b" defer></script>
-  <script src="/static/js/scroll_story.js?v=20261222c" defer></script>
+  <script src="/static/js/scroll_story.js?v=20261223a" defer></script>
   <script src="/static/js/straw_compare_engine.js?v=20261222d" defer></script>
+  <script src="/static/js/labs_engines.js?v=20261223a" defer></script>
 </body>
 </html>

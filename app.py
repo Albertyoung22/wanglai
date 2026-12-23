@@ -243,6 +243,23 @@ SPA_PAGES: Dict[str, Dict[str, Dict[str, str]]] = {
             "vi": "Ước tính nhanh đơn giá, số thùng carton, lượng rác nhựa cắt giảm và lượng CO2 tiết kiệm.",
         },
     },
+    "/labs": {
+        "section": "labs",
+        "title": {
+            "zh-TW": "旺萊科技互動實驗室 | 捲動敘事・流體・力學・堆肥模擬引擎 | 台灣旺萊生技",
+            "en": "Interactive Science Lab | Fluid, Bending Physics & Compost Engines | Wang Lai Biotech",
+            "ja": "旺萊インタラクティブ体験ラボ | 流体・力学・堆肥シミュレーション | 台湾旺萊生技",
+            "ko": "왕라이 인터랙티브 과학 실험실 | 유체·역학·퇴비화 엔진 | 대만 왕라이 바이오텍",
+            "vi": "Phòng Thí Nghiệm Tương Tác | Mô phỏng Vật lý & Phân hủy | Wang Lai Biotech",
+        },
+        "desc": {
+            "zh-TW": "獨立互動實驗室：體驗 Apple 風格捲動敘事製程、可樂碳酸氣泡流體引擎、紙吸管懸重彎矩力學與 180 天家庭堆肥分解模擬。",
+            "en": "Explore 4 real-time interactive engines: scroll-driven thermo-press storytelling, cola carbonation fluid, cantilever load-bending physics, and 180-day home compost simulation.",
+            "ja": "単紙熱圧成形スクロール体験、炭酸気泡流体、荷重曲げ力学、180日家庭用コンポスト分解の4大シミュレーション。",
+            "ko": "단일 시트 열압착 스크롤, 탄산 기포 유체, 하중 굽힘 역학, 180일 가정 퇴비화 분해 시뮬레이션 체험.",
+            "vi": "Trải nghiệm 4 động cơ tương tác trực tiếp về quy trình ép nhiệt không keo, bọt khí Coca, chịu tải và phân hủy 180 ngày.",
+        },
+    },
     "/certifications": {
         "section": "certifications",
         "title": {
@@ -638,6 +655,11 @@ def route_products():
 @app.route("/tools")
 def route_tools():
     return _render_spa_page("/tools")
+
+
+@app.route("/labs")
+def route_labs():
+    return _render_spa_page("/labs")
 
 
 @app.route("/certifications")

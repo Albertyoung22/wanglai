@@ -46,6 +46,7 @@
     "/": "home",
     "/products": "products",
     "/tools": "tools",
+    "/labs": "labs",
     "/certifications": "certifications",
     "/gallery": "products",
     "/about": "about",

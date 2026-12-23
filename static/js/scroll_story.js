@@ -64,6 +64,7 @@
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width) return;
     const cssW = Math.max(300, Math.round(rect.width || 820));
     const cssH = cssW < 540 ? 270 : 330;
     state.w = cssW;
@@ -71,6 +72,9 @@
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => resize()).observe(canvas);
   }
 
   function updateScrollProgress() {

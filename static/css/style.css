@@ -3196,6 +3196,92 @@ img {
   }
 }
 
+/* ==================== INTERACTIVE MULTI-ENGINE LABS VIEW ==================== */
+.labs-engine-stack {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.lab-engine-card {
+  background: var(--surface);
+  border: 1.5px solid #cde6d6;
+  border-radius: 22px;
+  padding: 1.6rem 1.75rem;
+  box-shadow: var(--shadow-md);
+}
+
+.lab-engine-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.lab-engine-head h3 {
+  font-size: 1.28rem;
+  color: var(--emerald-deep);
+  margin: 0.35rem 0 0.25rem;
+  font-weight: 800;
+}
+
+.lab-engine-head p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.lab-engine-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: #f4faf6;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.lab-slider-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--emerald-deep);
+}
+
+.lab-slider-group input[type="range"] {
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+
+.lab-canvas-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #f8fbf9;
+}
+
+.lab-canvas-frame canvas {
+  width: 100%;
+  display: block;
+}
+
+.lab-status-bar {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  color: var(--emerald-deep);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
 /* ==================== NOODLES FLAVORS & 3Q INGREDIENT BENEFITS ==================== */
 .noodle-flavors-grid {
   display: grid;
