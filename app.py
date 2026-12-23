@@ -579,10 +579,14 @@ EN_LANDING_PAGES = {
 }
 
 
-def _record_visit(path: str, lang: str, referrer_override: str = "") -> None:
+def _record_visit(path: str, lang: str, referrer_override: str = "", page_title: str = "") -> None:
     try:
-        fwd = request.headers.get("X-Forwarded-For", "")
-        ip = (fwd.split(",")[0].strip() if fwd else (request.remote_addr or ""))
+        ip = (
+            request.headers.get("CF-Connecting-IP")
+            or request.headers.get("True-Client-IP")
+            or (request.headers.get("X-Forwarded-For", "").split(",")[0].strip())
+            or (request.remote_addr or "")
+        )
         ua = request.headers.get("User-Agent", "")
         ref = referrer_override if referrer_override is not None and referrer_override != "" else request.headers.get("Referer", "")
         host = request.host or ""
@@ -593,6 +597,7 @@ def _record_visit(path: str, lang: str, referrer_override: str = "") -> None:
             referrer=ref,
             ip=ip,
             host=host,
+            page_title=page_title,
             backup_callback=backup_service.backup_async,
         )
     except Exception:
@@ -1142,7 +1147,8 @@ def api_track_pageview():
     path = str(data.get("path") or "/")
     lang = str(data.get("lang") or _resolve_lang())
     ref = str(data.get("referrer") or "")
-    _record_visit(path, lang, referrer_override=ref)
+    page_title = str(data.get("page_title") or "")
+    _record_visit(path, lang, referrer_override=ref, page_title=page_title)
     return jsonify({"ok": True})
 
 

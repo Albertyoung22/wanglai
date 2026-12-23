@@ -47,6 +47,26 @@ BOT_KEYWORDS = (
 
 IGNORED_PATH_PREFIXES = ("/api/", "/static/", "/admin", "/ping", "/favicon", "/robots.txt", "/sitemap.xml", "/old-site")
 
+PATH_LABELS = {
+    "/": "🏠 首頁總覽",
+    "/products": "📦 產品與規格",
+    "/tools": "🧮 智慧試算與 ESG",
+    "/certifications": "🏅 國際認證與檢驗",
+    "/gallery": "🖼️ 產品與實拍圖庫",
+    "/about": "🏢 關於旺萊生技",
+    "/rfq": "📩 線上詢價單",
+    "/en/straws": "🇺🇸 EN 紙吸管專頁",
+    "/en/machine": "🇺🇸 EN 成型機專頁",
+    "/thank-you": "🎉 詢價完成頁",
+}
+
+
+def _label_for_path(path: str, page_title: str = "") -> str:
+    if page_title and page_title.strip():
+        return page_title.strip()[:80]
+    norm = _normalize_path(path)
+    return PATH_LABELS.get(norm, norm)
+
 
 def _tw_now() -> datetime:
     return datetime.now(TW_TZ)
@@ -120,25 +140,36 @@ class AnalyticsService:
         conn.row_factory = sqlite3.Row
         return conn
 
+    def _ensure_schema(self, conn: sqlite3.Connection):
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS page_views (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ts TEXT NOT NULL,
+                day TEXT NOT NULL,
+                path TEXT NOT NULL,
+                lang TEXT NOT NULL,
+                device TEXT NOT NULL,
+                referrer TEXT NOT NULL,
+                visitor_hash TEXT NOT NULL,
+                ip TEXT NOT NULL DEFAULT '',
+                page_title TEXT NOT NULL DEFAULT ''
+            )
+            """
+        )
+        # Auto-migrate existing DBs created before ip / page_title columns existed
+        cols = {row["name"] for row in conn.execute("PRAGMA table_info(page_views)").fetchall()}
+        if "ip" not in cols:
+            conn.execute("ALTER TABLE page_views ADD COLUMN ip TEXT NOT NULL DEFAULT ''")
+        if "page_title" not in cols:
+            conn.execute("ALTER TABLE page_views ADD COLUMN page_title TEXT NOT NULL DEFAULT ''")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_pv_day ON page_views(day)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_pv_path ON page_views(path)")
+
     def init_table(self):
         with _lock:
             conn = self._connect()
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS page_views (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    ts TEXT NOT NULL,
-                    day TEXT NOT NULL,
-                    path TEXT NOT NULL,
-                    lang TEXT NOT NULL,
-                    device TEXT NOT NULL,
-                    referrer TEXT NOT NULL,
-                    visitor_hash TEXT NOT NULL
-                )
-                """
-            )
-            conn.execute("CREATE INDEX IF NOT EXISTS idx_pv_day ON page_views(day)")
-            conn.execute("CREATE INDEX IF NOT EXISTS idx_pv_path ON page_views(path)")
+            self._ensure_schema(conn)
             conn.commit()
             conn.close()
 
@@ -150,6 +181,7 @@ class AnalyticsService:
         referrer: str = "",
         ip: str = "",
         host: str = "",
+        page_title: str = "",
         backup_callback=None,
     ) -> bool:
         norm_path = _normalize_path(path)
@@ -164,35 +196,23 @@ class AnalyticsService:
         device = _detect_device(user_agent)
         ref_label = _classify_referrer(referrer, host)
         clean_lang = (lang or "zh-TW")[:12]
+        clean_ip = (ip or "").strip()[:64]
+        clean_title = _label_for_path(norm_path, page_title)
 
-        # Privacy-preserving daily visitor fingerprint (no raw IP stored)
-        raw_fp = f"{ip}|{user_agent}|{day_str}|wanglai-pv"
+        # Daily visitor fingerprint for UV counting
+        raw_fp = f"{clean_ip}|{user_agent}|{day_str}|wanglai-pv"
         visitor_hash = hashlib.sha256(raw_fp.encode("utf-8", "ignore")).hexdigest()[:16]
 
         should_backup = False
         with _lock:
             conn = self._connect()
-            # Ensure table exists in case DB was just restored from cloud-backup
+            self._ensure_schema(conn)
             conn.execute(
                 """
-                CREATE TABLE IF NOT EXISTS page_views (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    ts TEXT NOT NULL,
-                    day TEXT NOT NULL,
-                    path TEXT NOT NULL,
-                    lang TEXT NOT NULL,
-                    device TEXT NOT NULL,
-                    referrer TEXT NOT NULL,
-                    visitor_hash TEXT NOT NULL
-                )
-                """
-            )
-            conn.execute(
-                """
-                INSERT INTO page_views (ts, day, path, lang, device, referrer, visitor_hash)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO page_views (ts, day, path, lang, device, referrer, visitor_hash, ip, page_title)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (ts_str, day_str, norm_path, clean_lang, device, ref_label, visitor_hash),
+                (ts_str, day_str, norm_path, clean_lang, device, ref_label, visitor_hash, clean_ip, clean_title),
             )
             conn.commit()
             conn.close()
@@ -223,20 +243,7 @@ class AnalyticsService:
 
         with _lock:
             conn = self._connect()
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS page_views (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    ts TEXT NOT NULL,
-                    day TEXT NOT NULL,
-                    path TEXT NOT NULL,
-                    lang TEXT NOT NULL,
-                    device TEXT NOT NULL,
-                    referrer TEXT NOT NULL,
-                    visitor_hash TEXT NOT NULL
-                )
-                """
-            )
+            self._ensure_schema(conn)
 
             def _kpi(where_sql: str, params=()):
                 row = conn.execute(
@@ -270,10 +277,15 @@ class AnalyticsService:
 
             # Top pages (30d)
             top_pages = [
-                {"path": r["path"], "pv": int(r["pv"]), "uv": int(r["uv"])}
+                {
+                    "path": r["path"],
+                    "label": _label_for_path(r["path"], r["page_title"]),
+                    "pv": int(r["pv"]),
+                    "uv": int(r["uv"]),
+                }
                 for r in conn.execute(
                     """
-                    SELECT path, COUNT(*) AS pv, COUNT(DISTINCT visitor_hash) AS uv
+                    SELECT path, MAX(page_title) AS page_title, COUNT(*) AS pv, COUNT(DISTINCT visitor_hash) AS uv
                     FROM page_views
                     WHERE day >= ?
                     GROUP BY path
@@ -330,21 +342,23 @@ class AnalyticsService:
                 ).fetchall()
             ]
 
-            # Recent 25 visits
+            # Recent 30 visits
             recent = [
                 {
                     "ts": r["ts"],
                     "path": r["path"],
+                    "page_label": _label_for_path(r["path"], r["page_title"]),
+                    "ip": r["ip"] or "-",
                     "lang": r["lang"],
                     "device": r["device"],
                     "referrer": r["referrer"],
                 }
                 for r in conn.execute(
                     """
-                    SELECT ts, path, lang, device, referrer
+                    SELECT ts, path, page_title, ip, lang, device, referrer
                     FROM page_views
                     ORDER BY id DESC
-                    LIMIT 25
+                    LIMIT 30
                     """
                 ).fetchall()
             ]
@@ -370,15 +384,27 @@ class AnalyticsService:
     def export_csv(self) -> str:
         with _lock:
             conn = self._connect()
+            self._ensure_schema(conn)
             rows = conn.execute(
-                "SELECT id, ts, day, path, lang, device, referrer, visitor_hash FROM page_views ORDER BY id DESC LIMIT 10000"
+                "SELECT id, ts, day, path, page_title, ip, lang, device, referrer, visitor_hash FROM page_views ORDER BY id DESC LIMIT 10000"
             ).fetchall()
             conn.close()
 
         buf = io.StringIO()
         buf.write("\ufeff")  # UTF-8 BOM for Excel
         writer = csv.writer(buf)
-        writer.writerow(["ID", "時間 (UTC+8)", "日期", "瀏覽頁面", "語系", "裝置", "流量來源", "訪客雜湊"])
+        writer.writerow(["ID", "時間 (UTC+8)", "日期", "瀏覽頁面", "路徑", "來源 IP", "語系", "裝置", "流量來源", "訪客雜湊"])
         for r in rows:
-            writer.writerow([r["id"], r["ts"], r["day"], r["path"], r["lang"], r["device"], r["referrer"], r["visitor_hash"]])
+            writer.writerow([
+                r["id"],
+                r["ts"],
+                r["day"],
+                _label_for_path(r["path"], r["page_title"]),
+                r["path"],
+                r["ip"] or "-",
+                r["lang"],
+                r["device"],
+                r["referrer"],
+                r["visitor_hash"],
+            ])
         return buf.getvalue()

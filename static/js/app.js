@@ -53,6 +53,27 @@
     "/rfq": "rfq",
   };
 
+  function sendPageTrack(trackPath, pageTitle = "") {
+    try {
+      const trackPayload = JSON.stringify({
+        path: trackPath,
+        lang: state.lang || "zh-TW",
+        referrer: document.referrer || "",
+        page_title: pageTitle || "",
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/track", new Blob([trackPayload], { type: "application/json" }));
+      } else {
+        fetch("/api/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: trackPayload,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
   function activateRoute(path, push = true) {
     const cleanPath = ROUTE_TO_SECTION[path] ? path : "/";
     state.route = cleanPath;
@@ -60,23 +81,7 @@
 
     if (push && window.location.pathname !== cleanPath) {
       window.history.pushState({ route: cleanPath }, "", cleanPath);
-      try {
-        const trackPayload = JSON.stringify({
-          path: cleanPath,
-          lang: state.lang || "zh-TW",
-          referrer: document.referrer || "",
-        });
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon("/api/track", new Blob([trackPayload], { type: "application/json" }));
-        } else {
-          fetch("/api/track", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: trackPayload,
-            keepalive: true,
-          }).catch(() => {});
-        }
-      } catch (_) {}
+      sendPageTrack(cleanPath);
     }
 
     document.querySelectorAll(".spa-view").forEach((el) => {
@@ -858,6 +863,9 @@
   }
 
   function openArticleModal(art) {
+    if (art && art.title) {
+      sendPageTrack(`/article/${art.id || art.slug || "read"}`, `📰 專文：${art.title}`);
+    }
     const modal = document.getElementById("spec-modal");
     const body = document.getElementById("spec-modal-body");
     if (!modal || !body) return;

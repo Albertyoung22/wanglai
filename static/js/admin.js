@@ -256,7 +256,15 @@
         .join("");
     }
 
-    renderBarList("analytics-top-pages", data.top_pages, "path", "pv");
+    renderBarList(
+      "analytics-top-pages",
+      (data.top_pages || []).map((p) => ({
+        ...p,
+        display: p.label && p.label !== p.path ? `${p.label} (${p.path})` : p.path,
+      })),
+      "display",
+      "pv"
+    );
     renderBarList("analytics-langs", data.by_lang, "lang", "pv", LANG_LABELS);
     renderBarList("analytics-referrers", data.by_referrer, "referrer", "pv");
     renderBarList("analytics-devices", data.by_device, "device", "pv", DEVICE_LABELS);
@@ -265,19 +273,27 @@
     if (tbody) {
       const rows = data.recent || [];
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.5rem;color:#64748b;">尚無造訪紀錄</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:#64748b;">尚無造訪紀錄</td></tr>`;
       } else {
         tbody.innerHTML = rows
-          .map(
-            (r) => `
+          .map((r) => {
+            const pPath = String(r.path || "/").replace(/</g, "&lt;");
+            const pLbl = String(r.page_label || pPath).replace(/</g, "&lt;");
+            const pageHtml =
+              pLbl !== pPath
+                ? `<strong>${pLbl}</strong> <span style="font-size:0.76rem;color:#64748b;">(${pPath})</span>`
+                : `<strong>${pPath}</strong>`;
+            const ipStr = String(r.ip || "-").replace(/</g, "&lt;");
+            return `
           <tr>
             <td style="white-space:nowrap;">${r.ts}</td>
-            <td><strong>${String(r.path || "/").replace(/</g, "&lt;")}</strong></td>
+            <td>${pageHtml}</td>
+            <td style="font-family:monospace;font-size:0.82rem;color:#0f3d2e;white-space:nowrap;">${ipStr}</td>
             <td>${LANG_LABELS[r.lang] || r.lang}</td>
             <td>${DEVICE_LABELS[r.device] || r.device}</td>
             <td>${String(r.referrer || "-").replace(/</g, "&lt;")}</td>
-          </tr>`
-          )
+          </tr>`;
+          })
           .join("");
       }
     }
