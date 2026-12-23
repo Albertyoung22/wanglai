@@ -1,8 +1,8 @@
 <?php
 // ====================================================================
 //  台灣旺萊生技股份有限公司 (TAIWAN WANG LAI BIOTECH CO., LTD.)
-//  戰國策 PHP 主機原生：全面自動化客群獵線與推展巡航 API (Zero-Render)
-//  支援：Plesk Cron 排程 / 訪客背景自動巡航 / Admin CRM 即時操作 / SMTP 寄信 / CSV 匯出
+//  PHP 獨立架構：全面自動化客群獵線與推展巡航 API
+//  支援：定時排程 / 訪客背景自動巡航 / Admin CRM 即時操作 / SMTP 寄信 / CSV 匯出
 // ====================================================================
 date_default_timezone_set('Asia/Taipei');
 error_reporting(0);
@@ -59,12 +59,13 @@ function wl_save_json_list($path, $arr) {
 
 function wl_get_ap_config() {
     $s = wl_load_json_list(WL_SETTINGS_FILE);
+    $smtp_ready = !empty($s['smtp_enabled']) && !empty($s['smtp_host']) && !empty($s['smtp_username']) && !empty($s['smtp_password']);
     return array(
         'enabled'        => array_key_exists('autopilot_enabled', $s) ? (bool)$s['autopilot_enabled'] : true,
         'auto_email'     => !empty($s['autopilot_auto_email']),
         'interval_hours' => max(1, min(24, intval($s['autopilot_interval_hours'] ?? 4))),
         'batch_size'     => max(1, min(10, intval($s['autopilot_batch_size'] ?? 2))),
-        'smtp_ready'     => true, // 戰國策主機原生本機 SMTP / 或後台 SMTP 皆可寄信
+        'smtp_ready'     => $smtp_ready,
     );
 }
 
@@ -104,7 +105,7 @@ function wl_build_outreach_email($lead) {
         . '<p>旺萊獨家研發的<strong>無膠物理防水製程</strong>具備以下三大優勢：</p>'
         . '<ul style="padding-left:20px;margin:10px 0 16px;">' . $hi . '</ul>'
         . '<p>我們非常樂意<strong>免費寄送 8mm / 13mm 實體樣品組</strong>供貴司團隊進行 8 小時浸泡與穿刺封膜實測，歡迎直接回覆本信或線上觀看實測實驗室：</p>'
-        . '<p style="margin:18px 0;"><a href="https://fapolu.com.tw/wanglai/labs" style="display:inline-block;background:#15803d;color:#fff;text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:bold;font-size:14px;">🧪 觀看 8 小時耐泡與穿刺實測 →</a></p>'
+        . '<p style="margin:18px 0;"><a href="https://www.tw0909.com/labs" style="display:inline-block;background:#15803d;color:#fff;text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:bold;font-size:14px;">🧪 觀看 8 小時耐泡與穿刺實測 →</a></p>'
         . '<hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0;" />'
         . '<p style="font-size:13px;color:#475569;margin:0;"><strong>台灣旺萊生技股份有限公司</strong><br/>'
         . '聯絡人：董事長 黃淇笙（建明）｜手機：0975-929905｜電話：06-6528528<br/>'
@@ -115,46 +116,75 @@ function wl_build_outreach_email($lead) {
 }
 
 function wl_send_nss_html_mail($to, $subject, $body_html) {
-    $from_name = '台灣旺萊生技股份有限公司';
     $s = wl_load_json_list(WL_SETTINGS_FILE);
-    $from_email = !empty($s['smtp_from_email']) ? trim($s['smtp_from_email']) : 'service@fapolu.com.tw';
+    if (empty($s['smtp_enabled']) || empty($s['smtp_host']) || empty($s['smtp_username']) || empty($s['smtp_password'])) {
+        return array('ok' => false, 'error' => '請先至後台「⚙️ 郵件通知設定」填寫旺萊專屬 SMTP 信箱（例如 Gmail 或 @tw0909.com），確保寄件者完全為台灣旺萊生技');
+    }
+    $host = trim((string)$s['smtp_host']);
+    $port = intval($s['smtp_port'] ?? 587);
+    $user = trim((string)$s['smtp_username']);
+    $pass = trim((string)$s['smtp_password']);
+    $use_tls = array_key_exists('smtp_use_tls', $s) ? (bool)$s['smtp_use_tls'] : true;
+    $from_email = !empty($s['smtp_from_email']) ? trim((string)$s['smtp_from_email']) : $user;
+    $from_name = !empty($s['smtp_from_name']) ? trim((string)$s['smtp_from_name']) : '台灣旺萊生技股份有限公司';
 
-    // Use ZhanGuoCe local Postfix relay (fast & reliable)
-    $sock = @fsockopen('127.0.0.1', 25, $errno, $errstr, 10);
-    if ($sock) {
-        fgets($sock, 512);
-        fputs($sock, "EHLO fapolu.com.tw\r\n");
-        while ($l = fgets($sock, 512)) { if (substr($l, 3, 1) === ' ') break; }
-        fputs($sock, "AUTH LOGIN\r\n"); fgets($sock, 512);
-        fputs($sock, base64_encode('service@fapolu.com.tw') . "\r\n"); fgets($sock, 512);
-        fputs($sock, base64_encode('FapoMail2026!') . "\r\n");
-        $auth_res = fgets($sock, 512);
-        if (substr($auth_res, 0, 3) === '235') {
-            fputs($sock, "MAIL FROM:<service@fapolu.com.tw>\r\n"); fgets($sock, 512);
-            fputs($sock, "RCPT TO:<{$to}>\r\n"); fgets($sock, 512);
-            fputs($sock, "DATA\r\n"); fgets($sock, 512);
-            $hdr = "From: =?UTF-8?B?" . base64_encode($from_name) . "?= <service@fapolu.com.tw>\r\n"
-                 . "Reply-To: {$from_email}\r\n"
-                 . "To: {$to}\r\n"
-                 . "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=\r\n"
-                 . "MIME-Version: 1.0\r\n"
-                 . "Content-Type: text/html; charset=UTF-8\r\n"
-                 . "Date: " . date('r') . "\r\n";
-            fputs($sock, $hdr . "\r\n" . $body_html . "\r\n.\r\n");
-            $res = fgets($sock, 512);
-            fputs($sock, "QUIT\r\n");
-            fclose($sock);
-            if (substr($res, 0, 3) === '250') return array('ok' => true);
-        } else {
-            fclose($sock);
+    $target = ($port === 465 && !$use_tls) ? ("ssl://{$host}:{$port}") : ("tcp://{$host}:{$port}");
+    $ctx = stream_context_create(array('ssl' => array('verify_peer' => false, 'verify_peer_name' => false)));
+    $sock = @stream_socket_client($target, $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$sock) {
+        return array('ok' => false, 'error' => "SMTP 連線失敗：{$errstr}");
+    }
+    stream_set_timeout($sock, 15);
+    $read_resp = function($fp) {
+        $out = '';
+        while ($l = fgets($fp, 512)) {
+            $out .= $l;
+            if (strlen($l) >= 4 && $l[3] === ' ') break;
+        }
+        return $out;
+    };
+    $read_resp($sock);
+    fputs($sock, "EHLO tw0909.com\r\n");
+    $read_resp($sock);
+
+    if ($use_tls && $port !== 465) {
+        fputs($sock, "STARTTLS\r\n");
+        $tls_r = $read_resp($sock);
+        if (substr($tls_r, 0, 3) === '220') {
+            @stream_socket_enable_crypto($sock, true, STREAM_CRYPTO_METHOD_TLS_CLIENT);
+            fputs($sock, "EHLO tw0909.com\r\n");
+            $read_resp($sock);
         }
     }
-    // Fallback to PHP mail()
-    $headers = "MIME-Version: 1.0\r\nContent-type: text/html; charset=UTF-8\r\nFrom: =?UTF-8?B?" . base64_encode($from_name) . "?= <{$from_email}>\r\n";
-    if (@mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body_html, $headers)) {
+
+    fputs($sock, "AUTH LOGIN\r\n"); $read_resp($sock);
+    fputs($sock, base64_encode($user) . "\r\n"); $read_resp($sock);
+    fputs($sock, base64_encode($pass) . "\r\n");
+    $auth_res = $read_resp($sock);
+    if (substr($auth_res, 0, 3) !== '235') {
+        fclose($sock);
+        return array('ok' => false, 'error' => 'SMTP 帳號密碼驗證失敗，請檢查應用程式密碼');
+    }
+
+    fputs($sock, "MAIL FROM:<{$from_email}>\r\n"); $read_resp($sock);
+    fputs($sock, "RCPT TO:<{$to}>\r\n"); $read_resp($sock);
+    fputs($sock, "DATA\r\n"); $read_resp($sock);
+
+    $hdr = "From: =?UTF-8?B?" . base64_encode($from_name) . "?= <{$from_email}>\r\n"
+         . "Reply-To: {$from_email}\r\n"
+         . "To: {$to}\r\n"
+         . "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=\r\n"
+         . "MIME-Version: 1.0\r\n"
+         . "Content-Type: text/html; charset=UTF-8\r\n"
+         . "Date: " . date('r') . "\r\n";
+    fputs($sock, $hdr . "\r\n" . $body_html . "\r\n.\r\n");
+    $res = $read_resp($sock);
+    fputs($sock, "QUIT\r\n");
+    fclose($sock);
+    if (substr($res, 0, 3) === '250') {
         return array('ok' => true);
     }
-    return array('ok' => false, 'error' => '戰國策主機 SMTP 寄送失敗，請確認收件信箱格式');
+    return array('ok' => false, 'error' => 'SMTP 寄送未完成，請稍後再試');
 }
 
 function wl_append_ap_log($source, $disc, $emailed, $summary) {
@@ -245,10 +275,10 @@ function wl_run_autopilot_cycle($source = 'manual-admin', $batch_override = null
     if (count($discovered) > 0) {
         $names = array();
         foreach ($discovered as $d) $names[] = explode(' (', $d['company_name'])[0];
-        $summary = '戰國策巡航完成：新獵獲 ' . count($discovered) . ' 家目標企業（' . implode('、', $names) . '）';
+        $summary = '自動巡航完成：新獵獲 ' . count($discovered) . ' 家目標企業（' . implode('、', $names) . '）';
         if ($emailed > 0) $summary .= "，自動寄出 {$emailed} 封開發信";
     } else {
-        $summary = '戰國策巡航檢查完成：內建 20 家精選目標企業皆已全數建檔（可手動新增更多企業）';
+        $summary = '自動巡航檢查完成：內建 20 家精選目標企業皆已全數建檔（可手動新增更多企業）';
     }
 
     wl_append_ap_log($source, count($discovered), $emailed, $summary);
@@ -287,7 +317,7 @@ if ($action === 'tick') {
     if (!$force && count($leads) > 0 && (time() - $last_ts) < $cooldown) {
         wl_json_response(array('ok' => true, 'skipped' => true, 'reason' => 'Cooldown active', 'next_in_sec' => $cooldown - (time() - $last_ts)));
     }
-    $src = $is_cli ? 'plesk-cron' : (!empty($_GET['source']) ? trim((string)$_GET['source']) : 'nss-autopilot-tick');
+    $src = $is_cli ? 'scheduled-cron' : (!empty($_GET['source']) ? trim((string)$_GET['source']) : 'autopilot-tick');
     $batch = (count($leads) === 0) ? 4 : null;
     wl_json_response(wl_run_autopilot_cycle($src, $batch));
 }
@@ -325,7 +355,7 @@ if ($action === 'list') {
     // Auto-seed initial 4 leads on first open if enabled and empty
     $cfg = wl_get_ap_config();
     if (count($leads) === 0 && $cfg['enabled']) {
-        wl_run_autopilot_cycle('nss-initial-seed', 4, false);
+        wl_run_autopilot_cycle('initial-seed', 4, false);
         $leads = wl_load_json_list(WL_LEADS_FILE);
     }
     $logs = wl_load_json_list(WL_AP_LOG_FILE);
