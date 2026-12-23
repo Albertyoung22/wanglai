@@ -616,6 +616,7 @@ if ($action === 'fb_post' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 wl_json_response(['ok' => false, 'error' => 'Unknown action'], 400);
 """
     (api_dir / "admin_api.php").write_text(admin_api_php, encoding="utf-8")
+    shutil.copy2(BASE_DIR / "nss_leads_api.php", api_dir / "leads_api.php")
 
 
 def write_admin_php():
@@ -628,6 +629,7 @@ def write_admin_php():
     html = html.replace('src="/static/js/admin.js"', f'src="{BASE_URL}/static/js/admin_nss.js"')
     html = html.replace('href="/"', f'href="{BASE_URL}/"')
     html = html.replace('href="/api/admin/export.csv"', f'href="{BASE_URL}/api/admin_api.php?action=export_csv"')
+    html = html.replace('href="/api/admin/leads/export.csv"', f'href="{BASE_URL}/api/leads_api.php?action=export_csv"')
     html = html.replace("data-authenticated=\"{{ 'true' if authenticated else 'false' }}\"", 'data-authenticated="<?php echo $authed ? \'true\' : \'false\'; ?>"')
     html = html.replace('{% if authenticated %}hidden{% endif %}', '<?php if ($authed) echo \'hidden\'; ?>')
     html = html.replace('{% if not authenticated %}hidden{% endif %}', '<?php if (!$authed) echo \'hidden\'; ?>')
@@ -648,6 +650,21 @@ def write_admin_php():
     admin_js = admin_js.replace('"/api/admin/fb/status"', f'"{BASE_URL}/api/admin_api.php?action=fb_status"')
     admin_js = admin_js.replace('"/api/admin/fb/config"', f'"{BASE_URL}/api/admin_api.php?action=fb_config"')
     admin_js = admin_js.replace('"/api/admin/fb/post"', f'"{BASE_URL}/api/admin_api.php?action=fb_post"')
+    # Map Lead Hunter & Autopilot routes to ZhanGuoCe PHP api/leads_api.php
+    admin_js = admin_js.replace(
+        '`/api/admin/leads?status=${encodeURIComponent(status)}&industry=${encodeURIComponent(industry)}&q=${encodeURIComponent(q)}`',
+        f'`{BASE_URL}/api/leads_api.php?action=list&status=${{encodeURIComponent(status)}}&industry=${{encodeURIComponent(industry)}}&q=${{encodeURIComponent(q)}}`'
+    )
+    admin_js = admin_js.replace('"/api/admin/leads/autopilot/run"', f'"{BASE_URL}/api/leads_api.php?action=autopilot_run"')
+    admin_js = admin_js.replace('"/api/admin/leads/autopilot/config"', f'"{BASE_URL}/api/leads_api.php?action=autopilot_config"')
+    admin_js = admin_js.replace('"/api/admin/leads"', f'"{BASE_URL}/api/leads_api.php?action=add"')
+    admin_js = admin_js.replace('`/api/admin/leads/${id}`', f'`{BASE_URL}/api/leads_api.php?action=update&id=${{id}}`')
+    admin_js = admin_js.replace(
+        f'await fetch(`{BASE_URL}/api/leads_api.php?action=update&id=${{id}}`, {{ method: "DELETE" }});',
+        f'await fetch(`{BASE_URL}/api/leads_api.php?action=delete&id=${{id}}`, {{ method: "POST" }});'
+    )
+    admin_js = admin_js.replace('`/api/admin/leads/${activeModalLeadId}`', f'`{BASE_URL}/api/leads_api.php?action=update&id=${{activeModalLeadId}}`')
+    admin_js = admin_js.replace('`/api/admin/leads/${activeModalLeadId}/send-email`', f'`{BASE_URL}/api/leads_api.php?action=send_email&id=${{activeModalLeadId}}`')
     (DIST_DIR / "static" / "js" / "admin_nss.js").write_text(admin_js, encoding="utf-8")
 
 
@@ -765,8 +782,21 @@ def build_index_and_frontend():
         'speakText(`${p.name[state.lang]}。${p.summary[state.lang]}`, p.id);'
     )
 
-    # 3. PHP RFQ endpoint
+    # 3. PHP RFQ endpoint + silent ZhanGuoCe Pseudo-Cron visitor wake for Lead Autopilot
     app_js = app_js.replace('fetch("/api/rfq",', f'fetch("{BASE_URL}/api/rfq.php",')
+    app_js += f"""
+;(function triggerWanglaiNssAutopilot() {{
+  try {{
+    var last = parseInt(localStorage.getItem('wl_nss_ap_tick') || '0', 10);
+    if (!last || (Date.now() - last) > 14400000) {{
+      localStorage.setItem('wl_nss_ap_tick', String(Date.now()));
+      setTimeout(function() {{
+        fetch('{BASE_URL}/api/leads_api.php?action=tick&key=WanglaiAutopilot2026&source=visitor-auto-wake', {{ method: 'GET', keepalive: true }}).catch(function() {{}});
+      }}, 3500);
+    }}
+  }} catch (e) {{}}
+}})();
+"""
 
     # 4. Client-side instant 4-language AI assistant (zero latency on static/PHP host!)
     old_chat = '''  async function sendChatQuery(text) {
