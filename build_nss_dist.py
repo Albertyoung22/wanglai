@@ -626,7 +626,8 @@ def write_admin_php():
     html = admin_html
     html = html.replace('href="/static/css/admin.css"', f'href="{BASE_URL}/static/css/admin.css"')
     html = html.replace('src="/static/images/cg/cg_avatar.png"', f'src="{BASE_URL}/static/images/cg/cg_avatar.png"')
-    html = html.replace('src="/static/js/admin.js"', f'src="{BASE_URL}/static/js/admin_nss.js"')
+    html = html.replace('src="/static/js/admin.js?v=20261223"', f'src="{BASE_URL}/static/js/admin_nss.js?v=20261223"')
+    html = html.replace('src="/static/js/admin.js"', f'src="{BASE_URL}/static/js/admin_nss.js?v=20261223"')
     html = html.replace('href="/"', f'href="{BASE_URL}/"')
     html = html.replace('href="/api/admin/export.csv"', f'href="{BASE_URL}/api/admin_api.php?action=export_csv"')
     html = html.replace('href="/api/admin/leads/export.csv"', f'href="{BASE_URL}/api/leads_api.php?action=export_csv"')
