@@ -463,7 +463,7 @@
     const strawBotY = botY - 22 + dropOffset;
 
     if (isWanglai) {
-      // Wang Lai 12mm Seamless Rigid Straw (stays 100% straight even at 8h!)
+      // Wang Lai 13mm Seamless Rigid Straw (stays 100% straight even at 8h!)
       ctx.save();
       const sw = 15;
       const sg = ctx.createLinearGradient(cx - sw / 2, 0, cx + sw / 2, 0);

@@ -620,7 +620,7 @@
       ctx.textAlign = "center";
       ctx.fillStyle = "#476258";
       ctx.font = '600 12px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
-      ctx.fillText("🖱️ 拖曳可 360° 旋轉檢視 12mm 無膠一體成型紙吸管結構", state.w * 0.5, state.h - 14);
+      ctx.fillText("🖱️ 拖曳可 360° 旋轉檢視 13mm 無膠一體成型紙吸管結構", state.w * 0.5, state.h - 14);
     }
 
     function stepAndDrawPacking() {

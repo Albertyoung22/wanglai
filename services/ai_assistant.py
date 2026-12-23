@@ -112,15 +112,15 @@ def answer_user_query(query: str, lang: str = "zh-TW") -> Dict[str, Any]:
     fallback = {
         "zh-TW": (
             "🍍 謝謝您的提問！旺萊生技專精於：\n"
-            "1️⃣ 100% 生物分解無膠專利紙吸管（6mm/8mm/12mm）\n"
+            "1️⃣ 100% 生物分解無膠專利紙吸管（8mm / 13mm）\n"
             "2️⃣ 1200W 超低功耗成型機與全球整廠授權\n"
             "3️⃣ 日曬養生蕎麥麵、24 個月純釀果醋\n"
             "4️⃣ 一起醉台灣清酒、強蒡威士忌與專利液體醇化裝置\n"
-            "您可以試著問我「12mm 珍奶吸管會軟嗎？」、「八大認證有哪些？」或直接點選「線上詢價」！"
+            "您可以試著問我「13mm 珍奶吸管會軟嗎？」、「八大認證有哪些？」或直接點選「線上詢價」！"
         ),
         "en": (
             "🍍 Thanks for asking! Taiwan Wang Lai Biotech specializes in:\n"
-            "1️⃣ 100% home-compostable glue-free paper straws (6/8/12mm)\n"
+            "1️⃣ 100% home-compostable glue-free paper straws (8mm / 13mm)\n"
             "2️⃣ 1200W ultra-low-energy forming machinery & turnkey licensing\n"
             "3️⃣ Sun-dried buckwheat noodles & 24-month raw fruit vinegar\n"
             "4️⃣ Taiwanese rice sake, burdock whisky & vortex liquid aging device\n"
@@ -133,7 +133,7 @@ def answer_user_query(query: str, lang: str = "zh-TW") -> Dict[str, Any]:
             "🍍 문의해 주셔서 감사합니다! 대만 왕라이 바이오텍은 무접착 특허 종이빨대, 1200W 초절전 성형기, 햇볕 건조 메밀국수, 24개월 과일식초, 대만 사케 및 특허 액체 숙성 장치를 제공합니다. MOQ나 국제 인증에 대해 물어보세요!"
         ),
         "vi": (
-            "🍍 Cảm ơn bạn đã liên hệ! Taiwan Wang Lai Biotech chuyên cung cấp ống hút giấy không keo đạt bằng sáng chế (6/8/12mm), máy sản xuất 1200W siêu tiết kiệm điện, mì kiều mạch phơi nắng, giấm trái cây ủ 24 tháng, rượu sake Đài Loan và thiết bị ủ rượu Spinning Sufi. Hãy hỏi về MOQ, chứng nhận hoặc nhấn Báo giá ngay!"
+            "🍍 Cảm ơn bạn đã liên hệ! Taiwan Wang Lai Biotech chuyên cung cấp ống hút giấy không keo đạt bằng sáng chế (8mm / 13mm), máy sản xuất 1200W siêu tiết kiệm điện, mì kiều mạch phơi nắng, giấm trái cây ủ 24 tháng, rượu sake Đài Loan và thiết bị ủ rượu Spinning Sufi. Hãy hỏi về MOQ, chứng nhận hoặc nhấn Báo giá ngay!"
         ),
     }
     return {"reply": fallback[lang], "action_route": "/rfq"}

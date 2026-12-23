@@ -219,11 +219,11 @@ SPA_PAGES: Dict[str, Dict[str, Dict[str, str]]] = {
             "vi": "Trung Tâm Sản Phẩm & Thông Số | Taiwan Wang Lai Biotech",
         },
         "desc": {
-            "zh-TW": "瀏覽 6mm/8mm/12mm 無膠專利紙吸管、1200W 成型機、日曬養生蕎麥麵、24個月純釀果醋、一起醉清酒、強蒡威士忌與專利液體醇化裝置。",
-            "en": "Explore 6mm/8mm/12mm glue-free paper straws, 1200W forming machinery, sun-dried buckwheat noodles, 24-month fruit vinegar, sake, whisky, and liquid aging devices.",
-            "ja": "6/8/12mm無接着紙ストロー、1200W成形機、天日干しそば、24ヶ月果実酢、清酒・ウイスキー、液体熟成装置の全仕様を検索。",
-            "ko": "6/8/12mm 무접착 종이빨대, 1200W 성형기, 메밀국수, 24개월 과일식초, 사케·위스키 및 액체 숙성 장치 전체 규격 확인.",
-            "vi": "Khám phá ống hút giấy không keo 6/8/12mm, máy sản xuất 1200W, mì kiều mạch phơi nắng, giấm trái cây 24 tháng, rượu sake và thiết bị ủ rượu.",
+            "zh-TW": "瀏覽 8mm/13mm 無膠專利紙吸管、1200W 成型機、日曬養生蕎麥麵、24個月純釀果醋、一起醉清酒、強蒡威士忌與專利液體醇化裝置。",
+            "en": "Explore 8mm/13mm glue-free paper straws, 1200W forming machinery, sun-dried buckwheat noodles, 24-month fruit vinegar, sake, whisky, and liquid aging devices.",
+            "ja": "8/13mm無接着紙ストロー、1200W成形機、天日干しそば、24ヶ月果実酢、清酒・ウイスキー、液体熟成装置の全仕様を検索。",
+            "ko": "8/13mm 무접착 종이빨대, 1200W 성형기, 메밀국수, 24개월 과일식초, 사케·위스키 및 액체 숙성 장치 전체 규격 확인.",
+            "vi": "Khám phá ống hút giấy không keo 8/13mm, máy sản xuất 1200W, mì kiều mạch phơi nắng, giấm trái cây 24 tháng, rượu sake và thiết bị ủ rượu.",
         },
     },
     "/tools": {
@@ -441,7 +441,7 @@ EN_LANDING_PAGES = {
         "highlights": [
             "8+ Hours Soggy-Free",
             "0% Glue & 0% Plastic Lining",
-            "6mm / 8mm / 12mm Boba",
+            "8mm / 13mm Boba",
             "OEM & Custom Packaging",
         ],
         "video_path": "/static/videos/wanglai_contrast_20s.mp4",
@@ -451,18 +451,18 @@ EN_LANDING_PAGES = {
         "specs_sub": "Engineered from a single continuous sheet of food-grade paper — no papery taste, clean seal piercing, and 100% home compostable.",
         "spec_cards": [
             {
-                "tag": "6mm · Coffee & Juice",
-                "title": "6mm Standard Beverage Straws",
-                "desc": "Ideal for iced coffee, juices, cocktails and soft drinks. Available in 18cm / 21cm lengths, natural kraft or pure white, bulk or individually wrapped.",
+                "tag": "8mm · Coffee, Tea & Smoothies",
+                "title": "8mm All-Purpose Beverage Straws",
+                "desc": "Ideal for iced coffee, juices, iced tea, shakes and blended drinks. Available in 18cm / 21cm lengths, natural kraft or pure white, staying rigid 8+ hours.",
             },
             {
-                "tag": "8mm · Tea & Smoothies",
-                "title": "8mm Tea & Smoothie Straws",
-                "desc": "Designed for iced tea, shakes and blended drinks. Maintains crisp rigidity for 8+ hours without unraveling or leaving a papery aftertaste.",
+                "tag": "OEM · Custom Branding & Wrap",
+                "title": "Laser Logo & Individual Paper Wrap",
+                "desc": "Chemical-free laser-engraved brand logos, bulk eco-cartons or hygienic individual paper wrapping tailored for global chains and distributors.",
             },
             {
-                "tag": "12mm · Bubble Tea / Boba",
-                "title": "12mm Reinforced Beveled Boba Straws",
+                "tag": "13mm · Bubble Tea / Boba",
+                "title": "13mm Reinforced Beveled Boba Straws",
                 "desc": "Heavy-duty beveled tip pierces boba cup sealing films cleanly in one push while delivering smooth tapioca pearl flow. OEM laser-engraved logo supported.",
             },
         ],
@@ -475,7 +475,7 @@ EN_LANDING_PAGES = {
             ("Adhesives & Taste", "Uses chemical white glue, papery odor", "0% glue, 0% plastic lining, neutral taste"),
             ("Paper Structure", "3-strip spiral winding", "1 single sheet food-grade thermo-pressed"),
             ("PFAS & Compostability", "Often coated or hard to decompose", "0% PFAS · OK compost HOME & FLUSTIX certified"),
-            ("Boba Seal Piercing", "Tip bends easily on cup film", "Reinforced 12mm beveled tip pierces cleanly"),
+            ("Boba Seal Piercing", "Tip bends easily on cup film", "Reinforced 13mm beveled tip pierces cleanly"),
         ],
         "faqs": [
             {
@@ -488,7 +488,7 @@ EN_LANDING_PAGES = {
             },
             {
                 "q": "Can you do OEM printing and custom sizes?",
-                "a": "Yes. We support 6mm, 8mm and 12mm diameters, 18cm / 21cm lengths, flat or beveled tips, chemical-free laser-engraved logos, and custom individual paper wrapping.",
+                "a": "Yes. We support 8mm and 13mm diameters, 18cm / 21cm lengths, flat or beveled tips, chemical-free laser-engraved logos, and custom individual paper wrapping.",
             },
             {
                 "q": "What is the MOQ and lead time?",
@@ -501,9 +501,9 @@ EN_LANDING_PAGES = {
         ],
         "form_title": "Request Factory-Direct Wholesale Quote",
         "form_sub": "Reply within 1 business day with spec sheet, MOQ, lead time and FOB/CIF pricing.",
-        "message_placeholder": "Tell us your target sizes (6mm / 8mm / 12mm), packaging (bulk / wrapped / OEM), estimated quantity and destination port...",
+        "message_placeholder": "Tell us your target sizes (8mm / 13mm), packaging (bulk / wrapped / OEM), estimated quantity and destination port...",
         "default_sku": "WL-PS-12",
-        "default_prod_name": "Glue-Free Paper Straws Wholesale (6mm / 8mm / 12mm)",
+        "default_prod_name": "Glue-Free Paper Straws Wholesale (8mm / 13mm)",
     },
     "machine": {
         "slug": "machine",
@@ -559,7 +559,7 @@ EN_LANDING_PAGES = {
             },
             {
                 "q": "What straw sizes can one line produce?",
-                "a": "The machine supports standard 6mm, 8mm and 12mm boba paper straws (custom tooling available) as well as optional inline laser logo marking and individual paper wrapping.",
+                "a": "The machine supports standard 8mm and 13mm boba paper straws (custom tooling available) as well as optional inline laser logo marking and individual paper wrapping.",
             },
             {
                 "q": "Do you provide turnkey installation and overseas shipping?",
@@ -572,7 +572,7 @@ EN_LANDING_PAGES = {
         ],
         "form_title": "Get Full Machine Specs, Output Data & Quote",
         "form_sub": "Direct from Taiwan Wang Lai Biotech — receive technical brochure, layout and turnkey pricing.",
-        "message_placeholder": "Tell us your target monthly output, straw sizes (6mm/8mm/12mm), whether you need wrapping/laser modules and destination country...",
+        "message_placeholder": "Tell us your target monthly output, straw sizes (8mm/13mm), whether you need wrapping/laser modules and destination country...",
         "default_sku": "WL-MC-1200",
         "default_prod_name": "1200W Patented Glue-Free Paper Straw Forming Machine",
     },

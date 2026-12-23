@@ -132,82 +132,6 @@ CATEGORIES = [
 
 PRODUCTS = [
     {
-        "id": "WL-PS-06",
-        "sku": "WL-PS-06210",
-        "category": "paper-straw",
-        "badge": {
-            "zh-TW": "暢銷主力",
-            "en": "Best Seller",
-            "ja": "ベストセラー",
-            "ko": "베스트셀러",
-            "vi": "Bán chạy nhất"
-        },
-        "image": "/static/images/original/home_56_wanglai_paper_straws_image.png",
-        "video": "/static/videos/cg_straw_compost.mp4",
-        "moq": 50000,
-        "unit_price_twd": 0.42,
-        "diameter_mm": 6,
-        "length_mm": 210,
-        "tags": [
-            "PFAS-Free",
-            "無黏著劑",
-            "OK compost HOME",
-            "FLUSTIX",
-            "6mm"
-        ],
-        "name": {
-            "zh-TW": "一體成型無膠專利紙吸管 6mm（咖啡／果汁專用）",
-            "en": "Single-Piece Glue-Free Paper Straw 6mm (Coffee & Juice)",
-            "ja": "一体型無接着特許紙ストロー 6mm（コーヒー・ジュース用）",
-            "ko": "일체형 무접착 특허 종이빨대 6mm (커피·주스용)",
-            "vi": "Ống Hút Giấy Không Keo Nguyên Khối 6mm (Cà phê / Nước ép)"
-        },
-        "summary": {
-            "zh-TW": "單張食品級原紙加熱加壓一體成型，0% 膠水、0% 塑膠淋膜、0% PFAS，耐浸泡不軟化、無紙漿異味，100% 家庭堆肥分解。",
-            "en": "Heat-pressed from a single sheet of food-grade paper. Zero glue, zero plastic coating, PFAS-free. Resists sogginess with no paper taste; 100% home compostable.",
-            "ja": "1枚の食品グレード原紙を加熱加圧で一体成形。接着剤ゼロ・プラスチック不使用・PFASフリー。ふやけにくく紙臭なし、家庭用コンポストで100%生分解。",
-            "ko": "단일 식품등급 원지를 열압착으로 일체 성형. 접착제 0%, 플라스틱 코팅 0%, PFAS 프리. 오래 담가도 눅눅해지지 않으며 종이 냄새 없이 100% 가정 퇴비화 가능.",
-            "vi": "Ép nhiệt nguyên khối từ 1 tờ giấy cấp thực phẩm. 0% keo hóa học, 0% màng nhựa, 0% PFAS. Không mềm rã, không mùi giấy, phân hủy sinh học 100% tại nhà."
-        },
-        "specs": {
-            "zh-TW": [
-                "口徑 × 長度：Ø 6mm × 210mm（可客製 150–230mm）",
-                "製程技術：單張紙條熱壓一體成型（無化學白膠）",
-                "耐溫範圍：-10°C ～ 85°C 冷熱飲皆適用",
-                "認證標章：TÜV OK compost HOME、FLUSTIX、FDA、PEFC、SGS",
-                "包裝方式：散裝 / 獨立紙包裝 / 客製雷射打標 Logo"
-            ],
-            "en": [
-                "Dimensions: Ø 6mm × 210mm (Custom 150–230mm available)",
-                "Process: Single-sheet thermo-compression (Zero adhesive)",
-                "Temperature: -10°C to 85°C for cold & hot beverages",
-                "Certifications: TÜV OK compost HOME, FLUSTIX, FDA, PEFC, SGS",
-                "Packaging: Bulk / Individual paper wrap / Custom laser engraving"
-            ],
-            "ja": [
-                "サイズ：Ø 6mm × 210mm（150〜230mm特注可）",
-                "製法：単紙熱圧一体成形（化学接着剤不使用）",
-                "耐熱温度：-10°C〜85°C 冷温両用",
-                "認証：TÜV OK compost HOME、FLUSTIX、FDA、PEFC、SGS",
-                "包装：バルク／紙個包装／レーザー印字OEM対応"
-            ],
-            "ko": [
-                "규격: Ø 6mm × 210mm (150~230mm 맞춤 가능)",
-                "제조 공법: 단일 원지 열압착 일체 성형 (무접착제)",
-                "내열 온도: -10°C ~ 85°C 냉·온음료 겸용",
-                "인증: TÜV OK compost HOME, FLUSTIX, FDA, PEFC, SGS",
-                "포장: 벌크 / 개별 종이 포장 / 레이저 로고 각인 OEM"
-            ],
-            "vi": [
-                "Kích thước: Ø 6mm × 210mm (Tùy chỉnh 150–230mm)",
-                "Công nghệ: Ép nhiệt nguyên khối 1 tờ giấy (Không keo dán)",
-                "Chịu nhiệt: -10°C đến 85°C cho đồ uống nóng & lạnh",
-                "Chứng nhận: TÜV OK compost HOME, FLUSTIX, FDA, PEFC, SGS",
-                "Đóng gói: Hàng rời / Bọc giấy từng ống / Khắc Laser logo OEM"
-            ]
-        }
-    },
-    {
         "id": "WL-PS-08",
         "sku": "WL-PS-08210",
         "category": "paper-straw",
@@ -231,8 +155,8 @@ PRODUCTS = [
             "手搖飲"
         ],
         "name": {
-            "zh-TW": "一體成型無膠專利紙吸管 8mm（手搖茶飲／冰沙）",
-            "en": "Single-Piece Glue-Free Paper Straw 8mm (Tea & Smoothies)",
+            "zh-TW": "一體成型無膠專利紙吸管 8mm（咖啡／果汁／手搖茶飲／冰沙）",
+            "en": "Single-Piece Glue-Free Paper Straw 8mm (Coffee, Juice, Tea & Smoothies)",
             "ja": "一体型無接着特許紙ストロー 8mm（タピオカ以外の茶・スムージー）",
             "ko": "일체형 무접착 특허 종이빨대 8mm (밀크티·스무디용)",
             "vi": "Ống Hút Giấy Không Keo Nguyên Khối 8mm (Trà pha chế / Đá xay)"
@@ -279,7 +203,7 @@ PRODUCTS = [
     },
     {
         "id": "WL-PS-12",
-        "sku": "WL-PS-12210",
+        "sku": "WL-PS-13210",
         "category": "paper-straw",
         "badge": {
             "zh-TW": "珍奶神器",
@@ -292,55 +216,55 @@ PRODUCTS = [
         "video": "/static/videos/cg_straw_8h.mp4",
         "moq": 30000,
         "unit_price_twd": 0.78,
-        "diameter_mm": 12,
+        "diameter_mm": 13,
         "length_mm": 210,
         "tags": [
-            "12mm粗管",
+            "13mm粗管",
             "珍珠奶茶",
             "輕鬆戳膜",
             "無膠專利"
         ],
         "name": {
-            "zh-TW": "一體成型無膠專利紙吸管 12mm（珍珠奶茶／波霸專用）",
-            "en": "Single-Piece Glue-Free Boba Paper Straw 12mm (Beveled Tip)",
-            "ja": "一体型無接着特許タピオカ紙ストロー 12mm（斜めカット）",
-            "ko": "일체형 무접착 특허 버블티 종이빨대 12mm (사선컷)",
-            "vi": "Ống Hút Giấy Không Keo Trân Châu 12mm (Đầu Vát Tăng Cứng)"
+            "zh-TW": "一體成型無膠專利紙吸管 13mm（珍珠奶茶／波霸專用）",
+            "en": "Single-Piece Glue-Free Boba Paper Straw 13mm (Beveled Tip)",
+            "ja": "一体型無接着特許タピオカ紙ストロー 13mm（斜めカット）",
+            "ko": "일체형 무접착 특허 버블티 종이빨대 13mm (사선컷)",
+            "vi": "Ống Hút Giấy Không Keo Trân Châu 13mm (Đầu Vát Tăng Cứng)"
         },
         "summary": {
-            "zh-TW": "台灣珍奶王國的永續解答！12mm 大口徑搭配強化斜口設計，一戳即破封膜，享受 Q 彈珍珠不卡管、不軟爛。",
-            "en": "Taiwan's sustainable answer for bubble tea! Reinforced 12mm beveled tip pierces sealing film cleanly while maintaining crisp stiffness through every sip.",
-            "ja": "タピオカ王国・台湾からの持続可能な答え。12mm大口径と強化斜めカットでフィルムを気持ちよく貫通、最後までしっかり。",
-            "ko": "버블티 본고장 대만의 친환경 해답! 강화된 12mm 사선 팁으로 실링 필름을 깔끔하게 뚫고 마지막 한 모금까지 탄탄함을 유지합니다.",
-            "vi": "Giải pháp bền vững cho trà sữa trân châu Đài Loan! Đầu vát 12mm tăng cứng chọc thủng màng ép cực nhẹ, hút trân châu trơn tru, bền trên 8 giờ không mềm."
+            "zh-TW": "台灣珍奶王國的永續解答！13mm 大口徑搭配強化斜口設計，一戳即破封膜，享受 Q 彈珍珠不卡管、不軟爛。",
+            "en": "Taiwan's sustainable answer for bubble tea! Reinforced 13mm beveled tip pierces sealing film cleanly while maintaining crisp stiffness through every sip.",
+            "ja": "タピオカ王国・台湾からの持続可能な答え。13mm大口径と強化斜めカットでフィルムを気持ちよく貫通、最後までしっかり。",
+            "ko": "버블티 본고장 대만의 친환경 해답! 강화된 13mm 사선 팁으로 실링 필름을 깔끔하게 뚫고 마지막 한 모금까지 탄탄함을 유지합니다.",
+            "vi": "Giải pháp bền vững cho trà sữa trân châu Đài Loan! Đầu vát 13mm tăng cứng chọc thủng màng ép cực nhẹ, hút trân châu trơn tru, bền trên 8 giờ không mềm."
         },
         "specs": {
             "zh-TW": [
-                "口徑 × 長度：Ø 12mm / 13mm × 180mm / 210mm（平口／強化斜口）",
+                "口徑 × 長度：Ø 13mm × 180mm / 210mm（平口／強化斜口）",
                 "耐浸泡實測：冷熱飲浸泡 > 8 小時依然挺立不軟爛（傳統紙吸管 30 分鐘即軟化）",
                 "標準裝箱規格：獨立包裝 125支/袋 × 16袋/箱（2,000支）；散裝 250支/袋 × 9袋/箱（2,250支）",
                 "保存與適用：室溫保存 2 年；適用珍奶、冰沙、咖啡、酸鹼飲品與碳酸飲料"
             ],
             "en": [
-                "Dimensions: Ø 12mm / 13mm × 180mm / 210mm (Flat / Reinforced beveled tip)",
+                "Dimensions: Ø 13mm × 180mm / 210mm (Flat / Reinforced beveled tip)",
                 "Endurance: Stays rigid for 8+ hours in drinks (vs. 30 min for conventional straws)",
                 "Standard Packing: Individual 125 pcs/bag × 16 bags/box; Bulk 250 pcs/bag × 9 bags/box",
                 "Shelf Life: 2 years at room temperature; ideal for boba, smoothies, coffee & soda"
             ],
             "ja": [
-                "サイズ：Ø 12mm / 13mm × 180mm / 210mm（平口／強化斜めカット）",
+                "サイズ：Ø 13mm × 180mm / 210mm（平口／強化斜めカット）",
                 "耐浸漬性：8時間以上形状維持（従来品は30分で軟化）",
                 "標準梱包：個包装 125本×16袋/箱；バルク 250本×9袋/箱",
                 "保存期間：常温2年。タピオカ・スムージー・コーヒー・炭酸飲料に対応"
             ],
             "ko": [
-                "규격: Ø 12mm / 13mm × 180mm / 210mm (일자컷 / 강화 사선컷)",
+                "규격: Ø 13mm × 180mm / 210mm (일자컷 / 강화 사선컷)",
                 "내구성: 음료 내 8시간 이상 견고함 유지 (일반 종이빨대는 30분 내 연화)",
                 "표준 포장: 개별 125개×16봉/박스; 벌크 250개×9봉/박스",
                 "보관: 실온 2년 보관, 버블티·스무디·커피·탄산음료 완벽 대응"
             ],
             "vi": [
-                "Kích thước: Ø 12mm / 13mm × 180mm / 210mm (Đầu bằng / Đầu vát)",
+                "Kích thước: Ø 13mm × 180mm / 210mm (Đầu bằng / Đầu vát)",
                 "Độ bền ngâm: Cứng vững trên 8 giờ (ống giấy thường mềm sau 30 phút)",
                 "Quy cách đóng thùng: Bọc lẻ 125 ống×16 túi/thùng; Rời 250 ống×9 túi/thùng",
                 "Bảo quản: 2 năm nhiệt độ phòng; phù hợp trà sữa, đá xay, cà phê, soda"
@@ -968,10 +892,10 @@ FAQS = [
             "vi": "Ống hút giấy không keo của Wang Lai khác gì ống hút giấy thường? Có bị mềm không?"
         },
         "a": {
-            "zh-TW": "傳統紙吸管採用多層紙條纏繞並使用大量化學白膠黏合，浸泡後易分層軟化且有膠味。旺萊生技擁有獨家專利「單張紙條、加熱加壓一體成型」技術，0% 黏著劑、0% 塑膠淋膜、無 PFAS，冰飲浸泡 4 小時以上依然挺立不散開，且 12mm 珍奶吸管可輕鬆戳破封膜！",
+            "zh-TW": "傳統紙吸管採用多層紙條纏繞並使用大量化學白膠黏合，浸泡後易分層軟化且有膠味。旺萊生技擁有獨家專利「單張紙條、加熱加壓一體成型」技術，0% 黏著劑、0% 塑膠淋膜、無 PFAS，冰飲浸泡 4 小時以上依然挺立不散開，且 13mm 珍奶吸管可輕鬆戳破封膜！",
             "en": "Conventional paper straws spiral-wind multiple layers using chemical adhesives, causing delamination and papery taste. Wang Lai's patented single-sheet thermo-compression uses 0% glue, 0% plastic, and 0% PFAS—staying rigid for 4+ hours in iced drinks while cleanly piercing boba cup film.",
             "ja": "従来の紙ストローは複数枚の紙を接着剤で巻くため、浸漬で剥がれや紙臭が発生します。旺萊生技は特許の「単紙加熱加圧一体成形」により接着剤・プラスチック・PFASを完全不使用。アイスドリンクに4時間以上浸しても形状を保ち、フィルムも楽に貫通します。",
-            "ko": "기존 종이빨대는 여러 겹의 종이를 화학 접착제로 말아 쉽게 풀리고 종이 냄새가 납니다. 왕라이 바이오텍의 특허 단일 원지 열압착 공법은 접착제·플라스틱·PFAS 0%로 아이스 음료에서 4시간 이상 견고함을 유지하며 12mm 버블티 빨대도 실링 필름을 손쉽게 뚫습니다.",
+            "ko": "기존 종이빨대는 여러 겹의 종이를 화학 접착제로 말아 쉽게 풀리고 종이 냄새가 납니다. 왕라이 바이오텍의 특허 단일 원지 열압착 공법은 접착제·플라스틱·PFAS 0%로 아이스 음료에서 4시간 이상 견고함을 유지하며 13mm 버블티 빨대도 실링 필름을 손쉽게 뚫습니다.",
             "vi": "Ống hút giấy thông thường quấn nhiều lớp bằng keo hóa học nên dễ bong tách và có mùi giấy sau 30 phút. Wang Lai sở hữu bằng sáng chế ép nhiệt nguyên khối 1 tờ giấy: 0% keo, 0% nhựa, 0% PFAS — giữ độ cứng trên 8 giờ trong đồ uống lạnh/nóng và chọc thủng màng ly trà sữa cực dễ!"
         }
     },
@@ -1002,11 +926,11 @@ FAQS = [
             "vi": "Có hỗ trợ tùy chỉnh kích thước, khắc Laser logo hay bọc giấy lẻ không? MOQ là bao nhiêu?"
         },
         "a": {
-            "zh-TW": "完全支援！我們提供 6mm、8mm、12mm 等多種口徑與長度客製，並支援無油墨雷射打標 Logo 與獨立紙包裝。標準規格 MOQ 為 30,000～50,000 支起，您可直接使用網站的「線上規格與數量試算工具」估算報價與減塑成效，並一鍵加入詢價清單！",
-            "en": "Yes! We support custom diameters (6mm, 8mm, 12mm), lengths, ink-free laser logo engraving, and individual paper wrapping. Standard MOQ starts from 30,000–50,000 pcs. Try our interactive Spec & Volume Calculator to estimate pricing and plastic reduction, then add directly to your RFQ!",
-            "ja": "はい、対応しております！6mm/8mm/12mmの各種口径・長さ、インク不使用のレーザー印字、紙個包装のOEM/ODMが可能です。標準MOQは30,000〜50,000本から。オンライン試算ツールで概算と脱プラスチック効果を今すぐ確認できます。",
-            "ko": "네, 모두 지원합니다! 6mm·8mm·12mm 등 다양한 구경·길이 맞춤과 무잉크 레이저 로고 각인, 개별 종이 포장 OEM/ODM이 가능합니다. 표준 MOQ는 30,000~50,000개부터이며, 온라인 규격·수량 계산기에서 예상 견적과 플라스틱 절감량을 바로 확인하실 수 있습니다.",
-            "vi": "Hoàn toàn hỗ trợ! Chúng tôi nhận tùy chỉnh đường kính 6mm/8mm/12mm, chiều dài, khắc Laser logo không mực và bọc giấy từng ống. MOQ tiêu chuẩn từ 30.000–50.000 ống. Bạn có thể dùng ngay Công cụ Tính toán Thông số & ESG trên web để xem báo giá dự kiến!"
+            "zh-TW": "完全支援！我們目前提供 8mm 與 13mm 兩種口徑與長度客製，並支援無油墨雷射打標 Logo 與獨立紙包裝。標準規格 MOQ 為 30,000～50,000 支起，您可直接使用網站的「線上規格與數量試算工具」估算報價與減塑成效，並一鍵加入詢價清單！",
+            "en": "Yes! We currently offer 8mm and 13mm diameters with custom lengths, ink-free laser logo engraving, and individual paper wrapping. Standard MOQ starts from 30,000–50,000 pcs. Try our interactive Spec & Volume Calculator to estimate pricing and plastic reduction, then add directly to your RFQ!",
+            "ja": "はい、対応しております！現在8mmと13mmの2口径・長さ、インク不使用のレーザー印字、紙個包装のOEM/ODMが可能です。標準MOQは30,000〜50,000本から。オンライン試算ツールで概算と脱プラスチック効果を今すぐ確認できます。",
+            "ko": "네, 모두 지원합니다! 현재 8mm·13mm 2종 구경·길이 맞춤과 무잉크 레이저 로고 각인, 개별 종이 포장 OEM/ODM이 가능합니다. 표준 MOQ는 30,000~50,000개부터이며, 온라인 규격·수량 계산기에서 예상 견적과 플라스틱 절감량을 바로 확인하실 수 있습니다.",
+            "vi": "Hoàn toàn hỗ trợ! Hiện chúng tôi cung cấp 2 quy cách đường kính 8mm và 13mm, tùy chỉnh chiều dài, khắc Laser logo không mực và bọc giấy từng ống. MOQ tiêu chuẩn từ 30.000–50.000 ống. Bạn có thể dùng ngay Công cụ Tính toán Thông số & ESG trên web để xem báo giá dự kiến!"
         }
     },
     {

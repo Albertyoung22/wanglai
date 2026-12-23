@@ -432,7 +432,7 @@
     const qtyDisplay = document.getElementById("calc-qty-display");
     if (qtyDisplay) qtyDisplay.textContent = qty.toLocaleString();
 
-    const baseMap = { 6: 0.42, 8: 0.55, 12: 0.78 };
+    const baseMap = { 8: 0.55, 13: 0.78 };
     let unit = baseMap[dia] || 0.55;
     if (len > 210) unit += 0.05;
     if (len < 190) unit -= 0.04;
@@ -445,9 +445,9 @@
     else if (qty >= 100000) unit *= 0.96;
 
     const total = Math.round(unit * qty);
-    const pcsPerCarton = dia === 12 ? 2500 : dia === 8 ? 5000 : 8000;
+    const pcsPerCarton = dia === 13 ? 2250 : 5000;
     const cartons = Math.ceil(qty / pcsPerCarton);
-    const gramsPerPlasticStraw = dia === 12 ? 1.45 : dia === 8 ? 0.85 : 0.55;
+    const gramsPerPlasticStraw = dia === 13 ? 1.55 : 0.85;
     const plasticKg = (qty * gramsPerPlasticStraw) / 1000;
     const co2Kg = plasticKg * 2.5;
 
@@ -485,7 +485,7 @@
     const len = document.getElementById("calc-length").value;
     const pack = document.getElementById("calc-packing").value;
     const qty = Number(document.getElementById("calc-qty").value) || 100000;
-    const prodId = dia === "6" ? "WL-PS-06" : dia === "12" ? "WL-PS-12" : "WL-PS-08";
+    const prodId = dia === "13" ? "WL-PS-12" : "WL-PS-08";
     const prod = DATA.products.find((p) => p.id === prodId) || DATA.products[0];
     addProductToCart(prod, qty, `[Calc: Ø${dia}mm × ${len}mm, ${pack}]`);
     activateRoute("/rfq", true);
@@ -617,10 +617,10 @@
   const aiChips = document.getElementById("ai-quick-chips");
 
   const QUICK_PROMPTS = {
-    "zh-TW": ["12mm 珍奶吸管會軟嗎？", "MOQ 與客製雷射", "1200W 成型機授權", "八大認證有哪些？"],
-    en: ["Do 12mm boba straws get soggy?", "MOQ & laser branding", "1200W turnkey machine", "Global certifications"],
-    ja: ["12mmストローはふやけますか？", "MOQとOEM", "1200W成形機", "8大認証"],
-    ko: ["12mm 빨대는 눅눅해지나요?", "MOQ 및 맞춤 제작", "1200W 성형기", "8대 국제 인증"],
+    "zh-TW": ["13mm 珍奶吸管會軟嗎？", "MOQ 與客製雷射", "1200W 成型機授權", "八大認證有哪些？"],
+    en: ["Do 13mm boba straws get soggy?", "MOQ & laser branding", "1200W turnkey machine", "Global certifications"],
+    ja: ["13mmストローはふやけますか？", "MOQとOEM", "1200W成形機", "8大認証"],
+    ko: ["13mm 빨대는 눅눅해지나요?", "MOQ 및 맞춤 제작", "1200W 성형기", "8대 국제 인증"],
   };
 
   function appendChatMsg(text, sender) {
