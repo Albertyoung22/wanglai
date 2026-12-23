@@ -718,7 +718,13 @@ class LeadAutopilotService:
                 try:
                     cfg = self.get_autopilot_config()
                     if cfg.get("enabled"):
-                        self.run_autopilot_cycle(trigger_source="auto-patrol-daemon")
+                        res = self.run_autopilot_cycle(trigger_source="auto-patrol-daemon")
+                        if res.get("discovered_count", 0) > 0 or res.get("emailed_count", 0) > 0:
+                            try:
+                                from services.backup_service import backup_service
+                                backup_service.backup_async(reason="auto-patrol-daemon")
+                            except Exception:
+                                pass
                 except Exception as exc:
                     print(f"[WanglaiAutopilot] Daemon error: {exc}")
 
