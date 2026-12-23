@@ -1049,7 +1049,7 @@
       <div class="section-block" style="padding-bottom:0;">
         <div class="container">
           <div class="section-head">
-            <span class="pillar-tag">🔬 4 大即時物理・流體・生態互動引擎</span>
+            <span class="pillar-tag">🔬 7 大即時物理・流體・雷射・ROI 互動引擎</span>
             <h2 class="section-title" data-i18n="sec_labs_title">{{ ui.sec_labs_title }}</h2>
             <p class="section-sub" data-i18n="sec_labs_sub">{{ ui.sec_labs_sub }}</p>
           </div>
@@ -1160,6 +1160,99 @@
                 <canvas id="lab-compost-canvas" aria-label="180 天家庭堆肥微生物分解生態引擎"></canvas>
               </div>
               <div class="lab-status-bar" id="compost-lab-status">拖曳天數或點擊自動模擬觀察分解過程</div>
+            </article>
+
+            <!-- Unit 5: Live Laser Engraving Custom Straw Studio -->
+            <article class="lab-engine-card">
+              <div class="lab-engine-head">
+                <div>
+                  <span class="pillar-tag">🔥 引擎 05｜無油墨雷射打標客製預覽器</span>
+                  <h3>輸入您的品牌名稱・即時預覽 8mm / 13mm 雷射客製紙吸管</h3>
+                  <p>純物理雷射微雕 0% 油墨殘留！自由輸入品牌字樣、切換口徑、紙色與斜口，並可一鍵帶入詢價單。</p>
+                </div>
+              </div>
+              <div class="lab-engine-controls">
+                <label class="lab-slider-group">
+                  品牌字樣：<input type="text" id="laser-brand-input" value="WANG LAI TEA" maxlength="22" style="padding:0.35rem 0.65rem;border:1px solid var(--border);border-radius:8px;font-weight:700;width:155px;" />
+                </label>
+                <label class="lab-slider-group">
+                  口徑：
+                  <select id="laser-size-select" style="padding:0.35rem 0.55rem;border:1px solid var(--border);border-radius:8px;font-weight:700;">
+                    <option value="8">Ø 8mm</option>
+                    <option value="13" selected>Ø 13mm（珍奶）</option>
+                  </select>
+                </label>
+                <label class="lab-slider-group">
+                  紙色：
+                  <select id="laser-color-select" style="padding:0.35rem 0.55rem;border:1px solid var(--border);border-radius:8px;font-weight:700;">
+                    <option value="kraft" selected>原色牛皮紙</option>
+                    <option value="white">純白食品紙</option>
+                  </select>
+                </label>
+                <label class="lab-slider-group">
+                  切口：
+                  <select id="laser-tip-select" style="padding:0.35rem 0.55rem;border:1px solid var(--border);border-radius:8px;font-weight:700;">
+                    <option value="beveled" selected>45° 強化斜口</option>
+                    <option value="flat">平口</option>
+                  </select>
+                </label>
+                <button type="button" class="btn btn-sm btn-soft" id="btn-laser-scan">⚡ 雷射掃描預覽</button>
+                <button type="button" class="btn btn-sm btn-primary" id="btn-laser-rfq">📩 帶入此客製規格詢價</button>
+              </div>
+              <div class="lab-canvas-frame">
+                <canvas id="lab-laser-canvas" aria-label="無油墨雷射打標客製紙吸管即時預覽引擎"></canvas>
+              </div>
+              <div class="lab-status-bar" id="laser-lab-status">輸入品牌名稱即可即時預覽無油墨雷射微雕效果</div>
+            </article>
+
+            <!-- Unit 6: 1200W vs 5000W Factory Energy & Floor-Space ROI Engine -->
+            <article class="lab-engine-card">
+              <div class="lab-engine-head">
+                <div>
+                  <span class="pillar-tag">⚡ 引擎 06｜1200W 整廠電費與坪效 ROI 模擬器</span>
+                  <h3>1200W 免烘乾一體成型機 vs. 傳統 5000W 捲管機・即時電表與廠房佔地試算</h3>
+                  <p>調整機台數、每日開機時數與電價，即時動態呈現省電 75% 與省 70% 廠房面積的年度回收效益。</p>
+                </div>
+              </div>
+              <div class="lab-engine-controls">
+                <label class="lab-slider-group">
+                  機台數：<input type="range" id="roi-machines-slider" min="1" max="10" value="2" />
+                  <span id="roi-machines-val">2 台</span>
+                </label>
+                <label class="lab-slider-group">
+                  每日工時：<input type="range" id="roi-hours-slider" min="8" max="24" step="2" value="16" />
+                  <span id="roi-hours-val">16 小時/日</span>
+                </label>
+                <label class="lab-slider-group">
+                  電價：<input type="range" id="roi-rate-slider" min="3.5" max="8.0" step="0.5" value="4.5" />
+                  <span id="roi-rate-val">NT$ 4.5/度</span>
+                </label>
+                <button type="button" class="btn btn-sm btn-primary" id="btn-roi-rfq">📩 索取 1200W 整廠報價</button>
+              </div>
+              <div class="lab-canvas-frame">
+                <canvas id="lab-roi-canvas" aria-label="1200W 與 5000W 成型機電費與廠房坪效 ROI 模擬器"></canvas>
+              </div>
+              <div class="lab-status-bar" id="roi-lab-readout">調整上方參數即可即時試算年度省電與減碳效益</div>
+            </article>
+
+            <!-- Unit 7: 45° Beveled Tip Interactive Cup-Seal Piercing Lab -->
+            <article class="lab-engine-card">
+              <div class="lab-engine-head">
+                <div>
+                  <span class="pillar-tag">🧋 引擎 07｜45° 強化斜口親手戳膜壓力感測互動</span>
+                  <h3>親手往下「戳」珍奶杯封膜・實測傳統軟管折彎 vs. 旺萊 13mm 一戳即破</h3>
+                  <p>按住畫面往下拖曳（或點擊一鍵實測），體驗即時應力讀數與「啵！」一聲清脆刺破封膜的爽感！</p>
+                </div>
+              </div>
+              <div class="lab-engine-controls">
+                <button type="button" class="btn btn-sm btn-primary active" id="btn-pierce-wl">✅ 旺萊 13mm 強化斜口</button>
+                <button type="button" class="btn btn-sm btn-soft" id="btn-pierce-trad">⚠️ 傳統螺旋紙吸管</button>
+                <button type="button" class="btn btn-sm btn-gold" id="btn-pierce-go">👇 一鍵實測戳膜</button>
+              </div>
+              <div class="lab-canvas-frame">
+                <canvas id="lab-pierce-canvas" aria-label="45度強化斜口親手戳破珍奶封膜互動實驗"></canvas>
+              </div>
+              <div class="lab-status-bar" id="pierce-lab-status">請往下拖曳畫面或點擊「一鍵實測戳膜」</div>
             </article>
           </div>
         </div>
@@ -1644,5 +1737,6 @@
   <script src="/static/js/scroll_story.js?v=20261223a" defer></script>
   <script src="/static/js/straw_compare_engine.js?v=20261222d" defer></script>
   <script src="/static/js/labs_engines.js?v=20261223a" defer></script>
+  <script src="/static/js/labs_pro_engines.js?v=20261223c" defer></script>
 </body>
 </html>
