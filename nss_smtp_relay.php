@@ -36,6 +36,7 @@ $pass       = trim((string)($in['smtp_password'] ?? ''));
 $use_tls    = array_key_exists('smtp_use_tls', $in) ? (bool)$in['smtp_use_tls'] : true;
 $from_email = trim((string)($in['from_email'] ?? $user));
 $from_name  = trim((string)($in['from_name'] ?? '台灣旺萊生技股份有限公司'));
+$reply_to   = trim((string)($in['reply_to'] ?? $from_email));
 $to_email   = trim((string)($in['to_email'] ?? ''));
 $subject    = trim((string)($in['subject'] ?? ''));
 $body_html  = (string)($in['body_html'] ?? '');
@@ -115,7 +116,7 @@ $read_resp($sock);
 // Escape lone leading dots per RFC 5321
 $safe_html = preg_replace('/^\./m', '..', $body_html);
 $hdr = "From: =?UTF-8?B?" . base64_encode($from_name) . "?= <{$from_email}>\r\n"
-     . "Reply-To: {$from_email}\r\n"
+     . "Reply-To: {$reply_to}\r\n"
      . "To: {$to_email}\r\n"
      . "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=\r\n"
      . "MIME-Version: 1.0\r\n"

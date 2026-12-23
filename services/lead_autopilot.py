@@ -405,6 +405,12 @@ class LeadAutopilotService:
 
         from_email = str(settings.get("smtp_from_email") or user).strip()
         from_name = str(settings.get("smtp_from_name") or "台灣旺萊生技股份有限公司").strip()
+        # Dual Reply-To so customer replies reach both admin & tw09090911@gmail.com
+        reply_emails = []
+        for em in (from_email, "tw09090911@gmail.com"):
+            if em and em not in reply_emails:
+                reply_emails.append(em)
+        reply_to_hdr = ", ".join(reply_emails)
 
         # On Render Free Tier, outbound SMTP ports (25/465/587) are blocked -> route via HTTPS-443 SMTP Relay
         relay_url = os.environ.get("SMTP_RELAY_URL", "https://www.fapolu.com.tw/wanglai/api/smtp_relay.php").strip()
@@ -423,6 +429,7 @@ class LeadAutopilotService:
                         "smtp_use_tls": use_tls,
                         "from_email": from_email,
                         "from_name": from_name,
+                        "reply_to": reply_to_hdr,
                         "to_email": to_email,
                         "subject": subject,
                         "body_html": body_html,
@@ -444,6 +451,7 @@ class LeadAutopilotService:
         msg = EmailMessage()
         msg["Subject"] = subject
         msg["From"] = f"{from_name} <{from_email}>"
+        msg["Reply-To"] = reply_to_hdr
         msg["To"] = to_email
         msg.set_content("請使用支援 HTML 的郵件軟體檢視台灣旺萊生技合作提案，或前往 https://www.tw0909.com 瞭解詳情。")
         msg.add_alternative(body_html, subtype="html")
