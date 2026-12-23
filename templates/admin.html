@@ -53,6 +53,7 @@
       <!-- Tabs -->
       <div class="crm-tabs">
         <button type="button" class="tab-btn active" data-tab="rfqs">📋 詢價單管理 (RFQ Pipeline)</button>
+        <button type="button" class="tab-btn" data-tab="leads">🎯 客群獵線與推展巡航 <span id="tab-leads-badge" style="background:#15803d;color:#fff;padding:1px 7px;border-radius:999px;font-size:0.72rem;margin-left:4px;">巡航中</span></button>
         <button type="button" class="tab-btn" data-tab="analytics">📊 流量與瀏覽統計</button>
         <button type="button" class="tab-btn" data-tab="fb">📘 FB 粉專自動發文</button>
         <button type="button" class="tab-btn" data-tab="settings">⚙️ 郵件通知 (SMTP) 與雲端備份設定</button>
@@ -90,6 +91,164 @@
           </table>
         </div>
       </section>
+
+      <!-- Tab: Autonomous B2B Lead Hunter & Outreach Autopilot -->
+      <section id="tab-leads" class="tab-panel" hidden>
+        <!-- Autopilot Live Status Banner -->
+        <div class="settings-card" style="margin-bottom:1.1rem;background:linear-gradient(135deg,#f0fdf4,#ffffff);border:1.5px solid #86efac;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span id="autopilot-status-pill" style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#15803d;color:#fff;font-size:0.8rem;font-weight:800;">🟢 全面自動化客群獵線與推展巡航中</span>
+                <span id="autopilot-smtp-pill" style="font-size:0.78rem;font-weight:700;color:#475569;"></span>
+              </div>
+              <p class="hint" style="margin:6px 0 0;">自動針對台灣旺萊生技「8mm / 13mm 無膠防水紙吸管」與「1200W 節能成型機」探勘手搖飲總部、五星飯店、連鎖咖啡、航空空廚與海外代理商，自動分析痛點並生成專屬 B2B 開發信。</p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" id="btn-autopilot-run" class="btn-emerald">🚀 立即執行一輪巡航</button>
+              <button type="button" id="btn-lead-add-toggle" class="btn-outline">➕ 手動新增目標企業</button>
+              <a href="/api/admin/leads/export.csv" class="btn-outline">📥 匯出客群 CSV</a>
+            </div>
+          </div>
+
+          <!-- Autopilot Controls -->
+          <div style="display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap;margin-top:0.9rem;padding-top:0.8rem;border-top:1px dashed #bbf7d0;font-size:0.86rem;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;">
+              <input type="checkbox" id="ap-enabled" checked /> 啟用背景定時自動巡航
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;">
+              <input type="checkbox" id="ap-auto-email" /> 獵獲新客戶後自動寄出開發信（需已設定 SMTP）
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;">
+              巡航頻率：
+              <select id="ap-interval" style="padding:3px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+                <option value="2">每 2 小時</option>
+                <option value="4" selected>每 4 小時</option>
+                <option value="8">每 8 小時</option>
+                <option value="24">每日一次</option>
+              </select>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;">
+              每輪獵獲：
+              <select id="ap-batch" style="padding:3px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+                <option value="1">1 家</option>
+                <option value="2" selected>2 家</option>
+                <option value="4">4 家</option>
+                <option value="6">6 家</option>
+              </select>
+            </label>
+            <button type="button" id="btn-ap-save-cfg" class="btn-outline" style="padding:4px 12px;font-size:0.8rem;">💾 套用巡航設定</button>
+            <span id="ap-feedback" style="font-weight:700;color:#15803d;"></span>
+          </div>
+        </div>
+
+        <!-- Optional Add Custom Lead Form -->
+        <form id="lead-add-form" class="settings-card" style="margin-bottom:1.1rem;" hidden>
+          <h3 style="margin:0 0 0.7rem;font-size:1rem;">➕ 手動新增目標企業（自動生成專屬痛點開發信）</h3>
+          <div class="grid-2">
+            <div class="field"><label>公司／品牌名稱 *</label><input type="text" id="new-lead-company" placeholder="例如：五十嵐企業股份有限公司" required /></div>
+            <div class="field">
+              <label>目標產業分類</label>
+              <select id="new-lead-industry">
+                <option value="bubble_tea">🧋 連鎖手搖飲總部</option>
+                <option value="hotel_fnb">🏨 五星飯店與餐飲集團</option>
+                <option value="cafe_bakery">☕ 連鎖咖啡與烘焙</option>
+                <option value="airline_transit">✈️ 航空空廚與交通餐飲</option>
+                <option value="packaging_dist">📦 環保包材與通路經銷</option>
+                <option value="machinery_oem">⚙️ 海外紙吸管設備／OEM 廠</option>
+              </select>
+            </div>
+            <div class="field"><label>聯絡 Email</label><input type="email" id="new-lead-email" placeholder="purchasing@company.com" /></div>
+            <div class="field"><label>聯絡電話</label><input type="text" id="new-lead-phone" placeholder="02-xxxx-xxxx" /></div>
+            <div class="field"><label>地區</label><input type="text" id="new-lead-region" placeholder="台南／全台／日本" /></div>
+            <div class="field"><label>官網網址</label><input type="url" id="new-lead-website" placeholder="https://..." /></div>
+          </div>
+          <div class="field" style="margin-top:0.6rem;"><label>產業痛點／切入點（選填，系統會帶入開發信）</label><input type="text" id="new-lead-pain" placeholder="例如：門市珍奶粗吸管易軟爛，急需 8 小時耐泡無膠防水紙吸管" /></div>
+          <div style="margin-top:0.8rem;display:flex;gap:0.6rem;">
+            <button type="submit" class="btn-emerald">✅ 建檔並自動撰寫開發信</button>
+            <button type="button" id="btn-lead-add-cancel" class="btn-outline">取消</button>
+          </div>
+        </form>
+
+        <!-- Leads KPI Row -->
+        <div class="analytics-kpi-grid" style="margin-bottom:1.1rem;">
+          <div class="kpi-card"><span>累計獵獲目標企業</span><strong id="ld-kpi-total">0</strong></div>
+          <div class="kpi-card"><span>待聯繫新名單</span><strong id="ld-kpi-discovered">0</strong></div>
+          <div class="kpi-card"><span>已寄出開發信總數</span><strong id="ld-kpi-sent">0</strong></div>
+          <div class="kpi-card"><span>已回覆／成交</span><strong id="ld-kpi-won">0</strong></div>
+        </div>
+
+        <!-- Leads Filter Bar -->
+        <div class="toolbar" style="flex-wrap:wrap;gap:0.6rem;">
+          <select id="lead-status-filter">
+            <option value="all">全部跟進狀態</option>
+            <option value="discovered">🔍 新獵獲待聯繫</option>
+            <option value="contacted">✉️ 已寄信聯繫</option>
+            <option value="replied">💬 客戶已回覆</option>
+            <option value="won">🏆 已成交合作</option>
+          </select>
+          <select id="lead-industry-filter">
+            <option value="all">全部目標產業</option>
+            <option value="bubble_tea">🧋 連鎖手搖飲總部</option>
+            <option value="hotel_fnb">🏨 五星飯店與餐飲集團</option>
+            <option value="cafe_bakery">☕ 連鎖咖啡與烘焙</option>
+            <option value="airline_transit">✈️ 航空空廚與交通餐飲</option>
+            <option value="packaging_dist">📦 環保包材與通路經銷</option>
+            <option value="machinery_oem">⚙️ 海外紙吸管設備／OEM 廠</option>
+          </select>
+          <input type="search" id="lead-search" placeholder="🔍 搜尋公司、地區、信箱、痛點..." style="padding:0.45rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;min-width:220px;" />
+          <button type="button" id="btn-leads-refresh" class="btn-outline">🔄 重新整理名單</button>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="table-wrap" style="margin-bottom:1.2rem;">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th style="width:200px;">目標企業／地區</th>
+                <th style="width:140px;">產業與建議品項</th>
+                <th>分析痛點與切入點</th>
+                <th style="width:170px;">聯絡方式／寄信紀錄</th>
+                <th style="width:165px;">狀態與備註</th>
+                <th style="width:145px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="leads-tbody">
+              <tr><td colspan="6" style="text-align:center;padding:2rem;color:#64748b;">載入客群獵線資料中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Patrol History Log -->
+        <div class="settings-card">
+          <h2 style="margin-bottom:0.6rem;">📜 自動巡航與開發信執行留證紀錄</h2>
+          <div id="autopilot-logs-list" style="font-size:0.84rem;color:#334155;line-height:1.7;">載入中...</div>
+        </div>
+      </section>
+
+      <!-- Lead Email Preview Modal -->
+      <div id="lead-email-modal" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;" hidden>
+        <div style="background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.25);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;font-size:1.1rem;">✉️ 專屬 B2B 開發信預覽與寄送</h3>
+            <button type="button" id="btn-close-lead-modal" class="btn-outline" style="padding:4px 10px;">✕ 關閉</button>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>收件信箱（可改為測試信箱先試寄給自己）</label>
+            <input type="email" id="modal-lead-to" />
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>信件主旨</label>
+            <input type="text" id="modal-lead-subject" />
+          </div>
+          <div id="modal-lead-preview" style="border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#f8fafc;max-height:360px;overflow:auto;margin-bottom:12px;"></div>
+          <div id="modal-lead-feedback" class="success-msg" hidden style="margin-bottom:10px;"></div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" id="btn-modal-save-subject" class="btn-outline">💾 僅儲存修改</button>
+            <button type="button" id="btn-modal-send-now" class="btn-emerald">🚀 立即寄出此封開發信</button>
+          </div>
+        </div>
+      </div>
 
       <!-- Tab: Traffic Analytics -->
       <section id="tab-analytics" class="tab-panel" hidden>

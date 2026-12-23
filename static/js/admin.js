@@ -36,9 +36,12 @@
       btn.classList.add("active");
       const target = btn.dataset.tab;
       document.getElementById("tab-rfqs").hidden = target !== "rfqs";
+      const tabLeads = document.getElementById("tab-leads");
+      if (tabLeads) tabLeads.hidden = target !== "leads";
       document.getElementById("tab-analytics").hidden = target !== "analytics";
       document.getElementById("tab-fb").hidden = target !== "fb";
       document.getElementById("tab-settings").hidden = target !== "settings";
+      if (target === "leads") loadLeads();
       if (target === "analytics") loadAnalytics();
       if (target === "fb") loadFbStatus();
     });
@@ -508,7 +511,291 @@
     }
   });
 
+  // =========================================================================
+  // Autonomous B2B Lead Hunter & Outreach Autopilot (客群獵線與推展巡航)
+  // =========================================================================
+  let cachedLeads = [];
+  let activeModalLeadId = null;
+
+  function escLead(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  async function loadLeads() {
+    const status = document.getElementById("lead-status-filter")?.value || "all";
+    const industry = document.getElementById("lead-industry-filter")?.value || "all";
+    const q = document.getElementById("lead-search")?.value || "";
+    const res = await fetch(
+      `/api/admin/leads?status=${encodeURIComponent(status)}&industry=${encodeURIComponent(industry)}&q=${encodeURIComponent(q)}`
+    );
+    if (!res.ok) return;
+    const data = await res.json();
+    cachedLeads = data.items || [];
+    const kpi = data.kpi || {};
+    const cfg = data.config || {};
+
+    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setT("ld-kpi-total", kpi.total ?? 0);
+    setT("ld-kpi-discovered", kpi.discovered ?? 0);
+    setT("ld-kpi-sent", kpi.total_emails_sent ?? 0);
+    setT("ld-kpi-won", (kpi.replied || 0) + (kpi.won || 0));
+
+    const pill = document.getElementById("autopilot-status-pill");
+    const badge = document.getElementById("tab-leads-badge");
+    if (pill) {
+      if (cfg.enabled) {
+        pill.textContent = "🟢 全面自動化客群獵線與推展巡航中";
+        pill.style.background = "#15803d";
+      } else {
+        pill.textContent = "⏸️ 自動巡航已暫停";
+        pill.style.background = "#b45309";
+      }
+    }
+    if (badge) badge.textContent = cfg.enabled ? `巡航中 (${kpi.total || 0})` : `已暫停 (${kpi.total || 0})`;
+
+    const smtpPill = document.getElementById("autopilot-smtp-pill");
+    if (smtpPill) {
+      smtpPill.textContent = cfg.smtp_ready
+        ? "✅ SMTP 郵件已就緒，可即時寄出開發信"
+        : "⚠️ 尚未設定 SMTP（請先至「⚙️ 郵件通知設定」填寫才能實際寄信）";
+    }
+
+    const elEn = document.getElementById("ap-enabled");
+    const elAe = document.getElementById("ap-auto-email");
+    const elIv = document.getElementById("ap-interval");
+    const elBt = document.getElementById("ap-batch");
+    if (elEn) elEn.checked = !!cfg.enabled;
+    if (elAe) elAe.checked = !!cfg.auto_email;
+    if (elIv && cfg.interval_hours) elIv.value = String(cfg.interval_hours);
+    if (elBt && cfg.batch_size) elBt.value = String(cfg.batch_size);
+
+    const tbody = document.getElementById("leads-tbody");
+    if (tbody) {
+      if (!cachedLeads.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:#64748b;">目前沒有符合條件的客群名單，請點「🚀 立即執行一輪巡航」自動獵獲！</td></tr>`;
+      } else {
+        tbody.innerHTML = cachedLeads.map((l) => `
+          <tr data-lead-id="${l.id}">
+            <td>
+              <strong>${escLead(l.company_name)}</strong>
+              <div style="font-size:0.76rem;color:#64748b;">📍 ${escLead(l.region || "台灣")}</div>
+              ${l.website ? `<a href="${escLead(l.website)}" target="_blank" rel="noopener" style="font-size:0.75rem;color:#15803d;">🌐 官網 ↗</a>` : ""}
+            </td>
+            <td>
+              <div style="font-weight:700;color:#0f4c3a;font-size:0.82rem;">${escLead(l.industry_name)}</div>
+              <div style="font-size:0.76rem;color:#475569;margin-top:4px;">${escLead(l.recommended_product)}</div>
+            </td>
+            <td style="font-size:0.82rem;color:#334155;">${escLead(l.pain_point || "—")}</td>
+            <td style="font-size:0.8rem;">
+              <div>✉️ ${escLead(l.contact_email || "未填")}</div>
+              <div>📞 ${escLead(l.contact_phone || "—")}</div>
+              <div style="color:#15803d;font-weight:700;margin-top:4px;">已寄信 ${l.outreach_count || 0} 次${l.last_outreach_at ? `<br><span style="font-weight:400;color:#64748b;">${escLead(l.last_outreach_at)}</span>` : ""}</div>
+            </td>
+            <td>
+              <select class="lead-row-status" style="width:100%;margin-bottom:6px;">
+                <option value="discovered" ${l.status === "discovered" ? "selected" : ""}>🔍 新獵獲</option>
+                <option value="contacted" ${l.status === "contacted" ? "selected" : ""}>✉️ 已聯繫</option>
+                <option value="replied" ${l.status === "replied" ? "selected" : ""}>💬 已回覆</option>
+                <option value="won" ${l.status === "won" ? "selected" : ""}>🏆 已成交</option>
+              </select>
+              <input type="text" class="lead-row-notes" value="${escLead(l.notes || "")}" placeholder="內部備註..." style="width:100%;font-size:0.78rem;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;" />
+            </td>
+            <td>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <button type="button" class="btn-outline btn-lead-preview" style="font-size:0.76rem;padding:4px 8px;">👁️ 開發信／寄信</button>
+                <button type="button" class="btn-emerald btn-lead-save" style="font-size:0.76rem;padding:4px 8px;">💾 儲存狀態</button>
+                <button type="button" class="btn-danger btn-lead-del" style="font-size:0.74rem;padding:3px 8px;">🗑️ 刪除</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    const logsEl = document.getElementById("autopilot-logs-list");
+    const logs = data.logs || [];
+    if (logsEl) {
+      logsEl.innerHTML = logs.length
+        ? logs.map((lg) => `<div style="padding:4px 0;border-bottom:1px dashed #e2e8f0;"><code style="color:#64748b;">[${escLead(lg.run_at)}]</code> <span style="font-weight:700;color:#0f4c3a;">(${escLead(lg.trigger_source)})</span> ${escLead(lg.summary)}</div>`).join("")
+        : `<div style="color:#94a3b8;">尚無巡航執行紀錄</div>`;
+    }
+  }
+
+  document.getElementById("lead-status-filter")?.addEventListener("change", loadLeads);
+  document.getElementById("lead-industry-filter")?.addEventListener("change", loadLeads);
+  document.getElementById("lead-search")?.addEventListener("input", () => {
+    clearTimeout(window.__wlLeadSearchTimer);
+    window.__wlLeadSearchTimer = setTimeout(loadLeads, 220);
+  });
+  document.getElementById("btn-leads-refresh")?.addEventListener("click", loadLeads);
+
+  document.getElementById("btn-autopilot-run")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    const fb = document.getElementById("ap-feedback");
+    btn.disabled = true;
+    btn.textContent = "🛰️ 巡航獵線中...";
+    try {
+      const res = await fetch("/api/admin/leads/autopilot/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          batch_size: Number(document.getElementById("ap-batch")?.value || 2),
+          auto_email: !!document.getElementById("ap-auto-email")?.checked,
+        }),
+      });
+      const data = await res.json();
+      if (fb) fb.textContent = data.summary || "巡航完成！";
+      loadLeads();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🚀 立即執行一輪巡航";
+    }
+  });
+
+  document.getElementById("btn-ap-save-cfg")?.addEventListener("click", async () => {
+    const fb = document.getElementById("ap-feedback");
+    const res = await fetch("/api/admin/leads/autopilot/config", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        enabled: !!document.getElementById("ap-enabled")?.checked,
+        auto_email: !!document.getElementById("ap-auto-email")?.checked,
+        interval_hours: Number(document.getElementById("ap-interval")?.value || 4),
+        batch_size: Number(document.getElementById("ap-batch")?.value || 2),
+      }),
+    });
+    const data = await res.json();
+    if (fb) fb.textContent = data.ok ? "✅ 巡航設定已儲存！" : "✕ 儲存失敗";
+    loadLeads();
+  });
+
+  document.getElementById("btn-lead-add-toggle")?.addEventListener("click", () => {
+    const f = document.getElementById("lead-add-form");
+    if (f) f.hidden = !f.hidden;
+  });
+  document.getElementById("btn-lead-add-cancel")?.addEventListener("click", () => {
+    const f = document.getElementById("lead-add-form");
+    if (f) f.hidden = true;
+  });
+
+  document.getElementById("lead-add-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const res = await fetch("/api/admin/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        company_name: document.getElementById("new-lead-company").value,
+        industry_key: document.getElementById("new-lead-industry").value,
+        contact_email: document.getElementById("new-lead-email").value,
+        contact_phone: document.getElementById("new-lead-phone").value,
+        region: document.getElementById("new-lead-region").value,
+        website: document.getElementById("new-lead-website").value,
+        pain_point: document.getElementById("new-lead-pain").value,
+      }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      e.target.reset();
+      e.target.hidden = true;
+      loadLeads();
+    } else {
+      alert(data.error || "新增失敗");
+    }
+  });
+
+  document.getElementById("leads-tbody")?.addEventListener("click", async (e) => {
+    const tr = e.target.closest("tr[data-lead-id]");
+    if (!tr) return;
+    const id = Number(tr.dataset.leadId);
+    if (e.target.classList.contains("btn-lead-save")) {
+      const status = tr.querySelector(".lead-row-status")?.value;
+      const notes = tr.querySelector(".lead-row-notes")?.value;
+      await fetch(`/api/admin/leads/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status, notes }),
+      });
+      e.target.textContent = "✅ 已儲存";
+      setTimeout(() => { e.target.textContent = "💾 儲存狀態"; }, 1200);
+      loadLeads();
+    } else if (e.target.classList.contains("btn-lead-del")) {
+      if (!confirm("確定要刪除此筆目標企業嗎？")) return;
+      await fetch(`/api/admin/leads/${id}`, { method: "DELETE" });
+      loadLeads();
+    } else if (e.target.classList.contains("btn-lead-preview")) {
+      const lead = cachedLeads.find((x) => x.id === id);
+      if (!lead) return;
+      activeModalLeadId = id;
+      document.getElementById("modal-lead-to").value = lead.contact_email || "";
+      document.getElementById("modal-lead-subject").value = lead.email_subject || "";
+      document.getElementById("modal-lead-preview").innerHTML = lead.email_body_html || "";
+      const fb = document.getElementById("modal-lead-feedback");
+      if (fb) fb.hidden = true;
+      document.getElementById("lead-email-modal").hidden = false;
+    }
+  });
+
+  document.getElementById("btn-close-lead-modal")?.addEventListener("click", () => {
+    document.getElementById("lead-email-modal").hidden = true;
+  });
+
+  document.getElementById("btn-modal-save-subject")?.addEventListener("click", async () => {
+    if (!activeModalLeadId) return;
+    const fb = document.getElementById("modal-lead-feedback");
+    const res = await fetch(`/api/admin/leads/${activeModalLeadId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contact_email: document.getElementById("modal-lead-to").value,
+        email_subject: document.getElementById("modal-lead-subject").value,
+      }),
+    });
+    const d = await res.json();
+    if (fb) {
+      fb.className = d.ok ? "success-msg" : "error-msg";
+      fb.textContent = d.ok ? "✅ 已更新收件人與主旨" : "✕ 更新失敗";
+      fb.hidden = false;
+    }
+    loadLeads();
+  });
+
+  document.getElementById("btn-modal-send-now")?.addEventListener("click", async (e) => {
+    if (!activeModalLeadId) return;
+    const btn = e.currentTarget;
+    const fb = document.getElementById("modal-lead-feedback");
+    btn.disabled = true;
+    btn.textContent = "寄送中...";
+    try {
+      await fetch(`/api/admin/leads/${activeModalLeadId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contact_email: document.getElementById("modal-lead-to").value,
+          email_subject: document.getElementById("modal-lead-subject").value,
+        }),
+      });
+      const res = await fetch(`/api/admin/leads/${activeModalLeadId}/send-email`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: document.getElementById("modal-lead-to").value }),
+      });
+      const d = await res.json();
+      if (fb) {
+        fb.className = d.ok ? "success-msg" : "error-msg";
+        fb.textContent = d.ok ? `✅ 已成功寄出至 ${d.sent_to}（${d.sent_at}）` : `✕ ${d.error || "寄送失敗"}`;
+        fb.hidden = false;
+      }
+      if (d.ok) loadLeads();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🚀 立即寄出此封開發信";
+    }
+  });
+
   if (isAuthed) {
     loadDashboard();
+    loadLeads();
   }
 })();

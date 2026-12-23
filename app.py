@@ -49,6 +49,7 @@ else:
 from services.ai_assistant import answer_user_query
 from services.analytics_service import AnalyticsService
 from services.backup_service import backup_service
+from services.lead_autopilot import lead_autopilot
 from services.facebook_service import (
     IMAGE_EXTS,
     VIDEO_EXTS,
@@ -1184,6 +1185,114 @@ def api_admin_trigger_backup():
         return err
     result = backup_service.backup_now(reason="manual-admin-trigger")
     return jsonify(result)
+
+
+# ====================================================================
+#  全面自動化客群獵線與推展巡航 API (B2B Lead Hunter & Autopilot)
+# ====================================================================
+@app.route("/api/admin/leads", methods=["GET", "POST"])
+def api_admin_leads():
+    err = _require_admin()
+    if err:
+        return err
+    if request.method == "POST":
+        data = request.get_json(silent=True) or {}
+        res = lead_autopilot.add_lead(data)
+        if res.get("ok"):
+            backup_service.backup_async(reason="lead-added")
+        return jsonify(res), (200 if res.get("ok") else 400)
+    status = request.args.get("status", "all")
+    industry = request.args.get("industry", "all")
+    q = request.args.get("q", "")
+    return jsonify(lead_autopilot.list_leads(status=status, industry=industry, q=q))
+
+
+@app.route("/api/admin/leads/<int:lead_id>", methods=["PATCH", "DELETE"])
+def api_admin_lead_item(lead_id: int):
+    err = _require_admin()
+    if err:
+        return err
+    if request.method == "DELETE":
+        ok = lead_autopilot.delete_lead(lead_id)
+        if ok:
+            backup_service.backup_async(reason="lead-deleted")
+        return jsonify({"ok": ok})
+    data = request.get_json(silent=True) or {}
+    res = lead_autopilot.update_lead(lead_id, data)
+    if res.get("ok"):
+        backup_service.backup_async(reason="lead-updated")
+    return jsonify(res), (200 if res.get("ok") else 400)
+
+
+@app.route("/api/admin/leads/<int:lead_id>/send-email", methods=["POST"])
+def api_admin_lead_send_email(lead_id: int):
+    err = _require_admin()
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    override_email = str(data.get("email") or "").strip()
+    res = lead_autopilot.send_outreach_to_lead(lead_id, override_email=override_email)
+    if res.get("ok"):
+        backup_service.backup_async(reason="lead-outreach-sent")
+    return jsonify(res), (200 if res.get("ok") else 400)
+
+
+@app.route("/api/admin/leads/autopilot/run", methods=["POST"])
+def api_admin_leads_autopilot_run():
+    err = _require_admin()
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    batch = data.get("batch_size")
+    auto_email = data.get("auto_email")
+    res = lead_autopilot.run_autopilot_cycle(
+        trigger_source="manual-admin",
+        batch_size=int(batch) if batch is not None else None,
+        auto_email=bool(auto_email) if auto_email is not None else None,
+    )
+    backup_service.backup_async(reason="lead-autopilot-run")
+    return jsonify(res)
+
+
+@app.route("/api/admin/leads/autopilot/config", methods=["POST"])
+def api_admin_leads_autopilot_config():
+    err = _require_admin()
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    cfg = lead_autopilot.update_autopilot_config(data)
+    backup_service.backup_async(reason="lead-autopilot-config")
+    return jsonify({"ok": True, "config": cfg})
+
+
+@app.route("/api/admin/leads/export.csv", methods=["GET"])
+def api_admin_leads_export_csv():
+    err = _require_admin()
+    if err:
+        return err
+    csv_text = lead_autopilot.export_csv()
+    return Response(
+        csv_text,
+        mimetype="text/csv; charset=utf-8",
+        headers={"Content-Disposition": "attachment; filename=wanglai_b2b_leads.csv"},
+    )
+
+
+@app.route("/api/autopilot/tick", methods=["GET", "POST"])
+def api_autopilot_tick():
+    key = request.args.get("key") or request.form.get("key") or ""
+    if key != "WanglaiAutopilot2026":
+        return jsonify({"ok": False, "error": "Unauthorized"}), 403
+    cfg = lead_autopilot.get_autopilot_config()
+    if not cfg.get("enabled"):
+        return jsonify({"ok": True, "skipped": True, "reason": "Autopilot paused"})
+    res = lead_autopilot.run_autopilot_cycle(trigger_source="cron-tick")
+    backup_service.backup_async(reason="lead-autopilot-tick")
+    return jsonify(res)
+
+
+# Start background B2B lead hunting autopilot daemon
+lead_autopilot.start_background_daemon()
 
 
 if __name__ == "__main__":
