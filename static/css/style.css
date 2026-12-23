@@ -3282,6 +3282,47 @@ img {
   font-weight: 700;
 }
 
+/* Compact scroll-story inside /labs so Units 02-07 are immediately visible */
+#view-labs .scroll-story-track {
+  height: auto;
+  padding: 0.5rem 0 1.25rem;
+  background: transparent;
+}
+
+#view-labs .scroll-story-sticky {
+  position: static;
+}
+
+.labs-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.labs-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid #cde6d6;
+  color: var(--emerald-deep);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.labs-jump-pill:hover {
+  background: var(--emerald-deep);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
 /* ==================== NOODLES FLAVORS & 3Q INGREDIENT BENEFITS ==================== */
 .noodle-flavors-grid {
   display: grid;

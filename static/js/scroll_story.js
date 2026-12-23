@@ -78,8 +78,9 @@
   }
 
   function updateScrollProgress() {
+    const scrollable = track.offsetHeight - window.innerHeight;
+    if (scrollable <= 120) return; // Compact Lab mode: controlled by step pills
     const rect = track.getBoundingClientRect();
-    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
     const raw = (-rect.top) / scrollable;
     state.progress = Math.max(0, Math.min(1, raw));
   }
@@ -274,13 +275,17 @@
     requestAnimationFrame(loop);
   }
 
-  // Clickable step pills smoothly scroll to that exact story phase!
+  // Clickable step pills smoothly animate (compact mode) or scroll (tall track mode)
   stepPills.forEach((pill, idx) => {
     pill.addEventListener("click", () => {
-      const targets = [0.05, 0.38, 0.68, 0.96];
-      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-      const trackTop = track.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: trackTop + scrollable * targets[idx], behavior: "smooth" });
+      const targets = [0.08, 0.40, 0.70, 0.96];
+      const scrollable = track.offsetHeight - window.innerHeight;
+      if (scrollable <= 120) {
+        state.progress = targets[idx];
+      } else {
+        const trackTop = track.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: trackTop + scrollable * targets[idx], behavior: "smooth" });
+      }
       if (window.WanglaiSFX) window.WanglaiSFX.playBounce();
     });
   });

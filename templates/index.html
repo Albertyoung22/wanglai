@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/static/css/style.css?v=20261223a" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261223d" />
 
   {% if tracking and tracking.gtm_id %}
   <!-- Google Tag Manager -->
@@ -1052,13 +1052,22 @@
             <span class="pillar-tag">🔬 7 大即時物理・流體・雷射・ROI 互動引擎</span>
             <h2 class="section-title" data-i18n="sec_labs_title">{{ ui.sec_labs_title }}</h2>
             <p class="section-sub" data-i18n="sec_labs_sub">{{ ui.sec_labs_sub }}</p>
+            <nav class="labs-jump-bar" aria-label="互動實驗室引擎快速切換">
+              <a href="#lab-unit-1" class="labs-jump-pill">01 單紙熱壓製程</a>
+              <a href="#lab-unit-2" class="labs-jump-pill">02 可樂氣泡流體</a>
+              <a href="#lab-unit-3" class="labs-jump-pill">03 懸臂樑耐重力學</a>
+              <a href="#lab-unit-4" class="labs-jump-pill">04 180天堆肥生態</a>
+              <a href="#lab-unit-5" class="labs-jump-pill">05 雷射客製打標</a>
+              <a href="#lab-unit-6" class="labs-jump-pill">06 1200W 電費ROI</a>
+              <a href="#lab-unit-7" class="labs-jump-pill">07 親手戳破封膜</a>
+            </nav>
           </div>
         </div>
       </div>
 
       <!-- Lab Unit 1: Apple-Style Scroll Storytelling Stage (Relocated from Home) -->
-      <div class="scroll-story-track" id="scroll-story-track">
-        <div class="scroll-story-sticky">
+      <div class="scroll-story-track" id="scroll-story-track" style="scroll-margin-top:90px;">
+        <div id="lab-unit-1" class="scroll-story-sticky">
           <div class="container">
             <div class="scroll-story-card">
               <div class="scroll-story-head">
@@ -1093,7 +1102,7 @@
         <div class="container">
           <div class="labs-engine-stack">
             <!-- Unit 2: Carbonation Fluid & Nucleation Engine -->
-            <article class="lab-engine-card">
+            <article id="lab-unit-2" class="lab-engine-card" style="scroll-margin-top:90px;">
               <div class="lab-engine-head">
                 <div>
                   <span class="pillar-tag">🥤 引擎 02｜流體氣泡成核物理引擎</span>
@@ -1116,7 +1125,7 @@
             </article>
 
             <!-- Unit 3: Cantilever Beam Load-Bending Physics Engine -->
-            <article class="lab-engine-card">
+            <article id="lab-unit-3" class="lab-engine-card" style="scroll-margin-top:90px;">
               <div class="lab-engine-head">
                 <div>
                   <span class="pillar-tag">⚡ 引擎 03｜懸臂樑彎矩力學物理引擎</span>
@@ -1141,7 +1150,7 @@
             </article>
 
             <!-- Unit 4: 180-Day Home Compost Cellular Biodegradation Engine -->
-            <article class="lab-engine-card">
+            <article id="lab-unit-4" class="lab-engine-card" style="scroll-margin-top:90px;">
               <div class="lab-engine-head">
                 <div>
                   <span class="pillar-tag">🌱 引擎 04｜微生物堆肥生態粒子引擎</span>
@@ -1163,7 +1172,7 @@
             </article>
 
             <!-- Unit 5: Live Laser Engraving Custom Straw Studio -->
-            <article class="lab-engine-card">
+            <article id="lab-unit-5" class="lab-engine-card" style="scroll-margin-top:90px;">
               <div class="lab-engine-head">
                 <div>
                   <span class="pillar-tag">🔥 引擎 05｜無油墨雷射打標客製預覽器</span>
@@ -1206,7 +1215,7 @@
             </article>
 
             <!-- Unit 6: 1200W vs 5000W Factory Energy & Floor-Space ROI Engine -->
-            <article class="lab-engine-card">
+            <article id="lab-unit-6" class="lab-engine-card" style="scroll-margin-top:90px;">
               <div class="lab-engine-head">
                 <div>
                   <span class="pillar-tag">⚡ 引擎 06｜1200W 整廠電費與坪效 ROI 模擬器</span>
@@ -1236,7 +1245,7 @@
             </article>
 
             <!-- Unit 7: 45° Beveled Tip Interactive Cup-Seal Piercing Lab -->
-            <article class="lab-engine-card">
+            <article id="lab-unit-7" class="lab-engine-card" style="scroll-margin-top:90px;">
               <div class="lab-engine-head">
                 <div>
                   <span class="pillar-tag">🧋 引擎 07｜45° 強化斜口親手戳膜壓力感測互動</span>
@@ -1734,7 +1743,7 @@
   <script src="/static/js/esg_physics.js?v=20261220a" defer></script>
   <script src="/static/js/interactive_labs.js?v=20261223b" defer></script>
   <script src="/static/js/globe_audio_engine.js?v=20261222b" defer></script>
-  <script src="/static/js/scroll_story.js?v=20261223a" defer></script>
+  <script src="/static/js/scroll_story.js?v=20261223d" defer></script>
   <script src="/static/js/straw_compare_engine.js?v=20261222d" defer></script>
   <script src="/static/js/labs_engines.js?v=20261223a" defer></script>
   <script src="/static/js/labs_pro_engines.js?v=20261223c" defer></script>
