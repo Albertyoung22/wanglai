@@ -617,6 +617,7 @@ wl_json_response(['ok' => false, 'error' => 'Unknown action'], 400);
 """
     (api_dir / "admin_api.php").write_text(admin_api_php, encoding="utf-8")
     shutil.copy2(BASE_DIR / "nss_leads_api.php", api_dir / "leads_api.php")
+    shutil.copy2(BASE_DIR / "nss_smtp_relay.php", api_dir / "smtp_relay.php")
 
 
 def write_admin_php():

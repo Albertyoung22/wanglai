@@ -9,13 +9,17 @@ Taiwan Wang Lai Biotech (台灣旺萊生技) - Autonomous B2B Lead Hunter & Outr
 import csv
 import io
 import json
+import os
 import smtplib
+import socket
 import sqlite3
 import threading
 import time
 from datetime import datetime, timezone, timedelta
 from email.message import EmailMessage
 from typing import Any, Dict, List, Optional
+
+import requests
 
 from config import DB_PATH
 from services.storage import storage
@@ -402,6 +406,41 @@ class LeadAutopilotService:
         from_email = str(settings.get("smtp_from_email") or user).strip()
         from_name = str(settings.get("smtp_from_name") or "台灣旺萊生技股份有限公司").strip()
 
+        # On Render Free Tier, outbound SMTP ports (25/465/587) are blocked -> route via HTTPS-443 SMTP Relay
+        relay_url = os.environ.get("SMTP_RELAY_URL", "https://www.fapolu.com.tw/wanglai/api/smtp_relay.php").strip()
+        relay_key = os.environ.get("SMTP_RELAY_KEY", "WanglaiRelay2026").strip()
+
+        def _send_via_https_relay() -> Dict[str, Any]:
+            try:
+                resp = requests.post(
+                    relay_url,
+                    json={
+                        "relay_key": relay_key,
+                        "smtp_host": host,
+                        "smtp_port": port,
+                        "smtp_username": user,
+                        "smtp_password": pwd,
+                        "smtp_use_tls": use_tls,
+                        "from_email": from_email,
+                        "from_name": from_name,
+                        "to_email": to_email,
+                        "subject": subject,
+                        "body_html": body_html,
+                    },
+                    timeout=25,
+                )
+                d = resp.json()
+                if d.get("ok"):
+                    return {"ok": True, "via": "https-relay"}
+                return {"ok": False, "error": d.get("error") or f"中繼寄送失敗 (HTTP {resp.status_code})"}
+            except Exception as exc:
+                return {"ok": False, "error": f"HTTPS 郵件中繼失敗：{exc}"}
+
+        # If running on Render, go straight through HTTPS-443 relay (instant, zero 20s timeout)
+        if os.environ.get("RENDER") and relay_url:
+            return _send_via_https_relay()
+
+        # Local/direct environment: try IPv4 SMTP first, fallback to HTTPS relay if network blocked
         msg = EmailMessage()
         msg["Subject"] = subject
         msg["From"] = f"{from_name} <{from_email}>"
@@ -410,10 +449,11 @@ class LeadAutopilotService:
         msg.add_alternative(body_html, subtype="html")
 
         try:
+            ipv4_host = socket.gethostbyname(host)
             if port == 465 and not use_tls:
-                server = smtplib.SMTP_SSL(host, port, timeout=20)
+                server = smtplib.SMTP_SSL(ipv4_host, port, timeout=15)
             else:
-                server = smtplib.SMTP(host, port, timeout=20)
+                server = smtplib.SMTP(ipv4_host, port, timeout=15)
                 if use_tls:
                     server.starttls()
             server.login(user, pwd)
@@ -421,6 +461,8 @@ class LeadAutopilotService:
             server.quit()
             return {"ok": True}
         except Exception as exc:
+            if relay_url:
+                return _send_via_https_relay()
             return {"ok": False, "error": f"SMTP 寄送失敗：{exc}"}
 
     def add_lead(self, data: Dict[str, Any]) -> Dict[str, Any]:
