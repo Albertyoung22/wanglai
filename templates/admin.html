@@ -106,6 +106,7 @@
             </div>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
               <button type="button" id="btn-autopilot-run" class="btn-emerald">🚀 立即執行一輪巡航</button>
+              <button type="button" id="btn-leads-send-all" class="btn-emerald" style="background:linear-gradient(135deg,#b45309,#d97706);">📨 一次寄出全部待發名單</button>
               <button type="button" id="btn-lead-add-toggle" class="btn-outline">➕ 手動新增目標企業</button>
               <a href="/api/admin/leads/export.csv" class="btn-outline">📥 匯出客群 CSV</a>
             </div>
@@ -117,7 +118,7 @@
               <input type="checkbox" id="ap-enabled" checked /> 啟用背景定時自動巡航
             </label>
             <label style="display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;">
-              <input type="checkbox" id="ap-auto-email" /> 獵獲新客戶後自動寄出開發信（需已設定 SMTP）
+              <input type="checkbox" id="ap-auto-email" checked /> 獵獲新客戶後自動寄出開發信（需已設定 SMTP）
             </label>
             <label style="display:inline-flex;align-items:center;gap:6px;">
               巡航頻率：
@@ -466,6 +467,6 @@
     </main>
   </div>
 
-  <script src="/static/js/admin.js?v=20261223"></script>
+  <script src="/static/js/admin.js?v=20261224a"></script>
 </body>
 </html>

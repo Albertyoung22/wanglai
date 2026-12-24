@@ -366,7 +366,7 @@ class LeadAutopilotService:
         s = storage.get_settings()
         return {
             "enabled": bool(s.get("autopilot_enabled", True)),
-            "auto_email": bool(s.get("autopilot_auto_email", False)),
+            "auto_email": bool(s.get("autopilot_auto_email", True)),
             "interval_hours": int(s.get("autopilot_interval_hours", 4) or 4),
             "batch_size": int(s.get("autopilot_batch_size", 2) or 2),
             "smtp_ready": bool(
@@ -376,6 +376,15 @@ class LeadAutopilotService:
                 and str(s.get("smtp_password", "")).strip()
             ),
         }
+
+    @staticmethod
+    def _is_real_email(email: str) -> bool:
+        em = (email or "").strip().lower()
+        if not em or "@" not in em:
+            return False
+        if em.endswith(".example") or "-demo." in em or "example.com" in em:
+            return False
+        return True
 
     def update_autopilot_config(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         patch = {}
@@ -678,20 +687,48 @@ class LeadAutopilotService:
             if added.get("ok") and added.get("lead"):
                 lead = added["lead"]
                 discovered_leads.append(lead)
-                if should_email and cfg["smtp_ready"] and lead.get("contact_email") and not lead["contact_email"].endswith(".example") and not lead["contact_email"].endswith(".tw"):
-                    # Only auto-send to real non-placeholder emails when auto_email is explicitly enabled
+                if should_email and cfg["smtp_ready"] and self._is_real_email(lead.get("contact_email", "")):
                     s_res = self.send_outreach_to_lead(lead["id"])
                     if s_res.get("ok"):
                         emailed_count += 1
                     else:
                         email_notes.append(s_res.get("error", ""))
 
+        # If pool is already fully discovered and auto_email is on, auto-send to pending un-emailed leads
+        if not discovered_leads and should_email and cfg["smtp_ready"]:
+            with self._lock:
+                conn = self._conn()
+                try:
+                    pending = [
+                        dict(r)
+                        for r in conn.execute(
+                            "SELECT id, company_name, contact_email FROM b2b_leads WHERE status = 'discovered' AND outreach_count = 0 ORDER BY id ASC"
+                        ).fetchall()
+                    ]
+                finally:
+                    conn.close()
+            sent_existing = 0
+            for lead in pending:
+                if sent_existing >= max(1, int(count_target)):
+                    break
+                if not self._is_real_email(lead.get("contact_email", "")):
+                    continue
+                s_res = self.send_outreach_to_lead(lead["id"])
+                if s_res.get("ok"):
+                    emailed_count += 1
+                    sent_existing += 1
+                    time.sleep(0.4)
+                else:
+                    email_notes.append(f"{lead['company_name']}: {s_res.get('error', '')}")
+
         now_s = _tw_now_str()
         if discovered_leads:
             names = "、".join(l["company_name"].split(" (")[0] for l in discovered_leads)
             summary = f"巡航完成：新獵獲 {len(discovered_leads)} 家目標企業（{names}）"
             if emailed_count:
-                summary += f"，自動寄出 {emailed_count} 封開發信"
+                summary += f"，已自動寄出 {emailed_count} 封開發信"
+        elif emailed_count:
+            summary = f"巡航自動推展完成：已自動寄出 {emailed_count} 封待發開發信"
         else:
             summary = "巡航檢查完成：內建 20 家精選目標企業皆已全數建檔（可手動新增更多目標企業）"
 
@@ -714,6 +751,71 @@ class LeadAutopilotService:
             "summary": summary,
             "discovered": discovered_leads,
             "email_notes": email_notes,
+        }
+
+    def send_all_pending_leads(self, include_contacted: bool = False) -> Dict[str, Any]:
+        cfg = self.get_autopilot_config()
+        if not cfg["smtp_ready"]:
+            return {"ok": False, "error": "尚未啟用或未填寫完整 SMTP 郵件設定，請先至「⚙️ 郵件通知設定」完成設定。"}
+
+        with self._lock:
+            conn = self._conn()
+            try:
+                if include_contacted:
+                    rows = [dict(r) for r in conn.execute("SELECT id, company_name, contact_email, status, outreach_count FROM b2b_leads ORDER BY id ASC").fetchall()]
+                else:
+                    rows = [
+                        dict(r)
+                        for r in conn.execute(
+                            "SELECT id, company_name, contact_email, status, outreach_count FROM b2b_leads WHERE status = 'discovered' OR outreach_count = 0 ORDER BY id ASC"
+                        ).fetchall()
+                    ]
+            finally:
+                conn.close()
+
+        sent_count = 0
+        failed_count = 0
+        skipped_count = 0
+        errors = []
+
+        for r in rows:
+            em = (r.get("contact_email") or "").strip()
+            if not self._is_real_email(em):
+                skipped_count += 1
+                continue
+            res = self.send_outreach_to_lead(r["id"])
+            if res.get("ok"):
+                sent_count += 1
+                time.sleep(0.45)
+            else:
+                failed_count += 1
+                errors.append(f"{r['company_name']}: {res.get('error', '寄送失敗')}")
+
+        now_s = _tw_now_str()
+        summary = f"批量一鍵寄信完成：成功寄出 {sent_count} 封"
+        if skipped_count:
+            summary += f"、略過範例/無效信箱 {skipped_count} 筆"
+        if failed_count:
+            summary += f"、失敗 {failed_count} 封"
+
+        with self._lock:
+            conn = self._conn()
+            try:
+                conn.execute(
+                    "INSERT INTO autopilot_logs (run_at, trigger_source, discovered_count, emailed_count, summary) VALUES (?, ?, ?, ?, ?)",
+                    (now_s, "bulk-send-all", 0, sent_count, summary),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+
+        return {
+            "ok": True,
+            "sent_count": sent_count,
+            "failed_count": failed_count,
+            "skipped_count": skipped_count,
+            "summary": summary,
+            "errors": errors[:10],
         }
 
     def export_csv(self) -> str:

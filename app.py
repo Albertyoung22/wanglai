@@ -1237,6 +1237,18 @@ def api_admin_lead_send_email(lead_id: int):
     return jsonify(res), (200 if res.get("ok") else 400)
 
 
+@app.route("/api/admin/leads/send-all", methods=["POST"])
+def api_admin_leads_send_all():
+    err = _require_admin()
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    res = lead_autopilot.send_all_pending_leads(include_contacted=bool(data.get("include_contacted", False)))
+    if res.get("ok") and res.get("sent_count", 0) > 0:
+        backup_service.backup_async(reason="lead-bulk-send-all")
+    return jsonify(res), (200 if res.get("ok") else 400)
+
+
 @app.route("/api/admin/leads/autopilot/run", methods=["POST"])
 def api_admin_leads_autopilot_run():
     err = _require_admin()

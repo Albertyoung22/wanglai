@@ -654,6 +654,47 @@
     }
   });
 
+  document.getElementById("btn-leads-send-all")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    const fb = document.getElementById("ap-feedback");
+    const pendingCount = Number(document.getElementById("kpi-leads-discovered")?.textContent || "0");
+    const msg = pendingCount > 0
+      ? `確定要一次寄出全部 ${pendingCount} 筆「待聯繫」目標企業的專屬 B2B 開發信嗎？（將自動略過範例信箱）`
+      : "確定要檢查並一次寄出所有尚未寄信的目標企業開發信嗎？（將自動略過範例信箱）";
+    if (!window.confirm(msg)) return;
+    btn.disabled = true;
+    btn.textContent = "📨 批量寄送中，請稍候...";
+    if (fb) fb.textContent = "正在透過 SMTP 逐封寄出開發信...";
+    try {
+      const res = await fetch("/api/admin/leads/send-all", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ include_contacted: false }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        if (fb) {
+          fb.style.color = "#b91c1c";
+          fb.textContent = data.error || "批量寄送失敗";
+        }
+      } else {
+        if (fb) {
+          fb.style.color = "#15803d";
+          fb.textContent = data.summary || `已完成批量寄送（${data.sent_count || 0} 封）`;
+        }
+        loadLeads();
+      }
+    } catch (err) {
+      if (fb) {
+        fb.style.color = "#b91c1c";
+        fb.textContent = "連線錯誤，請稍後再試";
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "📨 一次寄出全部待發名單";
+    }
+  });
+
   document.getElementById("btn-ap-save-cfg")?.addEventListener("click", async () => {
     const fb = document.getElementById("ap-feedback");
     const res = await fetch("/api/admin/leads/autopilot/config", {
