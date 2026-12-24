@@ -56,36 +56,28 @@ async def generate_all_tts_audio(audio_dir: Path):
 
 def write_htaccess():
     rewrite_base = f"{BASE_URL}/" if BASE_URL else "/"
-    root_ht = f"""# Taiwan Wang Lai Biotech ({rewrite_base}) LiteSpeed / Apache Rules
+    root_ht = f"""# Taiwan Wang Lai Biotech ({rewrite_base}) — Storage & SMTP Relay ONLY
+# Strictly blocks public web access via fapolu.com.tw while allowing Render media CDN & SMTP relay.
+Options -Indexes
 RewriteEngine On
 RewriteBase {rewrite_base}
 
-# Protect private data directory
-RewriteRule ^data/ - [F,L]
+# Allow ONLY static media assets (videos/images) and HTTPS SMTP relay for Render
+RewriteCond %{{REQUEST_URI}} !^{rewrite_base}static/(videos|images)/ [NC]
+RewriteCond %{{REQUEST_URI}} !^{rewrite_base}api/smtp_relay\\.php$ [NC]
+RewriteRule ^ - [R=404,L]
 
-# Map admin to admin.php
-RewriteRule ^admin/?$ admin.php [L]
-
-# Clean SPA routes
-RewriteCond %{{REQUEST_FILENAME}} !-f
-RewriteCond %{{REQUEST_FILENAME}} !-d
-RewriteRule ^(products|tools|labs|certifications|gallery|about|rfq)/?$ index.html [L,QSA]
-
-<IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow, noarchive"
 </IfModule>
 
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresByType text/html "access plus 0 seconds"
-    ExpiresByType text/css "access plus 30 days"
-    ExpiresByType application/javascript "access plus 30 days"
     ExpiresByType image/webp "access plus 30 days"
     ExpiresByType image/jpeg "access plus 30 days"
     ExpiresByType image/png "access plus 30 days"
     ExpiresByType image/svg+xml "access plus 30 days"
     ExpiresByType video/mp4 "access plus 30 days"
-    ExpiresByType audio/mpeg "access plus 30 days"
 </IfModule>
 """
     (DIST_DIR / ".htaccess").write_text(root_ht, encoding="utf-8")
@@ -885,21 +877,11 @@ def build_index_and_frontend():
 
 
 def write_seo_files():
-    site_base = f"https://fapolu.com.tw{BASE_URL}"
-    robots = f"User-agent: *\nAllow: /\nDisallow: {BASE_URL}/admin.php\nDisallow: {BASE_URL}/api/\nSitemap: {site_base}/sitemap.xml\n"
-    (DIST_DIR / "robots.txt").write_text(robots, encoding="utf-8")
-    urls = []
-    for route_path in list(SPA_PAGES.keys()) + ["/en/straws", "/en/machine"]:
-        loc = f"{site_base}{route_path if route_path != '/' else '/'}"
-        prio = "1.0" if route_path == "/" else ("0.9" if route_path.startswith("/en/") else "0.8")
-        urls.append(f"  <url><loc>{loc}</loc><changefreq>weekly</changefreq><priority>{prio}</priority></url>")
-    sitemap = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "\n".join(urls)
-        + "\n</urlset>\n"
-    )
-    (DIST_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    # Disallow all crawling on fapolu.com.tw storage directory
+    (DIST_DIR / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    sm = DIST_DIR / "sitemap.xml"
+    if sm.exists():
+        sm.unlink()
 
 
 def main():
