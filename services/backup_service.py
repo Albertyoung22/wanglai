@@ -7,6 +7,7 @@ Cloud Persistence & Anti-Data-Loss Service
 """
 import base64
 import json
+import sqlite3
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
@@ -128,27 +129,63 @@ class CloudBackupService:
         t = threading.Thread(target=self.backup_now, args=(extra_upload_file, reason), daemon=True)
         t.start()
 
+    @staticmethod
+    def _sqlite_has_data(db_path: Path) -> bool:
+        """Return True only if local SQLite DB exists and actually contains user data rows."""
+        if not db_path.exists() or db_path.stat().st_size < 4096:
+            return False
+        try:
+            conn = sqlite3.connect(str(db_path), timeout=5)
+            total = 0
+            for tbl in ("rfq_inquiries", "b2b_leads", "autopilot_logs", "page_views"):
+                try:
+                    row = conn.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()
+                    total += int(row[0] or 0) if row else 0
+                except Exception:
+                    pass
+            conn.close()
+            return total > 0
+        except Exception:
+            return False
+
+    def _download_github_file(self, remote_path: str) -> Optional[bytes]:
+        url = f"https://api.github.com/repos/{self.repo}/contents/{remote_path}"
+        r = requests.get(url, headers=self._headers(), params={"ref": self.branch}, timeout=15)
+        if r.status_code != 200:
+            return None
+        meta = r.json()
+        if meta.get("content"):
+            return base64.b64decode(meta["content"])
+        dl_url = meta.get("download_url")
+        if dl_url:
+            fr = requests.get(dl_url, headers=self._headers(), timeout=25)
+            if fr.status_code == 200:
+                return fr.content
+        return None
+
     def restore_on_startup(self) -> Dict[str, Any]:
-        """Automatically restore CRM DB, settings, and uploads from GitHub cloud-backup branch on cold start."""
+        """Automatically restore CRM DB (RFQs + Leads + Analytics), settings, and uploads from GitHub cloud-backup branch on cold start."""
         if not self.github_configured:
             return {"restored": False, "reason": "github_not_configured"}
 
         restored_files = []
         try:
-            # Restore DB if local DB doesn't exist or is tiny/empty
-            for remote, local in [
-                ("backup/wanglai_crm.db", DB_PATH),
-                ("backup/runtime_settings.json", SETTINGS_PATH),
-            ]:
-                url = f"https://api.github.com/repos/{self.repo}/contents/{remote}"
-                r = requests.get(url, headers=self._headers(), params={"ref": self.branch}, timeout=15)
-                if r.status_code == 200 and r.json().get("content"):
-                    raw = base64.b64decode(r.json()["content"])
-                    if not local.exists() or local.stat().st_size < 4096:
-                        local.write_bytes(raw)
-                        restored_files.append(local.name)
+            # 1. Restore SQLite DB whenever local DB is missing OR has 0 data rows
+            # (fixes empty-schema DB created by init_db() before restore_on_startup runs!)
+            if not self._sqlite_has_data(DB_PATH):
+                raw_db = self._download_github_file("backup/wanglai_crm.db")
+                if raw_db and len(raw_db) >= 4096:
+                    DB_PATH.write_bytes(raw_db)
+                    restored_files.append(DB_PATH.name)
 
-            # Restore uploads directory
+            # 2. Restore runtime_settings.json if missing or tiny
+            if not SETTINGS_PATH.exists() or SETTINGS_PATH.stat().st_size < 10:
+                raw_cfg = self._download_github_file("backup/runtime_settings.json")
+                if raw_cfg:
+                    SETTINGS_PATH.write_bytes(raw_cfg)
+                    restored_files.append(SETTINGS_PATH.name)
+
+            # 3. Restore uploads directory
             uploads_url = f"https://api.github.com/repos/{self.repo}/contents/backup/uploads"
             ur = requests.get(uploads_url, headers=self._headers(), params={"ref": self.branch}, timeout=15)
             if ur.status_code == 200 and isinstance(ur.json(), list):
@@ -161,7 +198,7 @@ class CloudBackupService:
                             (UPLOAD_DIR / name).write_bytes(fr.content)
                             restored_files.append(f"uploads/{name}")
 
-            return {"restored": True, "files": restored_files}
+            return {"restored": bool(restored_files), "files": restored_files}
         except Exception as exc:
             return {"restored": False, "error": str(exc)}
 

@@ -136,6 +136,8 @@ def bootstrap_services():
     restore_result = backup_service.restore_on_startup()
     if restore_result.get("restored"):
         storage.init_db()
+        analytics_service.init_table()
+        lead_autopilot._init_db()
     # Start Keep-Alive ping thread if KEEP_ALIVE_URL is set
     if Config.KEEP_ALIVE_URL:
         threading.Thread(target=_keep_alive_loop, daemon=True).start()
