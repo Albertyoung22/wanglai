@@ -220,7 +220,7 @@ class AnalyticsService:
             self._hits_since_backup += 1
             now_mono = time.time()
             if backup_callback and (
-                self._hits_since_backup >= 20 or (now_mono - self._last_backup_ts) >= 900
+                self._hits_since_backup >= 5 or (now_mono - self._last_backup_ts) >= 180
             ):
                 self._hits_since_backup = 0
                 self._last_backup_ts = now_mono
