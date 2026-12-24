@@ -110,14 +110,14 @@
                   全面自動化客群獵線與推展巡航中</span>
                 <span id="autopilot-smtp-pill" style="font-size:0.78rem;font-weight:700;color:#475569;"></span>
               </div>
-              <p class="hint" style="margin:6px 0 0;">專攻<strong>海外吸管機械商與紙加工設備代理</strong>（歐美、日本、印度、東南亞），全程英文推展<strong>「1200W 無膠一體成型紙吸管製造機」整廠輸出與專利授權</strong>（不推銷吸管成品）。</p>
+              <p class="hint" style="margin:6px 0 0;">四大核心產品線全自動輪巡開發：<strong>⚙️ 1200W 無膠成型機</strong>（海外機械商英文提案）＋ <strong>🧋 無膠防水紙吸管</strong>（連鎖茶飲／咖啡／飯店）＋ <strong>🍜 關廟日曬養生麵</strong>（生機超市／禮盒通路）＋ <strong>🍍 24 個月純釀鮮果果醋</strong>（健康通路／星級飯店／免稅伴手禮）。</p>
             </div>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
               <button type="button" id="btn-autopilot-run" class="btn-emerald">🚀 立即執行一輪巡航</button>
               <button type="button" id="btn-leads-send-all" class="btn-emerald"
                 style="background:linear-gradient(135deg,#b45309,#d97706);">📨 一次寄出全部待發名單</button>
-              <button type="button" id="btn-leads-reset-machinery" class="btn-outline" title="清除舊有飲料名單並載入 16 家海外機械設備商">⚙️ 載入海外機械商名單</button>
-              <button type="button" id="btn-lead-add-toggle" class="btn-outline">➕ 手動新增海外機械商</button>
+              <button type="button" id="btn-leads-reset-machinery" class="btn-outline" title="保留既有紀錄並一次匯入四大產品線精選名單（46家）">🌐 載入四大產品線名單</button>
+              <button type="button" id="btn-lead-add-toggle" class="btn-outline">➕ 手動新增目標企業</button>
               <a href="/api/admin/leads/export.csv" class="btn-outline">📥 匯出客群 CSV</a>
             </div>
           </div>
@@ -132,6 +132,16 @@
               <input type="checkbox" id="ap-auto-email" checked /> 獵獲新客戶後自動寄出開發信（需已設定 SMTP）
             </label>
             <label style="display:inline-flex;align-items:center;gap:6px;">
+              巡航產品線：
+              <select id="ap-product-line" style="padding:3px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+                <option value="all" selected>🌐 四大產品線均衡輪巡</option>
+                <option value="machine">⚙️ 1200W 無膠成型機</option>
+                <option value="straw">🧋 無膠防水紙吸管</option>
+                <option value="noodles">🍜 關廟日曬養生麵</option>
+                <option value="vinegar">🍍 24個月純釀鮮果果醋</option>
+              </select>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;">
               巡航頻率：
               <select id="ap-interval" style="padding:3px 8px;border-radius:6px;border:1px solid #cbd5e1;">
                 <option value="2">每 2 小時</option>
@@ -143,10 +153,9 @@
             <label style="display:inline-flex;align-items:center;gap:6px;">
               每輪獵獲：
               <select id="ap-batch" style="padding:3px 8px;border-radius:6px;border:1px solid #cbd5e1;">
-                <option value="1">1 家</option>
-                <option value="2" selected>2 家</option>
-                <option value="4">4 家</option>
-                <option value="6">6 家</option>
+                <option value="2">2 家</option>
+                <option value="4" selected>4 家（每線各1家）</option>
+                <option value="8">8 家</option>
               </select>
             </label>
             <button type="button" id="btn-ap-save-cfg" class="btn-outline" style="padding:4px 12px;font-size:0.8rem;">💾
@@ -157,31 +166,59 @@
 
         <!-- Optional Add Custom Lead Form -->
         <form id="lead-add-form" class="settings-card" style="margin-bottom:1.1rem;" hidden>
-          <h3 style="margin:0 0 0.7rem;font-size:1rem;">➕ 手動新增海外機械設備商（自動生成英文 1200W 機台合作開發信）</h3>
+          <h3 style="margin:0 0 0.7rem;font-size:1rem;">➕ 手動新增目標企業（依選擇的產品線自動撰寫專屬 B2B 開發信）</h3>
           <div class="grid-2">
-            <div class="field"><label>公司／機械商名稱 *</label><input type="text" id="new-lead-company"
-                placeholder="e.g. Tembo Paper B.V. / PAKEA" required /></div>
+            <div class="field"><label>公司／通路名稱 *</label><input type="text" id="new-lead-company"
+                placeholder="例如：迷客夏 / 里仁 / 誠品知味 / Tembo Paper" required /></div>
             <div class="field">
-              <label>目標區域／設備分類</label>
+              <label>主推產品線 *</label>
+              <select id="new-lead-product-line">
+                <option value="machine">⚙️ 1200W 無膠紙吸管成型機（英文提案）</option>
+                <option value="straw">🧋 無膠防水紙吸管 6/8/12mm（中文提案）</option>
+                <option value="noodles">🍜 關廟五道日曬養生麵（中文提案）</option>
+                <option value="vinegar">🍍 24個月純釀六大鮮果果醋（中文提案）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>目標產業分類</label>
               <select id="new-lead-industry">
-                <option value="eu_machinery">🇪🇺 歐洲吸管／紙加工機械廠</option>
-                <option value="na_machinery">🇺🇸 北美捲紙與包裝設備廠</option>
-                <option value="jp_machinery">🇯🇵 日本紙加工與設備商</option>
-                <option value="sea_machinery">🌏 東南亞機械代理與整廠商</option>
-                <option value="in_machinery">🇮🇳 印度／南亞紙吸管設備商</option>
-                <option value="global_oem">⚙️ 全球整廠設備／專利授權</option>
+                <optgroup label="⚙️ 成型機設備">
+                  <option value="eu_machinery">🇪🇺 歐洲吸管／紙加工機械廠</option>
+                  <option value="na_machinery">🇺🇸 北美捲紙與包裝設備廠</option>
+                  <option value="jp_machinery">🇯🇵 日本紙加工與設備商</option>
+                  <option value="sea_machinery">🌏 東南亞機械代理與整廠商</option>
+                  <option value="in_machinery">🇮🇳 印度／南亞紙吸管設備商</option>
+                  <option value="global_oem">⚙️ 全球整廠設備／專利授權</option>
+                </optgroup>
+                <optgroup label="🧋 無膠紙吸管">
+                  <option value="bubble_tea">🧋 連鎖手搖飲總部</option>
+                  <option value="cafe_bakery">☕ 連鎖咖啡與烘焙</option>
+                  <option value="hotel_fnb">🏨 五星飯店與餐飲集團</option>
+                  <option value="airline_transit">✈️ 航空空廚與交通餐飲</option>
+                  <option value="packaging_dist">📦 環保包材與通路經銷</option>
+                </optgroup>
+                <optgroup label="🍜 關廟日曬麵">
+                  <option value="organic_retail">🥬 有機生機與健康超市</option>
+                  <option value="gift_supermarket">🎁 頂級超市與伴手禮通路</option>
+                  <option value="veggie_fnb">🥗 蔬食養生餐飲與團購</option>
+                </optgroup>
+                <optgroup label="🍍 純釀鮮果果醋">
+                  <option value="wellness_channel">🌿 保健飲品與生活通路</option>
+                  <option value="resort_spa">🏝️ 度假飯店迎賓飲與伴手禮</option>
+                  <option value="duty_free_gift">🛍️ 免稅百貨與企業禮盒採購</option>
+                </optgroup>
               </select>
             </div>
             <div class="field"><label>聯絡 Email</label><input type="email" id="new-lead-email"
-                placeholder="info@machinery-company.com" /></div>
-            <div class="field"><label>聯絡電話</label><input type="text" id="new-lead-phone" placeholder="+31 / +1 / +81..." />
+                placeholder="service@company.com" /></div>
+            <div class="field"><label>聯絡電話</label><input type="text" id="new-lead-phone" placeholder="02-... / +886..." />
             </div>
-            <div class="field"><label>國家／地區</label><input type="text" id="new-lead-region" placeholder="Netherlands / USA / Japan / Vietnam" /></div>
+            <div class="field"><label>國家／地區</label><input type="text" id="new-lead-region" placeholder="台北 / 台南 / USA / Japan" /></div>
             <div class="field"><label>官網網址</label><input type="url" id="new-lead-website" placeholder="https://..." />
             </div>
           </div>
-          <div class="field" style="margin-top:0.6rem;"><label>設備痛點／合作切入點（選填，系統會帶入英文開發信）</label><input type="text"
-              id="new-lead-pain" placeholder="e.g. Legacy 5000W spiral lines require glue tanks & drying ovens" /></div>
+          <div class="field" style="margin-top:0.6rem;"><label>痛點／合作切入點（選填，系統會自動帶入對應產品線開發信）</label><input type="text"
+              id="new-lead-pain" placeholder="例如：需要 8 小時耐泡珍奶吸管、或尋求無添加關廟日曬麵／24個月純釀果醋禮盒合作" /></div>
           <div style="margin-top:0.8rem;display:flex;gap:0.6rem;">
             <button type="submit" class="btn-emerald">✅ 建檔並自動撰寫開發信</button>
             <button type="button" id="btn-lead-add-cancel" class="btn-outline">取消</button>
@@ -198,6 +235,13 @@
 
         <!-- Leads Filter Bar -->
         <div class="toolbar" style="flex-wrap:wrap;gap:0.6rem;">
+          <select id="lead-product-line-filter" style="font-weight:700;">
+            <option value="all">🌐 全部四大產品線</option>
+            <option value="machine">⚙️ 1200W 無膠成型機</option>
+            <option value="straw">🧋 無膠防水紙吸管</option>
+            <option value="noodles">🍜 關廟日曬養生麵</option>
+            <option value="vinegar">🍍 24個月純釀鮮果果醋</option>
+          </select>
           <select id="lead-status-filter">
             <option value="all">全部跟進狀態</option>
             <option value="discovered">🔍 新獵獲待聯繫</option>
@@ -206,16 +250,25 @@
             <option value="won">🏆 已成交合作</option>
           </select>
           <select id="lead-industry-filter">
-            <option value="all">全部海外機械區域</option>
-            <option value="eu_machinery">🇪🇺 歐洲吸管／紙加工機械廠</option>
-            <option value="na_machinery">🇺🇸 北美捲紙與包裝設備廠</option>
-            <option value="jp_machinery">🇯🇵 日本紙加工與設備商</option>
-            <option value="sea_machinery">🌏 東南亞機械代理與整廠商</option>
-            <option value="in_machinery">🇮🇳 印度／南亞紙吸管設備商</option>
-            <option value="global_oem">⚙️ 全球整廠設備／專利授權</option>
+            <option value="all">全部產業分類</option>
+            <option value="eu_machinery">🇪🇺 歐洲機械廠</option>
+            <option value="na_machinery">🇺🇸 北美設備廠</option>
+            <option value="jp_machinery">🇯🇵 日本設備商</option>
+            <option value="sea_machinery">🌏 東南亞機械代理</option>
+            <option value="in_machinery">🇮🇳 印度設備商</option>
+            <option value="bubble_tea">🧋 連鎖手搖飲</option>
+            <option value="cafe_bakery">☕ 連鎖咖啡</option>
+            <option value="hotel_fnb">🏨 五星飯店餐飲</option>
+            <option value="airline_transit">✈️ 航空空廚</option>
+            <option value="organic_retail">🥬 有機生機超市</option>
+            <option value="gift_supermarket">🎁 頂級超市伴手禮</option>
+            <option value="veggie_fnb">🥗 蔬食養生餐飲</option>
+            <option value="wellness_channel">🌿 保健生活通路</option>
+            <option value="resort_spa">🏝️ 度假飯店迎賓飲</option>
+            <option value="duty_free_gift">🛍️ 免稅與企業禮盒</option>
           </select>
-          <input type="search" id="lead-search" placeholder="🔍 搜尋公司、地區、信箱、痛點..."
-            style="padding:0.45rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;min-width:220px;" />
+          <input type="search" id="lead-search" placeholder="🔍 搜尋公司、產品線、地區、信箱..."
+            style="padding:0.45rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;min-width:210px;" />
           <button type="button" id="btn-leads-refresh" class="btn-outline">🔄 重新整理名單</button>
         </div>
 
@@ -506,7 +559,7 @@
     </main>
   </div>
 
-  <script src="/static/js/admin.js?v=20261224b"></script>
+  <script src="/static/js/admin.js?v=20261224c"></script>
 </body>
 
 </html>

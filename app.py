@@ -1203,8 +1203,9 @@ def api_admin_leads():
         return jsonify(res), (200 if res.get("ok") else 400)
     status = request.args.get("status", "all")
     industry = request.args.get("industry", "all")
+    product_line = request.args.get("product_line", "all")
     q = request.args.get("q", "")
-    return jsonify(lead_autopilot.list_leads(status=status, industry=industry, q=q))
+    return jsonify(lead_autopilot.list_leads(status=status, industry=industry, q=q, product_line=product_line))
 
 
 @app.route("/api/admin/leads/<int:lead_id>", methods=["PATCH", "DELETE"])
@@ -1243,7 +1244,10 @@ def api_admin_leads_send_all():
     if err:
         return err
     data = request.get_json(silent=True) or {}
-    res = lead_autopilot.send_all_pending_leads(include_contacted=bool(data.get("include_contacted", False)))
+    res = lead_autopilot.send_all_pending_leads(
+        include_contacted=bool(data.get("include_contacted", False)),
+        product_line=str(data.get("product_line") or "all"),
+    )
     if res.get("ok") and res.get("sent_count", 0) > 0:
         backup_service.backup_async(reason="lead-bulk-send-all")
     return jsonify(res), (200 if res.get("ok") else 400)
@@ -1254,9 +1258,9 @@ def api_admin_leads_reset_machinery():
     err = _require_admin()
     if err:
         return err
-    res = lead_autopilot.reset_to_machinery_pool()
+    res = lead_autopilot.seed_all_product_lines()
     if res.get("ok"):
-        backup_service.backup_async(reason="lead-reset-machinery-pool")
+        backup_service.backup_async(reason="lead-seed-all-product-lines")
     return jsonify(res), 200
 
 
@@ -1268,10 +1272,12 @@ def api_admin_leads_autopilot_run():
     data = request.get_json(silent=True) or {}
     batch = data.get("batch_size")
     auto_email = data.get("auto_email")
+    product_line = data.get("product_line")
     res = lead_autopilot.run_autopilot_cycle(
         trigger_source="manual-admin",
         batch_size=int(batch) if batch is not None else None,
         auto_email=bool(auto_email) if auto_email is not None else None,
+        product_line=str(product_line) if product_line is not None else None,
     )
     backup_service.backup_async(reason="lead-autopilot-run")
     return jsonify(res)

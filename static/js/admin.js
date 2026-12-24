@@ -523,12 +523,20 @@
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  const PRODUCT_LINE_BADGES = {
+    machine: { label: "⚙️ 1200W 成型機", bg: "#e0f2fe", fg: "#0369a1" },
+    straw: { label: "🧋 無膠紙吸管", bg: "#dcfce7", fg: "#15803d" },
+    noodles: { label: "🍜 關廟日曬麵", bg: "#fef3c7", fg: "#b45309" },
+    vinegar: { label: "🍍 純釀鮮果醋", bg: "#ffedd5", fg: "#c2410c" },
+  };
+
   async function loadLeads() {
+    const productLine = document.getElementById("lead-product-line-filter")?.value || "all";
     const status = document.getElementById("lead-status-filter")?.value || "all";
     const industry = document.getElementById("lead-industry-filter")?.value || "all";
     const q = document.getElementById("lead-search")?.value || "";
     const res = await fetch(
-      `/api/admin/leads?status=${encodeURIComponent(status)}&industry=${encodeURIComponent(industry)}&q=${encodeURIComponent(q)}`
+      `/api/admin/leads?product_line=${encodeURIComponent(productLine)}&status=${encodeURIComponent(status)}&industry=${encodeURIComponent(industry)}&q=${encodeURIComponent(q)}`
     );
     if (!res.ok) return;
     const data = await res.json();
@@ -546,7 +554,7 @@
     const badge = document.getElementById("tab-leads-badge");
     if (pill) {
       if (cfg.enabled) {
-        pill.textContent = "🟢 全面自動化客群獵線與推展巡航中";
+        pill.textContent = "🟢 四大產品線全自動客群獵線與推展巡航中";
         pill.style.background = "#15803d";
       } else {
         pill.textContent = "⏸️ 自動巡航已暫停";
@@ -557,28 +565,35 @@
 
     const smtpPill = document.getElementById("autopilot-smtp-pill");
     if (smtpPill) {
+      const byPl = kpi.by_product_line || {};
+      const plSummary = `⚙️機台 ${byPl.machine || 0} · 🧋吸管 ${byPl.straw || 0} · 🍜關廟麵 ${byPl.noodles || 0} · 🍍果醋 ${byPl.vinegar || 0}`;
       smtpPill.textContent = cfg.smtp_ready
-        ? "✅ SMTP 郵件已就緒，可即時寄出開發信"
-        : "⚠️ 尚未設定 SMTP（請先至「⚙️ 郵件通知設定」填寫才能實際寄信）";
+        ? `✅ SMTP 就緒｜${plSummary}`
+        : `⚠️ 尚未設定 SMTP｜${plSummary}`;
     }
 
     const elEn = document.getElementById("ap-enabled");
     const elAe = document.getElementById("ap-auto-email");
     const elIv = document.getElementById("ap-interval");
     const elBt = document.getElementById("ap-batch");
+    const elPl = document.getElementById("ap-product-line");
     if (elEn) elEn.checked = !!cfg.enabled;
     if (elAe) elAe.checked = !!cfg.auto_email;
     if (elIv && cfg.interval_hours) elIv.value = String(cfg.interval_hours);
     if (elBt && cfg.batch_size) elBt.value = String(cfg.batch_size);
+    if (elPl && cfg.target_product_line) elPl.value = String(cfg.target_product_line);
 
     const tbody = document.getElementById("leads-tbody");
     if (tbody) {
       if (!cachedLeads.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:#64748b;">目前沒有符合條件的客群名單，請點「🚀 立即執行一輪巡航」自動獵獲！</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:#64748b;">目前沒有符合條件的客群名單，請點「🚀 立即執行一輪巡航」或「🌐 載入四大產品線名單」自動獵獲！</td></tr>`;
       } else {
-        tbody.innerHTML = cachedLeads.map((l) => `
+        tbody.innerHTML = cachedLeads.map((l) => {
+          const plInfo = PRODUCT_LINE_BADGES[l.product_line] || PRODUCT_LINE_BADGES.machine;
+          return `
           <tr data-lead-id="${l.id}">
             <td>
+              <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;background:${plInfo.bg};color:${plInfo.fg};margin-bottom:4px;">${plInfo.label}</span><br/>
               <strong>${escLead(l.company_name)}</strong>
               <div style="font-size:0.76rem;color:#64748b;">📍 ${escLead(l.region || "台灣")}</div>
               ${l.website ? `<a href="${escLead(l.website)}" target="_blank" rel="noopener" style="font-size:0.75rem;color:#15803d;">🌐 官網 ↗</a>` : ""}
@@ -610,7 +625,8 @@
               </div>
             </td>
           </tr>
-        `).join("");
+        `;
+        }).join("");
       }
     }
 
@@ -623,6 +639,7 @@
     }
   }
 
+  document.getElementById("lead-product-line-filter")?.addEventListener("change", loadLeads);
   document.getElementById("lead-status-filter")?.addEventListener("change", loadLeads);
   document.getElementById("lead-industry-filter")?.addEventListener("change", loadLeads);
   document.getElementById("lead-search")?.addEventListener("input", () => {
@@ -635,14 +652,15 @@
     const btn = e.currentTarget;
     const fb = document.getElementById("ap-feedback");
     btn.disabled = true;
-    btn.textContent = "🛰️ 巡航獵線中...";
+    btn.textContent = "🛰️ 四大產品線巡航中...";
     try {
       const res = await fetch("/api/admin/leads/autopilot/run", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          batch_size: Number(document.getElementById("ap-batch")?.value || 2),
+          batch_size: Number(document.getElementById("ap-batch")?.value || 4),
           auto_email: !!document.getElementById("ap-auto-email")?.checked,
+          product_line: document.getElementById("ap-product-line")?.value || "all",
         }),
       });
       const data = await res.json();
@@ -657,19 +675,21 @@
   document.getElementById("btn-leads-send-all")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget;
     const fb = document.getElementById("ap-feedback");
+    const activePl = document.getElementById("lead-product-line-filter")?.value || "all";
+    const plLabel = activePl === "all" ? "全部四大產品線" : (PRODUCT_LINE_BADGES[activePl]?.label || activePl);
     const pendingCount = Number(document.getElementById("ld-kpi-discovered")?.textContent || "0");
     const msg = pendingCount > 0
-      ? `確定要一次寄出全部 ${pendingCount} 筆「待聯繫」海外機械商的英文 1200W 機台合作開發信嗎？（將自動略過範例信箱）`
-      : "確定要檢查並一次寄出所有尚未寄信的海外機械商開發信嗎？";
+      ? `確定要一次寄出【${plLabel}】尚未寄信的待聯繫企業專屬開發信嗎？（成型機發英文提案、吸管／關廟麵／果醋發中文專屬提案）`
+      : `確定要檢查並一次寄出【${plLabel}】所有尚未寄信的開發信嗎？`;
     if (!window.confirm(msg)) return;
     btn.disabled = true;
     btn.textContent = "📨 批量寄送中，請稍候...";
-    if (fb) fb.textContent = "正在透過 SMTP 逐封寄出英文機台開發信...";
+    if (fb) fb.textContent = `正在透過 SMTP 逐封寄出【${plLabel}】專屬開發信...`;
     try {
       const res = await fetch("/api/admin/leads/send-all", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ include_contacted: false }),
+        body: JSON.stringify({ include_contacted: false, product_line: activePl }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -698,20 +718,20 @@
   document.getElementById("btn-leads-reset-machinery")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget;
     const fb = document.getElementById("ap-feedback");
-    if (!window.confirm("確定要清除舊的飲料名單，並一次載入 16 家海外吸管機械商（歐美、日本、印度、東南亞）嗎？")) return;
+    if (!window.confirm("確定要一次載入四大產品線精選名單（⚙️1200W 成型機＋🧋紙吸管＋🍜關廟麵＋🍍鮮果果醋，共 46 家，會保留既有聯絡紀錄不覆蓋）嗎？")) return;
     btn.disabled = true;
-    btn.textContent = "⚙️ 匯入中...";
+    btn.textContent = "🌐 匯入中...";
     try {
       const res = await fetch("/api/admin/leads/reset-machinery", { method: "POST" });
       const data = await res.json();
       if (fb) {
         fb.style.color = "#15803d";
-        fb.textContent = data.summary || "已載入海外機械商名單！";
+        fb.textContent = data.summary || "已載入四大產品線名單！";
       }
       loadLeads();
     } finally {
       btn.disabled = false;
-      btn.textContent = "⚙️ 載入海外機械商名單";
+      btn.textContent = "🌐 載入四大產品線名單";
     }
   });
 
@@ -724,11 +744,12 @@
         enabled: !!document.getElementById("ap-enabled")?.checked,
         auto_email: !!document.getElementById("ap-auto-email")?.checked,
         interval_hours: Number(document.getElementById("ap-interval")?.value || 4),
-        batch_size: Number(document.getElementById("ap-batch")?.value || 2),
+        batch_size: Number(document.getElementById("ap-batch")?.value || 4),
+        target_product_line: document.getElementById("ap-product-line")?.value || "all",
       }),
     });
     const data = await res.json();
-    if (fb) fb.textContent = data.ok ? "✅ 巡航設定已儲存！" : "✕ 儲存失敗";
+    if (fb) fb.textContent = data.ok ? "✅ 四大產品線巡航設定已儲存！" : "✕ 儲存失敗";
     loadLeads();
   });
 
@@ -748,6 +769,7 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         company_name: document.getElementById("new-lead-company").value,
+        product_line: document.getElementById("new-lead-product-line").value,
         industry_key: document.getElementById("new-lead-industry").value,
         contact_email: document.getElementById("new-lead-email").value,
         contact_phone: document.getElementById("new-lead-phone").value,
