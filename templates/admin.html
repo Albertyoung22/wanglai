@@ -116,7 +116,7 @@
               <button type="button" id="btn-autopilot-run" class="btn-emerald">🚀 立即執行一輪巡航</button>
               <button type="button" id="btn-leads-send-all" class="btn-emerald"
                 style="background:linear-gradient(135deg,#b45309,#d97706);">📨 一次寄出全部待發名單</button>
-              <button type="button" id="btn-leads-reset-machinery" class="btn-outline" title="保留既有紀錄並一次匯入四大產品線精選名單（46家）">🌐 載入四大產品線名單</button>
+              <button type="button" id="btn-leads-reset-machinery" class="btn-outline" title="保留既有紀錄並一次匯入四大產品線精選名單（100家：成型機25＋紙吸管25＋關廟麵25＋鮮果醋25）">🌐 載入 100 家四大產品線名單</button>
               <button type="button" id="btn-lead-add-toggle" class="btn-outline">➕ 手動新增目標企業</button>
               <a href="/api/admin/leads/export.csv" class="btn-outline">📥 匯出客群 CSV</a>
             </div>
@@ -155,7 +155,9 @@
               <select id="ap-batch" style="padding:3px 8px;border-radius:6px;border:1px solid #cbd5e1;">
                 <option value="2">2 家</option>
                 <option value="4" selected>4 家（每線各1家）</option>
-                <option value="8">8 家</option>
+                <option value="8">8 家（每線各2家）</option>
+                <option value="12">12 家（每線各3家）</option>
+                <option value="20">20 家（每線各5家）</option>
               </select>
             </label>
             <button type="button" id="btn-ap-save-cfg" class="btn-outline" style="padding:4px 12px;font-size:0.8rem;">💾
@@ -559,7 +561,7 @@
     </main>
   </div>
 
-  <script src="/static/js/admin.js?v=20261224c"></script>
+  <script src="/static/js/admin.js?v=20261224d"></script>
 </body>
 
 </html>

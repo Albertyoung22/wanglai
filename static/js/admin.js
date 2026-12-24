@@ -718,20 +718,20 @@
   document.getElementById("btn-leads-reset-machinery")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget;
     const fb = document.getElementById("ap-feedback");
-    if (!window.confirm("確定要一次載入四大產品線精選名單（⚙️1200W 成型機＋🧋紙吸管＋🍜關廟麵＋🍍鮮果果醋，共 46 家，會保留既有聯絡紀錄不覆蓋）嗎？")) return;
+    if (!window.confirm("確定要一次載入 100 家四大產品線精選名單（⚙️1200W 成型機 25 家＋🧋紙吸管 25 家＋🍜關廟麵 25 家＋🍍鮮果果醋 25 家，會保留既有聯絡紀錄不覆蓋）嗎？")) return;
     btn.disabled = true;
-    btn.textContent = "🌐 匯入中...";
+    btn.textContent = "🌐 匯入 100 家名單中...";
     try {
       const res = await fetch("/api/admin/leads/reset-machinery", { method: "POST" });
       const data = await res.json();
       if (fb) {
         fb.style.color = "#15803d";
-        fb.textContent = data.summary || "已載入四大產品線名單！";
+        fb.textContent = data.summary || "已載入 100 家四大產品線名單！";
       }
       loadLeads();
     } finally {
       btn.disabled = false;
-      btn.textContent = "🌐 載入四大產品線名單";
+      btn.textContent = "🌐 載入 100 家四大產品線名單";
     }
   });
 
