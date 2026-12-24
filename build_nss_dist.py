@@ -657,6 +657,7 @@ def write_admin_php():
         '`/api/admin/leads?status=${encodeURIComponent(status)}&industry=${encodeURIComponent(industry)}&q=${encodeURIComponent(q)}`',
         f'`{BASE_URL}/api/leads_api.php?action=list&status=${{encodeURIComponent(status)}}&industry=${{encodeURIComponent(industry)}}&q=${{encodeURIComponent(q)}}`'
     )
+    admin_js = admin_js.replace('"/api/admin/leads/send-all"', f'"{BASE_URL}/api/leads_api.php?action=send_all"')
     admin_js = admin_js.replace('"/api/admin/leads/autopilot/run"', f'"{BASE_URL}/api/leads_api.php?action=autopilot_run"')
     admin_js = admin_js.replace('"/api/admin/leads/autopilot/config"', f'"{BASE_URL}/api/leads_api.php?action=autopilot_config"')
     admin_js = admin_js.replace('"/api/admin/leads"', f'"{BASE_URL}/api/leads_api.php?action=add"')

@@ -62,7 +62,7 @@ function wl_get_ap_config() {
     $smtp_ready = !empty($s['smtp_enabled']) && !empty($s['smtp_host']) && !empty($s['smtp_username']) && !empty($s['smtp_password']);
     return array(
         'enabled'        => array_key_exists('autopilot_enabled', $s) ? (bool)$s['autopilot_enabled'] : true,
-        'auto_email'     => !empty($s['autopilot_auto_email']),
+        'auto_email'     => array_key_exists('autopilot_auto_email', $s) ? (bool)$s['autopilot_auto_email'] : true,
         'interval_hours' => max(1, min(24, intval($s['autopilot_interval_hours'] ?? 4))),
         'batch_size'     => max(1, min(10, intval($s['autopilot_batch_size'] ?? 2))),
         'smtp_ready'     => $smtp_ready,
@@ -270,6 +270,25 @@ function wl_run_autopilot_cycle($source = 'manual-admin', $batch_override = null
             }
         }
     }
+    // If pool already fully discovered and auto_email is on, auto-send up to $batch pending leads
+    if (count($discovered) === 0 && $do_email && !empty($cfg['smtp_ready'])) {
+        $sent_existing = 0;
+        for ($i = count($leads) - 1; $i >= 0; $i--) {
+            if ($sent_existing >= $batch) break;
+            if (($leads[$i]['status'] ?? '') !== 'discovered' || intval($leads[$i]['outreach_count'] ?? 0) > 0) continue;
+            $em = trim((string)($leads[$i]['contact_email'] ?? ''));
+            if ($em === '' || strpos($em, '@') === false || strpos($em, '.example') !== false || strpos($em, '-demo.') !== false) continue;
+            $mr = wl_send_nss_html_mail($em, $leads[$i]['email_subject'], $leads[$i]['email_body_html']);
+            if (!empty($mr['ok'])) {
+                $emailed++;
+                $sent_existing++;
+                $leads[$i]['status'] = 'contacted';
+                $leads[$i]['outreach_count'] = 1;
+                $leads[$i]['last_outreach_at'] = date('Y-m-d H:i:s');
+                $leads[$i]['updated_at'] = date('Y-m-d H:i:s');
+            }
+        }
+    }
     wl_save_json_list(WL_LEADS_FILE, $leads);
 
     if (count($discovered) > 0) {
@@ -277,6 +296,8 @@ function wl_run_autopilot_cycle($source = 'manual-admin', $batch_override = null
         foreach ($discovered as $d) $names[] = explode(' (', $d['company_name'])[0];
         $summary = '自動巡航完成：新獵獲 ' . count($discovered) . ' 家目標企業（' . implode('、', $names) . '）';
         if ($emailed > 0) $summary .= "，自動寄出 {$emailed} 封開發信";
+    } elseif ($emailed > 0) {
+        $summary = "自動巡航推展完成：已自動寄出 {$emailed} 封待發開發信";
     } else {
         $summary = '自動巡航檢查完成：內建 20 家精選目標企業皆已全數建檔（可手動新增更多企業）';
     }
@@ -443,6 +464,43 @@ if ($action === 'send_email') {
     wl_save_json_list(WL_LEADS_FILE, $leads);
     wl_append_ap_log('manual-email', 0, 1, "已寄出專屬開發信至 {$lead['company_name']} ({$to})");
     wl_json_response(array('ok' => true, 'sent_to' => $to, 'sent_at' => $now));
+}
+
+if ($action === 'send_all') {
+    $cfg = wl_get_ap_config();
+    if (empty($cfg['smtp_ready'])) {
+        wl_json_response(array('ok' => false, 'error' => '尚未啟用或未填寫完整 SMTP 郵件設定，請先至「⚙️ 郵件通知設定」完成設定。'), 400);
+    }
+    $include_contacted = !empty($in['include_contacted']);
+    $leads = wl_load_json_list(WL_LEADS_FILE);
+    $sent = 0; $failed = 0; $skipped = 0; $errors = array();
+    $now = date('Y-m-d H:i:s');
+    for ($i = count($leads) - 1; $i >= 0; $i--) {
+        $is_pending = (($leads[$i]['status'] ?? '') === 'discovered') || (intval($leads[$i]['outreach_count'] ?? 0) === 0);
+        if (!$include_contacted && !$is_pending) continue;
+        $em = trim((string)($leads[$i]['contact_email'] ?? ''));
+        if ($em === '' || strpos($em, '@') === false || strpos($em, '.example') !== false || strpos($em, '-demo.') !== false) {
+            $skipped++;
+            continue;
+        }
+        $res = wl_send_nss_html_mail($em, $leads[$i]['email_subject'], $leads[$i]['email_body_html']);
+        if (!empty($res['ok'])) {
+            $sent++;
+            if (($leads[$i]['status'] ?? '') === 'discovered') $leads[$i]['status'] = 'contacted';
+            $leads[$i]['outreach_count'] = intval($leads[$i]['outreach_count'] ?? 0) + 1;
+            $leads[$i]['last_outreach_at'] = $now;
+            $leads[$i]['updated_at'] = $now;
+        } else {
+            $failed++;
+            $errors[] = ($leads[$i]['company_name'] ?? '') . ': ' . ($res['error'] ?? '寄送失敗');
+        }
+    }
+    wl_save_json_list(WL_LEADS_FILE, $leads);
+    $summary = "批量一鍵寄信完成：成功寄出 {$sent} 封";
+    if ($skipped > 0) $summary .= "、略過範例/無效信箱 {$skipped} 筆";
+    if ($failed > 0) $summary .= "、失敗 {$failed} 封";
+    wl_append_ap_log('bulk-send-all', 0, $sent, $summary);
+    wl_json_response(array('ok' => true, 'sent_count' => $sent, 'failed_count' => $failed, 'skipped_count' => $skipped, 'summary' => $summary, 'errors' => array_slice($errors, 0, 10)));
 }
 
 if ($action === 'autopilot_run') {
