@@ -516,6 +516,8 @@
   // =========================================================================
   let cachedLeads = [];
   let activeModalLeadId = null;
+  let leadsCurrentPage = 1;
+  let leadsPageSize = 15;
 
   function escLead(s) {
     return String(s == null ? "" : s)
@@ -583,52 +585,7 @@
     if (elBt && cfg.batch_size) elBt.value = String(cfg.batch_size);
     if (elPl && cfg.target_product_line) elPl.value = String(cfg.target_product_line);
 
-    const tbody = document.getElementById("leads-tbody");
-    if (tbody) {
-      if (!cachedLeads.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:#64748b;">目前沒有符合條件的客群名單，請點「🚀 立即執行一輪巡航」或「🌐 載入四大產品線名單」自動獵獲！</td></tr>`;
-      } else {
-        tbody.innerHTML = cachedLeads.map((l) => {
-          const plInfo = PRODUCT_LINE_BADGES[l.product_line] || PRODUCT_LINE_BADGES.machine;
-          return `
-          <tr data-lead-id="${l.id}">
-            <td>
-              <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;background:${plInfo.bg};color:${plInfo.fg};margin-bottom:4px;">${plInfo.label}</span><br/>
-              <strong>${escLead(l.company_name)}</strong>
-              <div style="font-size:0.76rem;color:#64748b;">📍 ${escLead(l.region || "台灣")}</div>
-              ${l.website ? `<a href="${escLead(l.website)}" target="_blank" rel="noopener" style="font-size:0.75rem;color:#15803d;">🌐 官網 ↗</a>` : ""}
-            </td>
-            <td>
-              <div style="font-weight:700;color:#0f4c3a;font-size:0.82rem;">${escLead(l.industry_name)}</div>
-              <div style="font-size:0.76rem;color:#475569;margin-top:4px;">${escLead(l.recommended_product)}</div>
-            </td>
-            <td style="font-size:0.82rem;color:#334155;">${escLead(l.pain_point || "—")}</td>
-            <td style="font-size:0.8rem;">
-              <div>✉️ ${escLead(l.contact_email || "未填")}</div>
-              <div>📞 ${escLead(l.contact_phone || "—")}</div>
-              <div style="color:#15803d;font-weight:700;margin-top:4px;">已寄信 ${l.outreach_count || 0} 次${l.last_outreach_at ? `<br><span style="font-weight:400;color:#64748b;">${escLead(l.last_outreach_at)}</span>` : ""}</div>
-            </td>
-            <td>
-              <select class="lead-row-status" style="width:100%;margin-bottom:6px;">
-                <option value="discovered" ${l.status === "discovered" ? "selected" : ""}>🔍 新獵獲</option>
-                <option value="contacted" ${l.status === "contacted" ? "selected" : ""}>✉️ 已聯繫</option>
-                <option value="replied" ${l.status === "replied" ? "selected" : ""}>💬 已回覆</option>
-                <option value="won" ${l.status === "won" ? "selected" : ""}>🏆 已成交</option>
-              </select>
-              <input type="text" class="lead-row-notes" value="${escLead(l.notes || "")}" placeholder="內部備註..." style="width:100%;font-size:0.78rem;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;" />
-            </td>
-            <td>
-              <div style="display:flex;flex-direction:column;gap:5px;">
-                <button type="button" class="btn-outline btn-lead-preview" style="font-size:0.76rem;padding:4px 8px;">👁️ 開發信／寄信</button>
-                <button type="button" class="btn-emerald btn-lead-save" style="font-size:0.76rem;padding:4px 8px;">💾 儲存狀態</button>
-                <button type="button" class="btn-danger btn-lead-del" style="font-size:0.74rem;padding:3px 8px;">🗑️ 刪除</button>
-              </div>
-            </td>
-          </tr>
-        `;
-        }).join("");
-      }
-    }
+    renderLeadsPage();
 
     const logsEl = document.getElementById("autopilot-logs-list");
     const logs = data.logs || [];
@@ -639,12 +596,115 @@
     }
   }
 
-  document.getElementById("lead-product-line-filter")?.addEventListener("change", loadLeads);
-  document.getElementById("lead-status-filter")?.addEventListener("change", loadLeads);
-  document.getElementById("lead-industry-filter")?.addEventListener("change", loadLeads);
+  function renderLeadsPage() {
+    const tbody = document.getElementById("leads-tbody");
+    const infoEl = document.getElementById("leads-page-info");
+    const btnsEl = document.getElementById("leads-page-btns");
+    if (!tbody) return;
+
+    const total = cachedLeads.length;
+    const totalPages = Math.max(1, Math.ceil(total / leadsPageSize));
+    if (leadsCurrentPage > totalPages) leadsCurrentPage = totalPages;
+    if (leadsCurrentPage < 1) leadsCurrentPage = 1;
+
+    if (!total) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:#64748b;">目前沒有符合條件的客群名單，請點「🚀 立即執行一輪巡航」或「🌐 載入 100 家四大產品線名單」自動獵獲！</td></tr>`;
+      if (infoEl) infoEl.textContent = "共 0 筆名單";
+      if (btnsEl) btnsEl.innerHTML = "";
+      return;
+    }
+
+    const startIdx = (leadsCurrentPage - 1) * leadsPageSize;
+    const endIdx = Math.min(total, startIdx + leadsPageSize);
+    const pageRows = cachedLeads.slice(startIdx, endIdx);
+
+    tbody.innerHTML = pageRows.map((l) => {
+      const plInfo = PRODUCT_LINE_BADGES[l.product_line] || PRODUCT_LINE_BADGES.machine;
+      return `
+      <tr data-lead-id="${l.id}">
+        <td>
+          <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;background:${plInfo.bg};color:${plInfo.fg};margin-bottom:4px;">${plInfo.label}</span><br/>
+          <strong>${escLead(l.company_name)}</strong>
+          <div style="font-size:0.76rem;color:#64748b;">📍 ${escLead(l.region || "台灣")}</div>
+          ${l.website ? `<a href="${escLead(l.website)}" target="_blank" rel="noopener" style="font-size:0.75rem;color:#15803d;">🌐 官網 ↗</a>` : ""}
+        </td>
+        <td>
+          <div style="font-weight:700;color:#0f4c3a;font-size:0.82rem;">${escLead(l.industry_name)}</div>
+          <div style="font-size:0.76rem;color:#475569;margin-top:4px;">${escLead(l.recommended_product)}</div>
+        </td>
+        <td style="font-size:0.82rem;color:#334155;">${escLead(l.pain_point || "—")}</td>
+        <td style="font-size:0.8rem;">
+          <div>✉️ ${escLead(l.contact_email || "未填")}</div>
+          <div>📞 ${escLead(l.contact_phone || "—")}</div>
+          <div style="color:#15803d;font-weight:700;margin-top:4px;">已寄信 ${l.outreach_count || 0} 次${l.last_outreach_at ? `<br><span style="font-weight:400;color:#64748b;">${escLead(l.last_outreach_at)}</span>` : ""}</div>
+        </td>
+        <td>
+          <select class="lead-row-status" style="width:100%;margin-bottom:6px;">
+            <option value="discovered" ${l.status === "discovered" ? "selected" : ""}>🔍 新獵獲</option>
+            <option value="contacted" ${l.status === "contacted" ? "selected" : ""}>✉️ 已聯繫</option>
+            <option value="replied" ${l.status === "replied" ? "selected" : ""}>💬 已回覆</option>
+            <option value="won" ${l.status === "won" ? "selected" : ""}>🏆 已成交</option>
+          </select>
+          <input type="text" class="lead-row-notes" value="${escLead(l.notes || "")}" placeholder="內部備註..." style="width:100%;font-size:0.78rem;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;" />
+        </td>
+        <td>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <button type="button" class="btn-outline btn-lead-preview" style="font-size:0.76rem;padding:4px 8px;">👁️ 開發信／寄信</button>
+            <button type="button" class="btn-emerald btn-lead-save" style="font-size:0.76rem;padding:4px 8px;">💾 儲存狀態</button>
+            <button type="button" class="btn-danger btn-lead-del" style="font-size:0.74rem;padding:3px 8px;">🗑️ 刪除</button>
+          </div>
+        </td>
+      </tr>
+    `;
+    }).join("");
+
+    if (infoEl) {
+      infoEl.textContent = `顯示第 ${startIdx + 1}–${endIdx} 筆，共 ${total} 筆（第 ${leadsCurrentPage} / ${totalPages} 頁）`;
+    }
+
+    if (btnsEl) {
+      const mkBtn = (label, page, disabled = false, active = false) =>
+        `<button type="button" class="${active ? "btn-emerald" : "btn-outline"} btn-lead-page" data-page="${page}" ${disabled ? "disabled" : ""} style="padding:4px 10px;font-size:0.8rem;${disabled ? "opacity:0.45;cursor:not-allowed;" : ""}">${label}</button>`;
+      const parts = [];
+      parts.push(mkBtn("⏮️ 首頁", 1, leadsCurrentPage <= 1));
+      parts.push(mkBtn("◀ 上一頁", leadsCurrentPage - 1, leadsCurrentPage <= 1));
+
+      let pStart = Math.max(1, leadsCurrentPage - 2);
+      let pEnd = Math.min(totalPages, pStart + 4);
+      pStart = Math.max(1, pEnd - 4);
+      for (let p = pStart; p <= pEnd; p++) {
+        parts.push(mkBtn(String(p), p, false, p === leadsCurrentPage));
+      }
+
+      parts.push(mkBtn("下一頁 ▶", leadsCurrentPage + 1, leadsCurrentPage >= totalPages));
+      parts.push(mkBtn("末頁 ⏭️", totalPages, leadsCurrentPage >= totalPages));
+      btnsEl.innerHTML = parts.join("");
+    }
+  }
+
+  document.getElementById("leads-page-btns")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".btn-lead-page");
+    if (!btn || btn.disabled) return;
+    const p = Number(btn.dataset.page || 1);
+    if (p >= 1) {
+      leadsCurrentPage = p;
+      renderLeadsPage();
+      document.getElementById("leads-tbody")?.closest(".table-wrap")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+
+  document.getElementById("leads-page-size")?.addEventListener("change", (e) => {
+    leadsPageSize = Number(e.target.value || 15);
+    leadsCurrentPage = 1;
+    renderLeadsPage();
+  });
+
+  document.getElementById("lead-product-line-filter")?.addEventListener("change", () => { leadsCurrentPage = 1; loadLeads(); });
+  document.getElementById("lead-status-filter")?.addEventListener("change", () => { leadsCurrentPage = 1; loadLeads(); });
+  document.getElementById("lead-industry-filter")?.addEventListener("change", () => { leadsCurrentPage = 1; loadLeads(); });
   document.getElementById("lead-search")?.addEventListener("input", () => {
     clearTimeout(window.__wlLeadSearchTimer);
-    window.__wlLeadSearchTimer = setTimeout(loadLeads, 220);
+    window.__wlLeadSearchTimer = setTimeout(() => { leadsCurrentPage = 1; loadLeads(); }, 220);
   });
   document.getElementById("btn-leads-refresh")?.addEventListener("click", loadLeads);
 

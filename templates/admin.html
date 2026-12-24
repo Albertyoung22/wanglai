@@ -275,7 +275,7 @@
         </div>
 
         <!-- Leads Table -->
-        <div class="table-wrap" style="margin-bottom:1.2rem;">
+        <div class="table-wrap" style="margin-bottom:0.75rem;">
           <table class="crm-table">
             <thead>
               <tr>
@@ -293,6 +293,24 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- Leads Pagination Bar -->
+        <div id="leads-pagination"
+          style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;padding:0.7rem 1rem;background:#fff;border:1px solid #d9e7df;border-radius:12px;">
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;font-size:0.84rem;color:#475569;">
+            <span id="leads-page-info">顯示第 0 筆</span>
+            <label style="display:inline-flex;align-items:center;gap:4px;">
+              每頁：
+              <select id="leads-page-size" style="padding:3px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:0.82rem;">
+                <option value="10">10 筆</option>
+                <option value="15" selected>15 筆</option>
+                <option value="25">25 筆</option>
+                <option value="50">50 筆</option>
+              </select>
+            </label>
+          </div>
+          <div id="leads-page-btns" style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;"></div>
         </div>
 
         <!-- Patrol History Log -->
@@ -561,7 +579,7 @@
     </main>
   </div>
 
-  <script src="/static/js/admin.js?v=20261224d"></script>
+  <script src="/static/js/admin.js?v=20261224e"></script>
 </body>
 
 </html>
