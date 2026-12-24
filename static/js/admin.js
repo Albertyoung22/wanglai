@@ -636,7 +636,17 @@
         <td style="font-size:0.8rem;">
           <div>✉️ ${escLead(l.contact_email || "未填")}</div>
           <div>📞 ${escLead(l.contact_phone || "—")}</div>
-          <div style="color:#15803d;font-weight:700;margin-top:4px;">已寄信 ${l.outreach_count || 0} 次${l.last_outreach_at ? `<br><span style="font-weight:400;color:#64748b;">${escLead(l.last_outreach_at)}</span>` : ""}</div>
+          <div style="margin-top:5px;">
+            ${
+              (l.outreach_count || 0) > 0
+                ? `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#15803d;font-weight:800;font-size:0.74rem;">✅ 已寄出 ${l.outreach_count} 次</span>`
+                : l.last_outreach_error
+                ? `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-weight:800;font-size:0.74rem;">❌ 寄送失敗</span>`
+                : `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#b45309;font-weight:800;font-size:0.74rem;">⏳ 尚未寄出</span>`
+            }
+            ${l.last_outreach_at ? `<div style="font-size:0.73rem;color:#64748b;margin-top:2px;">🕒 ${escLead(l.last_outreach_at)}</div>` : ""}
+            ${l.last_outreach_error ? `<div style="font-size:0.73rem;color:#b91c1c;margin-top:2px;">原因：${escLead(l.last_outreach_error)}</div>` : ""}
+          </div>
         </td>
         <td>
           <select class="lead-row-status" style="width:100%;margin-bottom:6px;">
@@ -732,6 +742,62 @@
     }
   });
 
+  function showBulkSendReport(data) {
+    const modal = document.getElementById("bulk-send-report-modal");
+    const sumEl = document.getElementById("bulk-report-summary");
+    const bodyEl = document.getElementById("bulk-report-body");
+    if (!modal || !sumEl || !bodyEl) return;
+
+    sumEl.textContent = data.summary || `成功 ${data.sent_count || 0} 封 / 失敗 ${data.failed_count || 0} 封 / 略過 ${data.skipped_count || 0} 筆`;
+
+    const sent = data.sent_list || [];
+    const failed = data.failed_list || [];
+    const skipped = data.skipped_list || [];
+    const sections = [];
+
+    if (sent.length) {
+      sections.push(`
+        <div style="margin-bottom:14px;">
+          <h4 style="margin:0 0 6px;color:#15803d;">✅ 成功寄出（${sent.length} 家）</h4>
+          <div style="max-height:220px;overflow:auto;border:1px solid #dcfce7;border-radius:8px;padding:8px 10px;background:#f8fff9;">
+            ${sent.map((x, i) => `<div style="padding:3px 0;border-bottom:1px dashed #e2e8f0;">${i + 1}. <strong>${escLead(x.company_name)}</strong> <span style="color:#64748b;">(${escLead(x.contact_email)})</span> · <span style="color:#15803d;">${escLead(x.sent_at || "")}</span></div>`).join("")}
+          </div>
+        </div>
+      `);
+    }
+    if (failed.length) {
+      sections.push(`
+        <div style="margin-bottom:14px;">
+          <h4 style="margin:0 0 6px;color:#b91c1c;">❌ 寄送失敗（${failed.length} 家）</h4>
+          <div style="max-height:200px;overflow:auto;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;background:#fff5f5;">
+            ${failed.map((x, i) => `<div style="padding:3px 0;border-bottom:1px dashed #fecaca;">${i + 1}. <strong>${escLead(x.company_name)}</strong> (${escLead(x.contact_email)}) — <span style="color:#b91c1c;">${escLead(x.error || "寄送失敗")}</span></div>`).join("")}
+          </div>
+        </div>
+      `);
+    }
+    if (skipped.length) {
+      sections.push(`
+        <div style="margin-bottom:6px;">
+          <h4 style="margin:0 0 6px;color:#b45309;">⏭️ 略過未寄（${skipped.length} 家）</h4>
+          <div style="max-height:160px;overflow:auto;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;background:#fffbeb;">
+            ${skipped.map((x, i) => `<div style="padding:3px 0;border-bottom:1px dashed #fde68a;">${i + 1}. <strong>${escLead(x.company_name)}</strong> (${escLead(x.contact_email)}) — ${escLead(x.reason || "")}</div>`).join("")}
+          </div>
+        </div>
+      `);
+    }
+    if (!sections.length) {
+      sections.push(`<div style="color:#64748b;padding:12px 0;">本次沒有需要寄出的待發名單（所有目標企業皆已寄過信）。</div>`);
+    }
+
+    bodyEl.innerHTML = sections.join("");
+    modal.hidden = false;
+  }
+
+  document.getElementById("btn-close-bulk-report")?.addEventListener("click", () => {
+    const m = document.getElementById("bulk-send-report-modal");
+    if (m) m.hidden = true;
+  });
+
   document.getElementById("btn-leads-send-all")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget;
     const fb = document.getElementById("ap-feedback");
@@ -762,6 +828,7 @@
           fb.style.color = "#15803d";
           fb.textContent = data.summary || `已完成批量寄送（${data.sent_count || 0} 封）`;
         }
+        showBulkSendReport(data);
         loadLeads();
       }
     } catch (err) {

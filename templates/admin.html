@@ -246,6 +246,9 @@
           </select>
           <select id="lead-status-filter">
             <option value="all">全部跟進狀態</option>
+            <option value="unsent">⏳ 僅看尚未寄出</option>
+            <option value="sent">✅ 僅看已寄出</option>
+            <option value="failed">❌ 僅看寄送失敗</option>
             <option value="discovered">🔍 新獵獲待聯繫</option>
             <option value="contacted">✉️ 已寄信聯繫</option>
             <option value="replied">💬 客戶已回覆</option>
@@ -319,6 +322,23 @@
           <div id="autopilot-logs-list" style="font-size:0.84rem;color:#334155;line-height:1.7;">載入中...</div>
         </div>
       </section>
+
+      <!-- Bulk Send Results Report Modal -->
+      <div id="bulk-send-report-modal"
+        style="position:fixed;inset:0;background:rgba(15,23,42,0.58);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;"
+        hidden>
+        <div
+          style="background:#fff;border-radius:16px;max-width:780px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.28);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;font-size:1.12rem;">📨 批量寄信結果清單（誰有寄／誰失敗一目了然）</h3>
+            <button type="button" id="btn-close-bulk-report" class="btn-outline" style="padding:4px 10px;">✕ 關閉</button>
+          </div>
+          <div id="bulk-report-summary"
+            style="padding:10px 14px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-weight:700;color:#14532d;margin-bottom:14px;">
+          </div>
+          <div id="bulk-report-body" style="font-size:0.86rem;line-height:1.65;"></div>
+        </div>
+      </div>
 
       <!-- Lead Email Preview Modal -->
       <div id="lead-email-modal"
@@ -579,7 +599,7 @@
     </main>
   </div>
 
-  <script src="/static/js/admin.js?v=20261224e"></script>
+  <script src="/static/js/admin.js?v=20261224f"></script>
 </body>
 
 </html>

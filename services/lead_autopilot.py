@@ -1414,6 +1414,8 @@ class LeadAutopilotService:
             for row in conn.execute("SELECT id, industry_key FROM b2b_leads").fetchall():
                 pl = INDUSTRY_TO_PRODUCT_LINE.get(row["industry_key"], "machine")
                 conn.execute("UPDATE b2b_leads SET product_line = ? WHERE id = ?", (pl, row["id"]))
+        if "last_outreach_error" not in cols:
+            conn.execute("ALTER TABLE b2b_leads ADD COLUMN last_outreach_error TEXT NOT NULL DEFAULT ''")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_leads_pl ON b2b_leads(product_line)")
 
     def _init_db(self):
@@ -1636,6 +1638,9 @@ class LeadAutopilotService:
             "contacted": sum(1 for r in rows if r["status"] == "contacted"),
             "replied": sum(1 for r in rows if r["status"] == "replied"),
             "won": sum(1 for r in rows if r["status"] == "won"),
+            "sent_leads": sum(1 for r in rows if int(r.get("outreach_count") or 0) > 0),
+            "unsent_leads": sum(1 for r in rows if int(r.get("outreach_count") or 0) == 0),
+            "failed_leads": sum(1 for r in rows if str(r.get("last_outreach_error") or "").strip()),
             "total_emails_sent": sum(int(r.get("outreach_count") or 0) for r in rows),
             "pool_remaining": sum(1 for p in PROSPECT_POOL if (p["company_name"], p["product_line"]) not in existing_keys),
             "by_product_line": by_line,
@@ -1645,7 +1650,14 @@ class LeadAutopilotService:
         if product_line and product_line != "all":
             filtered = [r for r in filtered if r["product_line"] == product_line]
         if status and status != "all":
-            filtered = [r for r in filtered if r["status"] == status]
+            if status == "sent":
+                filtered = [r for r in filtered if int(r.get("outreach_count") or 0) > 0]
+            elif status == "unsent":
+                filtered = [r for r in filtered if int(r.get("outreach_count") or 0) == 0]
+            elif status == "failed":
+                filtered = [r for r in filtered if str(r.get("last_outreach_error") or "").strip()]
+            else:
+                filtered = [r for r in filtered if r["status"] == status]
         if industry and industry != "all":
             filtered = [r for r in filtered if r["industry_key"] == industry]
         q_l = q.strip().lower()
@@ -1724,10 +1736,21 @@ class LeadAutopilotService:
         subject = lead.get("email_subject") or generate_outreach_email(lead)["subject"]
         body_html = lead.get("email_body_html") or generate_outreach_email(lead)["body_html"]
         res = self._send_html_email(to_email, subject, body_html)
+        now_s = _tw_now_str()
         if not res.get("ok"):
+            err_msg = str(res.get("error") or "寄送失敗")[:240]
+            with self._lock:
+                conn = self._conn()
+                try:
+                    conn.execute(
+                        "UPDATE b2b_leads SET last_outreach_error = ?, updated_at = ? WHERE id = ?",
+                        (err_msg, now_s, lead_id),
+                    )
+                    conn.commit()
+                finally:
+                    conn.close()
             return res
 
-        now_s = _tw_now_str()
         pl_lbl = PRODUCT_LINE_LABELS.get(resolve_product_line(lead), "")
         new_status = "contacted" if lead.get("status") == "discovered" else lead.get("status")
         with self._lock:
@@ -1736,7 +1759,7 @@ class LeadAutopilotService:
                 conn.execute(
                     """
                     UPDATE b2b_leads
-                    SET status = ?, outreach_count = outreach_count + 1, last_outreach_at = ?, updated_at = ?
+                    SET status = ?, outreach_count = outreach_count + 1, last_outreach_at = ?, last_outreach_error = '', updated_at = ?
                     WHERE id = ?
                     """,
                     (new_status, now_s, now_s, lead_id),
@@ -1891,7 +1914,7 @@ class LeadAutopilotService:
                 if product_line and product_line != "all" and product_line in PRODUCT_LINE_LABELS:
                     where.append("product_line = ?")
                     params.append(product_line)
-                sql = "SELECT id, company_name, contact_email, status, outreach_count FROM b2b_leads"
+                sql = "SELECT id, company_name, product_line, contact_email, status, outreach_count FROM b2b_leads"
                 if where:
                     sql += " WHERE " + " AND ".join(where)
                 sql += " ORDER BY id ASC"
@@ -1903,19 +1926,42 @@ class LeadAutopilotService:
         failed_count = 0
         skipped_count = 0
         errors = []
+        sent_list = []
+        failed_list = []
+        skipped_list = []
 
         for r in rows:
             em = (r.get("contact_email") or "").strip()
+            pl_lbl = PRODUCT_LINE_LABELS.get(resolve_product_line(r), "")
             if not self._is_real_email(em):
                 skipped_count += 1
+                skipped_list.append({
+                    "company_name": r["company_name"],
+                    "contact_email": em or "(未填寫)",
+                    "product_line_label": pl_lbl,
+                    "reason": "無效或未填寫聯絡信箱",
+                })
                 continue
             res = self.send_outreach_to_lead(r["id"])
             if res.get("ok"):
                 sent_count += 1
+                sent_list.append({
+                    "company_name": r["company_name"],
+                    "contact_email": em,
+                    "product_line_label": pl_lbl,
+                    "sent_at": res.get("sent_at", ""),
+                })
                 time.sleep(0.4)
             else:
                 failed_count += 1
-                errors.append(f"{r['company_name']}: {res.get('error', '寄送失敗')}")
+                err_txt = str(res.get("error", "寄送失敗"))
+                errors.append(f"{r['company_name']}: {err_txt}")
+                failed_list.append({
+                    "company_name": r["company_name"],
+                    "contact_email": em,
+                    "product_line_label": pl_lbl,
+                    "error": err_txt,
+                })
 
         now_s = _tw_now_str()
         scope_lbl = PRODUCT_LINE_LABELS.get(product_line, "全部四大產品線") if product_line != "all" else "全部四大產品線"
@@ -1942,7 +1988,10 @@ class LeadAutopilotService:
             "failed_count": failed_count,
             "skipped_count": skipped_count,
             "summary": summary,
-            "errors": errors[:10],
+            "errors": errors[:15],
+            "sent_list": sent_list,
+            "failed_list": failed_list,
+            "skipped_list": skipped_list,
         }
 
     def seed_all_product_lines(self) -> Dict[str, Any]:
