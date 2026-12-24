@@ -657,14 +657,14 @@
   document.getElementById("btn-leads-send-all")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget;
     const fb = document.getElementById("ap-feedback");
-    const pendingCount = Number(document.getElementById("kpi-leads-discovered")?.textContent || "0");
+    const pendingCount = Number(document.getElementById("ld-kpi-discovered")?.textContent || "0");
     const msg = pendingCount > 0
-      ? `確定要一次寄出全部 ${pendingCount} 筆「待聯繫」目標企業的專屬 B2B 開發信嗎？（將自動略過範例信箱）`
-      : "確定要檢查並一次寄出所有尚未寄信的目標企業開發信嗎？（將自動略過範例信箱）";
+      ? `確定要一次寄出全部 ${pendingCount} 筆「待聯繫」海外機械商的英文 1200W 機台合作開發信嗎？（將自動略過範例信箱）`
+      : "確定要檢查並一次寄出所有尚未寄信的海外機械商開發信嗎？";
     if (!window.confirm(msg)) return;
     btn.disabled = true;
     btn.textContent = "📨 批量寄送中，請稍候...";
-    if (fb) fb.textContent = "正在透過 SMTP 逐封寄出開發信...";
+    if (fb) fb.textContent = "正在透過 SMTP 逐封寄出英文機台開發信...";
     try {
       const res = await fetch("/api/admin/leads/send-all", {
         method: "POST",
@@ -692,6 +692,26 @@
     } finally {
       btn.disabled = false;
       btn.textContent = "📨 一次寄出全部待發名單";
+    }
+  });
+
+  document.getElementById("btn-leads-reset-machinery")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    const fb = document.getElementById("ap-feedback");
+    if (!window.confirm("確定要清除舊的飲料名單，並一次載入 16 家海外吸管機械商（歐美、日本、印度、東南亞）嗎？")) return;
+    btn.disabled = true;
+    btn.textContent = "⚙️ 匯入中...";
+    try {
+      const res = await fetch("/api/admin/leads/reset-machinery", { method: "POST" });
+      const data = await res.json();
+      if (fb) {
+        fb.style.color = "#15803d";
+        fb.textContent = data.summary || "已載入海外機械商名單！";
+      }
+      loadLeads();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "⚙️ 載入海外機械商名單";
     }
   });
 

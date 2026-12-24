@@ -1249,6 +1249,17 @@ def api_admin_leads_send_all():
     return jsonify(res), (200 if res.get("ok") else 400)
 
 
+@app.route("/api/admin/leads/reset-machinery", methods=["POST"])
+def api_admin_leads_reset_machinery():
+    err = _require_admin()
+    if err:
+        return err
+    res = lead_autopilot.reset_to_machinery_pool()
+    if res.get("ok"):
+        backup_service.backup_async(reason="lead-reset-machinery-pool")
+    return jsonify(res), 200
+
+
 @app.route("/api/admin/leads/autopilot/run", methods=["POST"])
 def api_admin_leads_autopilot_run():
     err = _require_admin()
