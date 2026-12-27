@@ -748,20 +748,47 @@ def route_admin():
 
 
 # ---------------------------------------------------------------------------
-# Original Official Website Redirect (/old-site/ -> https://tw0909.com/)
-# Zero Render bandwidth: redirects visitors directly to the original live host
+# Archived Original Website Mirror (/old-site/ -> tw0909_mirror/)
+# Served directly so tw0909.com -> new site redirect never loops,
+# with strict bot/crawler 403 shield + 30-day cache to save Render bandwidth.
 # ---------------------------------------------------------------------------
+OLD_SITE_DIR = Path(__file__).resolve().parent / "tw0909_mirror"
+
+
 @app.route("/old-site")
+def route_old_site_redirect():
+    return redirect("/old-site/", code=301)
+
+
 @app.route("/old-site/")
 @app.route("/old-site/<path:subpath>")
 def route_old_site(subpath: str = ""):
-    clean = (subpath or "").lstrip("/")
-    if clean.endswith("/index.html"):
-        clean = clean[:-10]
-    elif clean == "index.html":
-        clean = ""
-    target_url = f"https://tw0909.com/{clean}" if clean else "https://tw0909.com/"
-    return redirect(target_url, code=302)
+    ua = (request.headers.get("User-Agent") or "").lower()
+    if any(b in ua for b in ("bot", "crawler", "spider", "scraper", "ahrefs", "semrush", "bytespider", "gptbot", "claudebot")):
+        return Response("Archived mirror is not indexed for bots.", status=403, mimetype="text/plain")
+    if not OLD_SITE_DIR.exists():
+        abort(404)
+    target = (OLD_SITE_DIR / subpath).resolve()
+    try:
+        target.relative_to(OLD_SITE_DIR.resolve())
+    except ValueError:
+        abort(403)
+    if target.is_dir():
+        if subpath and not subpath.endswith("/"):
+            return redirect(f"/old-site/{subpath}/", code=301)
+        index_file = target / "index.html"
+        if index_file.is_file():
+            rel = index_file.relative_to(OLD_SITE_DIR).as_posix()
+            resp = send_from_directory(OLD_SITE_DIR, rel)
+            resp.headers["Cache-Control"] = "public, max-age=86400"
+            return resp
+        abort(404)
+    if target.is_file():
+        rel = target.relative_to(OLD_SITE_DIR).as_posix()
+        resp = send_from_directory(OLD_SITE_DIR, rel)
+        resp.headers["Cache-Control"] = "public, max-age=2592000"
+        return resp
+    abort(404)
 
 
 # ---------------------------------------------------------------------------
