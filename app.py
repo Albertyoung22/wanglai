@@ -748,42 +748,20 @@ def route_admin():
 
 
 # ---------------------------------------------------------------------------
-# Archived Original Website Mirror (/old-site/ -> tw0909_mirror/)
+# Original Official Website Redirect (/old-site/ -> https://tw0909.com/)
+# Zero Render bandwidth: redirects visitors directly to the original live host
 # ---------------------------------------------------------------------------
-OLD_SITE_DIR = Path(__file__).resolve().parent / "tw0909_mirror"
-
-
 @app.route("/old-site")
-def route_old_site_redirect():
-    return redirect("/old-site/", code=301)
-
-
 @app.route("/old-site/")
 @app.route("/old-site/<path:subpath>")
 def route_old_site(subpath: str = ""):
-    # Block automated crawlers/scrapers from burning Render bandwidth on the 558MB archived mirror
-    ua = (request.headers.get("User-Agent") or "").lower()
-    if any(b in ua for b in ("bot", "crawler", "spider", "scraper", "ahrefs", "semrush", "bytespider", "gptbot", "claudebot")):
-        return Response("Archived mirror is not indexed for bots.", status=403, mimetype="text/plain")
-    if not OLD_SITE_DIR.exists():
-        abort(404)
-    target = (OLD_SITE_DIR / subpath).resolve()
-    try:
-        target.relative_to(OLD_SITE_DIR.resolve())
-    except ValueError:
-        abort(403)
-    if target.is_dir():
-        if subpath and not subpath.endswith("/"):
-            return redirect(f"/old-site/{subpath}/", code=301)
-        index_file = target / "index.html"
-        if index_file.is_file():
-            rel = index_file.relative_to(OLD_SITE_DIR).as_posix()
-            return send_from_directory(OLD_SITE_DIR, rel)
-        abort(404)
-    if target.is_file():
-        rel = target.relative_to(OLD_SITE_DIR).as_posix()
-        return send_from_directory(OLD_SITE_DIR, rel)
-    abort(404)
+    clean = (subpath or "").lstrip("/")
+    if clean.endswith("/index.html"):
+        clean = clean[:-10]
+    elif clean == "index.html":
+        clean = ""
+    target_url = f"https://tw0909.com/{clean}" if clean else "https://tw0909.com/"
+    return redirect(target_url, code=302)
 
 
 # ---------------------------------------------------------------------------
