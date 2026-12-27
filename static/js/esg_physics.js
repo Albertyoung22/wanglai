@@ -61,7 +61,7 @@
     const count = Math.max(5, Math.min(50, Math.round(4 + Math.sqrt(qty / 10000) * 4.4)));
     sim.targetCount = count;
 
-    // Weight factor by diameter (6mm: 0.72g, 8mm: 0.85g, 12mm: 1.25g plastic avoided)
+    // Weight factor by diameter (8mm: 0.85g, 13mm: 1.25g plastic avoided)
     const gramPerStraw = dia >= 12 ? 1.25 : dia <= 6 ? 0.72 : 0.85;
     const totalKg = (qty * gramPerStraw) / 1000;
     const kgPerBall = totalKg / count;

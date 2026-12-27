@@ -3,7 +3,7 @@
 Taiwan Wang Lai Biotech (台灣旺萊生技) - Autonomous B2B Lead Hunter & Outreach Autopilot
 四大核心產品線全自動化客群獵線與推展巡航引擎：
 1. ⚙️ 1200W 節能無膠紙吸管成型機（歐美、日本、印度、東南亞機械廠與整廠代理）
-2. 🧋 6mm / 8mm / 12mm 無膠專利防水紙吸管（連鎖手搖飲、咖啡、五星飯店、航空空廚）
+2. 🧋 8mm / 13mm 無膠專利防水紙吸管（連鎖手搖飲、咖啡、五星飯店、航空空廚）
 3. 🍜 關廟五道日曬養生蕎麥麵（有機超市、百貨伴手禮、素食餐飲、企業團購通路）
 4. 🍍 24 個月陶甕純釀六大鮮果果醋（健康通路、頂級超市、星級度假飯店、免稅伴手禮）
 """
@@ -28,7 +28,7 @@ TW_TZ = timezone(timedelta(hours=8))
 
 PRODUCT_LINE_LABELS = {
     "machine": "⚙️ 1200W 無膠紙吸管成型機",
-    "straw": "🧋 無膠防水紙吸管 (6/8/12mm)",
+    "straw": "🧋 無膠防水紙吸管 (8mm / 13mm)",
     "noodles": "🍜 關廟日曬養生麵",
     "vinegar": "🍍 24個月純釀鮮果果醋",
 }
@@ -366,7 +366,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@milksha.com",
         "contact_phone": "06-205-8886",
         "pain_point": "門市大量珍奶與鮮奶飲品，一般紙吸管泡不到 30 分鐘就軟化、戳不破封膜，且需兼顧 ESG 減塑形象。",
-        "recommended_product": "12mm 珍奶專用無膠防水紙吸管（8h+ 耐泡＋強化斜口穿刺＋雷射雕字 LOGO）",
+        "recommended_product": "13mm 珍奶專用無膠防水紙吸管（8h+ 耐泡＋強化斜口穿刺＋雷射雕字 LOGO）",
     },
     {
         "product_line": "straw",
@@ -377,7 +377,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@kebuke.com",
         "contact_phone": "04-2326-0800",
         "pain_point": "高質感連鎖茶飲品牌，重視杯身與吸管視覺一致性，需要 0% 化學白膠、無紙味且可客製雷射雕字的環保吸管。",
-        "recommended_product": "8mm / 12mm 無膠防水紙吸管（無油墨雷射客製品牌字樣）",
+        "recommended_product": "8mm / 13mm 無膠防水紙吸管（無油墨雷射客製品牌字樣）",
     },
     {
         "product_line": "straw",
@@ -388,7 +388,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@macutea.com.tw",
         "contact_phone": "0800-525-520",
         "pain_point": "果粒茶與芝芝系列飲品需大口徑粗吸管，傳統螺旋紙吸管遇冰沙與果汁易分層爛掉。",
-        "recommended_product": "12mm 無膠防水粗紙吸管（高挺度耐冰沙、8 小時不散開）",
+        "recommended_product": "13mm 無膠防水粗紙吸管（高挺度耐冰沙、8 小時不散開）",
     },
     {
         "product_line": "straw",
@@ -399,7 +399,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@dayungs.com.tw",
         "contact_phone": "04-836-6289",
         "pain_point": "主打鮮果永續理念，需 100% 無化學白膠、0% PFAS、通過 OK compost HOME 家庭堆肥認證的紙吸管。",
-        "recommended_product": "8mm / 12mm 100% 無膠可家庭堆肥防水紙吸管",
+        "recommended_product": "8mm / 13mm 100% 無膠可家庭堆肥防水紙吸管",
     },
     {
         "product_line": "straw",
@@ -410,7 +410,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@truedan.com.tw",
         "contact_phone": "02-2793-0835",
         "pain_point": "黑糖珍珠鮮奶為核心商品，美加日澳海外門市面臨嚴格限塑法規，需出口認證無膠珍奶吸管。",
-        "recommended_product": "12mm 外銷級無膠防水珍奶紙吸管（OK compost HOME / FLUSTIX / FDA）",
+        "recommended_product": "13mm 外銷級無膠防水珍奶紙吸管（OK compost HOME / FLUSTIX / FDA）",
     },
     {
         "product_line": "straw",
@@ -421,7 +421,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@tp-tea.com",
         "contact_phone": "04-2236-8585",
         "pain_point": "春水堂體系海內外門市對食品接觸包材安全標準極高，忌諱傳統膠水紙吸管異味干擾茶香。",
-        "recommended_product": "8mm / 12mm 零化學白膠防水紙吸管（無紙味、耐冷熱飲）",
+        "recommended_product": "8mm / 13mm 零化學白膠防水紙吸管（無紙味、耐冷熱飲）",
     },
     {
         "product_line": "straw",
@@ -431,8 +431,8 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "website": "https://www.chingshin.tw",
         "contact_email": "service@chingshin.tw",
         "contact_phone": "06-291-1188",
-        "pain_point": "台南在地最大連鎖手搖飲體系，重視南部原廠快速補貨與 12mm 強化斜口穿刺封膜順暢度。",
-        "recommended_product": "8mm / 12mm 台南佳里原廠直供無膠防水紙吸管",
+        "pain_point": "台南在地最大連鎖手搖飲體系，重視南部原廠快速補貨與 13mm 強化斜口穿刺封膜順暢度。",
+        "recommended_product": "8mm / 13mm 台南佳里原廠直供無膠防水紙吸管",
     },
     {
         "product_line": "straw",
@@ -443,7 +443,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@louisacoffee.co",
         "contact_phone": "02-2999-3306",
         "pain_point": "全台逾 500 家門市日耗巨量冷飲吸管，辦公客群常飲用 2–4 小時，需要耐泡不軟爛的環保紙吸管。",
-        "recommended_product": "6mm / 8mm 連鎖咖啡專用無膠防水紙吸管（耐泡 8 小時、大宗專案報價）",
+        "recommended_product": "8mm 連鎖咖啡專用無膠防水紙吸管（耐泡 8 小時、大宗專案報價）",
     },
     {
         "product_line": "straw",
@@ -454,7 +454,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@camacafe.com",
         "contact_phone": "02-2755-0069",
         "pain_point": "精品咖啡客群對香氣與口感極敏感，傳統紙吸管容易釋出紙漿味與膠水味。",
-        "recommended_product": "6mm / 8mm 零膠水無異味防水紙吸管（不干擾精品咖啡風味）",
+        "recommended_product": "8mm 零膠水無異味防水紙吸管（不干擾精品咖啡風味）",
     },
     {
         "product_line": "straw",
@@ -465,7 +465,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@85cafe.com",
         "contact_phone": "04-2358-5358",
         "pain_point": "台灣、美國與澳洲皆有龐大門市，需符合跨國無塑與 PFAS-Free 法規的穩定吸管供應商。",
-        "recommended_product": "6mm / 8mm / 12mm 國際認證無膠紙吸管（支援整櫃出口）",
+        "recommended_product": "8mm / 13mm 國際認證無膠紙吸管（支援整櫃出口）",
     },
     {
         "product_line": "straw",
@@ -476,7 +476,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "rsvn@regenttaipei.com",
         "contact_phone": "02-2523-8000",
         "pain_point": "五星級飯店酒吧與自助餐廳落實綠色旅宿，需要泡在調酒與鮮榨果汁中依然挺立的高質感紙吸管。",
-        "recommended_product": "6mm / 8mm 五星飯店專用無膠防水紙吸管（可雷射客製飯店 LOGO）",
+        "recommended_product": "8mm 五星飯店專用無膠防水紙吸管（可雷射客製飯店 LOGO）",
     },
     {
         "product_line": "straw",
@@ -487,7 +487,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@wowprime.com",
         "contact_phone": "0800-071-198",
         "pain_point": "上市餐飲集團落實 ESG 減塑指標，需具備八大國際檢驗報告且不影響顧客體驗的無膠紙吸管。",
-        "recommended_product": "8mm / 12mm 無膠防水紙吸管（附 ESG 減塑換算與食品級認證）",
+        "recommended_product": "8mm / 13mm 無膠防水紙吸管（附 ESG 減塑換算與食品級認證）",
     },
     {
         "product_line": "straw",
@@ -509,7 +509,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@cpcs.com.tw",
         "contact_phone": "03-354-1000",
         "pain_point": "國際航線機上餐飲須同時符合歐盟 SUPD 與台灣減塑規範，要求極高食安與單支獨立紙包衛生標準。",
-        "recommended_product": "6mm / 8mm 航空餐飲級無膠紙吸管（單支獨立紙包客製）",
+        "recommended_product": "8mm 航空餐飲級無膠紙吸管（單支獨立紙包客製）",
     },
     {
         "product_line": "straw",
@@ -520,7 +520,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@50lan.com",
         "contact_phone": "06-291-5050",
         "pain_point": "波霸奶茶與四季春珍波椰為國民飲品，需要一戳即破封膜、8 小時不軟爛的台南在地無膠粗紙吸管。",
-        "recommended_product": "12mm 珍奶專用無膠紙吸管（台南原廠直供・穩定大宗排單）",
+        "recommended_product": "13mm 珍奶專用無膠紙吸管（台南原廠直供・穩定大宗排單）",
     },
     {
         "product_line": "straw",
@@ -531,7 +531,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@coco-tea.com",
         "contact_phone": "02-2898-6262",
         "pain_point": "全球跨國手搖飲門市面臨各國限塑法規，需同時滿足歐美日家庭堆肥認證與 8 小時耐泡體驗。",
-        "recommended_product": "8mm / 12mm 外銷認證無膠防水紙吸管（支援整櫃海運出口）",
+        "recommended_product": "8mm / 13mm 外銷認證無膠防水紙吸管（支援整櫃海運出口）",
     },
     {
         "product_line": "straw",
@@ -542,7 +542,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@wootea.com",
         "contact_phone": "02-2775-1580",
         "pain_point": "杏仁凍、綠茶凍等配料飲品需要高挺度大口徑吸管，忌諱傳統紙吸管泡久變軟吸不起凍料。",
-        "recommended_product": "12mm 強化斜口無膠紙吸管（耐泡 8h+・配料順暢不卡管）",
+        "recommended_product": "13mm 強化斜口無膠紙吸管（耐泡 8h+・配料順暢不卡管）",
     },
     {
         "product_line": "straw",
@@ -553,7 +553,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@dejeng.com",
         "contact_phone": "04-2301-9520",
         "pain_point": "主打焙烏龍茶香與極簡美學，傳統含膠紙吸管易釋出紙味破壞茶韻，需要零異味且可雷射雕字吸管。",
-        "recommended_product": "8mm / 12mm 0% 白膠無紙味紙吸管（品牌雷射雕刻）",
+        "recommended_product": "8mm / 13mm 0% 白膠無紙味紙吸管（品牌雷射雕刻）",
     },
     {
         "product_line": "straw",
@@ -564,7 +564,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@guji-group.com",
         "contact_phone": "02-2506-6620",
         "pain_point": "紅柚翡翠等鮮果茶飲酸度較高，一般上膠紙吸管遇果酸更容易軟化散開。",
-        "recommended_product": "8mm / 12mm 耐酸耐泡無膠防水紙吸管（0% 膠水・不散開）",
+        "recommended_product": "8mm / 13mm 耐酸耐泡無膠防水紙吸管（0% 膠水・不散開）",
     },
     {
         "product_line": "straw",
@@ -575,7 +575,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@hechaloutea.com.tw",
         "contact_phone": "02-2776-1101",
         "pain_point": "復古質感紅茶與粉粿飲品需高強度粗吸管，同時提升品牌無塑 ESG 價值。",
-        "recommended_product": "12mm 強化斜口無膠防水紙吸管（粉粿／珍珠暢吸不軟塌）",
+        "recommended_product": "13mm 強化斜口無膠防水紙吸管（粉粿／珍珠暢吸不軟塌）",
     },
     {
         "product_line": "straw",
@@ -586,7 +586,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@chunshuitang.com.tw",
         "contact_phone": "04-2229-7991",
         "pain_point": "珍珠奶茶發源品牌，內用與外帶皆極度重視食安無膠與飲用體驗，日本分店亦須符合高規格環保標準。",
-        "recommended_product": "12mm 職人級無膠防水珍奶紙吸管（台日門市專案供應）",
+        "recommended_product": "13mm 職人級無膠防水珍奶紙吸管（台日門市專案供應）",
     },
     {
         "product_line": "straw",
@@ -597,7 +597,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@starbucks.com.tw",
         "contact_phone": "0800-000-482",
         "pain_point": "星冰樂與冷萃咖啡吸管需求量龐大，顧客普遍反映一般紙吸管泡不久就軟化影響體驗。",
-        "recommended_product": "6mm / 8mm / 12mm 耐泡 8 小時無膠防水紙吸管（OK compost HOME 認證）",
+        "recommended_product": "8mm / 13mm 耐泡 8 小時無膠防水紙吸管（OK compost HOME 認證）",
     },
     {
         "product_line": "straw",
@@ -608,7 +608,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@dante.com.tw",
         "contact_phone": "02-2658-9288",
         "pain_point": "連鎖早午餐與咖啡門市需要成本合理、久泡不糊口且無化學白膠殘留的環保冷飲吸管。",
-        "recommended_product": "6mm / 8mm 無膠專利防水紙吸管（連鎖餐飲合約價）",
+        "recommended_product": "8mm 無膠專利防水紙吸管（連鎖餐飲合約價）",
     },
     {
         "product_line": "straw",
@@ -619,7 +619,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "service@ttfb.com",
         "contact_phone": "02-8227-1228",
         "pain_point": "泰式奶茶、摩摩喳喳與冰沙飲品豐富，上市集團重視 ESG 減塑採購與無塑認證文件。",
-        "recommended_product": "8mm / 12mm 無膠防水紙吸管（附八大國際認證＋ESG 報表數據）",
+        "recommended_product": "8mm / 13mm 無膠防水紙吸管（附八大國際認證＋ESG 報表數據）",
     },
     {
         "product_line": "straw",
@@ -630,7 +630,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "contact_email": "taipei.grand@hyatt.com",
         "contact_phone": "02-2720-1234",
         "pain_point": "國際五星凱悅體系全面禁用一次性塑膠吸管，宴會廳與酒吧需要 8 小時挺立不軟的頂級環保紙吸管。",
-        "recommended_product": "6mm / 8mm 五星飯店專用無膠紙吸管（0% PFAS・可家庭堆肥）",
+        "recommended_product": "8mm 五星飯店專用無膠紙吸管（0% PFAS・可家庭堆肥）",
     },
     # ==================== 3. 🍜 關廟日曬養生麵 (25) ====================
     {
@@ -1224,7 +1224,7 @@ def generate_outreach_email(lead: Dict[str, Any]) -> Dict[str, str]:
     <p><strong>Why Machinery Buyers &amp; Distributors Switch to Our 1200W Line:</strong></p>
     <ul style="padding-left:20px;margin:10px 0 18px;">
       <li><strong>Only 1,200W Rated Power (-75% Energy Savings):</strong> Eliminates 5,000W+ spiral winders and energy-hungry drying tunnels completely.</li>
-      <li><strong>0% Glue &amp; Single-Sheet Forming:</strong> Forms rigid 6mm / 8mm / 12mm straws from 1 continuous paper strip via thermo-pressing + water-cooling — zero glue tanks, zero cleanup downtime.</li>
+      <li><strong>0% Glue &amp; Single-Sheet Forming:</strong> Forms rigid 8mm / 13mm straws from 1 continuous paper strip via thermo-pressing + water-cooling — zero glue tanks, zero cleanup downtime.</li>
       <li><strong>70% Smaller Footprint (700 × 150 cm):</strong> Built with 100% food-grade stainless steel and touchscreen HMI, ready for EU/US/Japan food-contact standards.</li>
       <li><strong>Output Quality That Sells Itself:</strong> Straws produced on this machine stay rigid for 8+ hours (0% PFAS, OK compost HOME &amp; FLUSTIX compliant).</li>
     </ul>
@@ -1245,7 +1245,7 @@ def generate_outreach_email(lead: Dict[str, Any]) -> Dict[str, str]:
 
     if pl == "straw":
         pain = lead.get("pain_point") or "一般螺旋紙吸管泡不到 30 分鐘就軟化、滿口紙漿味，且不易戳破飲料封膜。"
-        rec = lead.get("recommended_product") or "6mm / 8mm / 12mm 無膠專利防水紙吸管（耐泡 8 小時以上）"
+        rec = lead.get("recommended_product") or "8mm / 13mm 無膠專利防水紙吸管（耐泡 8 小時以上）"
         subject = f"【耐泡 8 小時不軟爛】台灣專利 0% 膠水防水紙吸管免費實測樣品提案 — 致 {comp}"
         body_html = f"""
 <div style="font-family:'Microsoft JhengHei','Segoe UI',Arial,sans-serif;max-width:650px;margin:0 auto;color:#1e293b;line-height:1.75;border:1px solid #dbe7e0;border-radius:14px;overflow:hidden;">
@@ -1263,7 +1263,7 @@ def generate_outreach_email(lead: Dict[str, Any]) -> Dict[str, str]:
     <ul style="padding-left:20px;margin:10px 0 18px;">
       <li><strong>實測耐泡 8 小時以上：</strong>從早喝到晚依然挺立不散開，徹底消除門市客訴。</li>
       <li><strong>0% 化學白膠・0% 塑膠淋膜・0% PFAS：</strong>單張食品級原紙一體成型，無紙味不干擾茶香與咖啡香。</li>
-      <li><strong>全規格＋強化斜口：</strong>6mm（咖啡果汁）、8mm（手搖茶飲）、12mm（珍奶一戳即破封膜），支援雷射雕刻品牌 LOGO。</li>
+      <li><strong>全規格＋強化斜口：</strong>8mm（咖啡／果汁／手搖茶飲）、13mm（珍奶／配料一戳即破封膜），支援雷射雕刻品牌 LOGO。</li>
       <li><strong>八大國際環保認證：</strong>通過歐盟 OK compost HOME 家庭堆肥、FLUSTIX、美國 FDA、ISO22000 等認證。</li>
     </ul>
     <p>我們誠摯邀請您<strong>免費申請實體樣品包</strong>進行 8 小時耐泡與封膜穿刺實測！歡迎直接回覆本信，或加入官方 LINE 由專人即時服務：</p>
@@ -1559,7 +1559,7 @@ class LeadAutopilotService:
 
         default_rec_map = {
             "machine": "Bossway 1200W Glue-Free Paper Straw Forming Machine",
-            "straw": "6mm / 8mm / 12mm 無膠專利防水紙吸管（耐泡 8 小時）",
+            "straw": "8mm / 13mm 無膠專利防水紙吸管（耐泡 8 小時）",
             "noodles": "旺萊 3Q 關廟五道日曬養生麵（蕎麥／紅藜／黑芝麻）",
             "vinegar": "旺萊 24 個月陶甕純釀六大鮮果果醋",
         }
