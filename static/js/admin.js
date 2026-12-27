@@ -87,7 +87,12 @@
             </select>
             <textarea class="row-notes" rows="2" placeholder="撰寫業務追蹤備註..." style="margin-top:6px;">${r.admin_notes || ""}</textarea>
           </td>
-          <td><button type="button" class="btn-emerald btn-save-row">儲存</button></td>
+          <td>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <button type="button" class="btn-emerald btn-save-row">儲存</button>
+              <button type="button" class="btn-danger btn-del-rfq" style="font-size:0.78rem;padding:4px 8px;">🗑️ 刪除</button>
+            </div>
+          </td>
         </tr>`;
       })
       .join("");
@@ -106,6 +111,24 @@
         });
         btn.textContent = res.ok ? "✓ 已儲存" : "失敗";
         setTimeout(() => (btn.textContent = "儲存"), 1600);
+      });
+    });
+
+    tbody.querySelectorAll(".btn-del-rfq").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const tr = btn.closest("tr");
+        const id = tr.dataset.rfqId;
+        if (!window.confirm(`確定要永久刪除詢價單 ${id} 嗎？（例如垃圾機器人詢價）`)) return;
+        btn.disabled = true;
+        btn.textContent = "刪除中...";
+        const res = await fetch(`/api/admin/rfqs/${id}`, { method: "DELETE" });
+        if (res.ok) {
+          loadRfqs();
+        } else {
+          btn.disabled = false;
+          btn.textContent = "🗑️ 刪除";
+          alert("刪除失敗，請稍後再試。");
+        }
       });
     });
   }

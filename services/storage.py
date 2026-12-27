@@ -265,6 +265,24 @@ class StorageService:
 
         return self.get_rfq(rfq_id)
 
+    def delete_rfq(self, rfq_id: str) -> bool:
+        with _lock:
+            if self.use_pg:
+                conn = self._connect_pg()
+                cur = conn.cursor()
+                cur.execute("DELETE FROM rfq_inquiries WHERE id=%s", (rfq_id,))
+                deleted = cur.rowcount > 0
+                conn.commit()
+                cur.close()
+                conn.close()
+                return deleted
+            conn = self._connect_sqlite()
+            cur = conn.execute("DELETE FROM rfq_inquiries WHERE id=?", (rfq_id,))
+            deleted = cur.rowcount > 0
+            conn.commit()
+            conn.close()
+            return deleted
+
     def count_rfqs(self) -> int:
         with _lock:
             if self.use_pg:

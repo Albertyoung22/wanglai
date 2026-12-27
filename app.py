@@ -871,6 +871,52 @@ def _allowed_file(filename: str) -> bool:
     return "." in filename and filename.rsplit(".", 1)[1].lower() in Config.ALLOWED_EXTENSIONS
 
 
+_RFQ_RATE_BUCKETS: Dict[str, list] = {}
+
+
+def _looks_like_gibberish(text: str) -> bool:
+    """Detect bot-generated random ASCII mixed-case tokens like 'qOSBbfSwgkzjPVssIXhaSj'."""
+    s = (text or "").strip()
+    if not s or " " in s or len(s) < 12:
+        return False
+    if not all(("a" <= c <= "z") or ("A" <= c <= "Z") for c in s):
+        return False
+    # Count case transitions (e.g. q->O->S->B->b->f->S->w...)
+    transitions = sum(1 for i in range(1, len(s)) if s[i].isupper() != s[i - 1].isupper())
+    vowels = sum(1 for c in s.lower() if c in "aeiou")
+    vowel_ratio = vowels / max(1, len(s))
+    return transitions >= 5 or vowel_ratio < 0.16
+
+
+def _is_spam_rfq(company: str, contact_name: str, email: str, message: str, honeypot: str) -> str:
+    if (honeypot or "").strip():
+        return "honeypot_triggered"
+    em = (email or "").strip().lower()
+    if "@" in em:
+        local, dom = em.split("@", 1)
+        if dom in ("gmail.com", "googlemail.com") and local.count(".") >= 4:
+            return "dot_stuffed_gmail_spam"
+    if _looks_like_gibberish(contact_name):
+        return "gibberish_contact_name"
+    if _looks_like_gibberish(message):
+        return "gibberish_message"
+    if _looks_like_gibberish(company.replace(" LLC", "").replace(" Inc", "").strip()):
+        return "gibberish_company"
+    return ""
+
+
+def _check_rfq_rate_limit(ip: str, limit: int = 5, window_sec: int = 600) -> bool:
+    now = time.time()
+    key = ip or "unknown"
+    hits = [t for t in _RFQ_RATE_BUCKETS.get(key, []) if now - t < window_sec]
+    if len(hits) >= limit:
+        _RFQ_RATE_BUCKETS[key] = hits
+        return False
+    hits.append(now)
+    _RFQ_RATE_BUCKETS[key] = hits
+    return True
+
+
 @app.route("/api/rfq", methods=["POST"])
 def api_submit_rfq():
     # Supports multipart/form-data (with optional attachment) or JSON
@@ -883,6 +929,7 @@ def api_submit_rfq():
         country = (form.get("country") or "").strip()
         message = (form.get("message") or "").strip()
         lang = (form.get("lang") or "zh-TW").strip()
+        honeypot = (form.get("website_url") or "").strip()
         try:
             items = json.loads(form.get("items") or "[]")
         except Exception:
@@ -910,6 +957,7 @@ def api_submit_rfq():
         country = (data.get("country") or "").strip()
         message = (data.get("message") or "").strip()
         lang = (data.get("lang") or "zh-TW").strip()
+        honeypot = (data.get("website_url") or "").strip()
         items = data.get("items") or []
         attachment_name = ""
         attachment_stored = ""
@@ -917,6 +965,23 @@ def api_submit_rfq():
 
     if not company or not contact_name or not email or not phone:
         return jsonify({"ok": False, "error": "Please fill in all required fields."}), 400
+
+    # Anti-spam & rate-limit shield
+    client_ip = (
+        request.headers.get("CF-Connecting-IP")
+        or (request.headers.get("X-Forwarded-For", "").split(",")[0].strip())
+        or (request.remote_addr or "")
+    )
+    spam_reason = _is_spam_rfq(company, contact_name, email, message, honeypot)
+    if spam_reason:
+        if saved_path and saved_path.exists():
+            try:
+                saved_path.unlink(missing_ok=True)
+            except Exception:
+                pass
+        return jsonify({"ok": False, "error": "Submission blocked by anti-spam filter."}), 400
+    if not _check_rfq_rate_limit(client_ip):
+        return jsonify({"ok": False, "error": "Too many requests. Please try again later."}), 429
 
     record = storage.create_rfq({
         "lang": lang if lang in SUPPORTED_LANGS else DEFAULT_LANG,
@@ -979,11 +1044,17 @@ def api_admin_list_rfqs():
     return jsonify({"ok": True, "items": rows, "total": len(rows)})
 
 
-@app.route("/api/admin/rfqs/<rfq_id>", methods=["PATCH"])
+@app.route("/api/admin/rfqs/<rfq_id>", methods=["PATCH", "DELETE"])
 def api_admin_update_rfq(rfq_id: str):
     err = _require_admin()
     if err:
         return err
+    if request.method == "DELETE":
+        ok = storage.delete_rfq(rfq_id)
+        if not ok:
+            return jsonify({"ok": False, "error": "RFQ not found"}), 404
+        backup_service.backup_async(reason=f"delete-rfq-{rfq_id}")
+        return jsonify({"ok": True})
     data = request.get_json(silent=True) or {}
     updated = storage.update_rfq(rfq_id, data.get("status"), data.get("admin_notes"))
     if not updated:
