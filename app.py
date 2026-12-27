@@ -761,6 +761,10 @@ def route_old_site_redirect():
 @app.route("/old-site/")
 @app.route("/old-site/<path:subpath>")
 def route_old_site(subpath: str = ""):
+    # Block automated crawlers/scrapers from burning Render bandwidth on the 558MB archived mirror
+    ua = (request.headers.get("User-Agent") or "").lower()
+    if any(b in ua for b in ("bot", "crawler", "spider", "scraper", "ahrefs", "semrush", "bytespider", "gptbot", "claudebot")):
+        return Response("Archived mirror is not indexed for bots.", status=403, mimetype="text/plain")
     if not OLD_SITE_DIR.exists():
         abort(404)
     target = (OLD_SITE_DIR / subpath).resolve()
@@ -788,7 +792,15 @@ def route_old_site(subpath: str = ""):
 @app.route("/robots.txt")
 def robots_txt():
     site_base = (request.url_root or Config.SITE_URL).rstrip("/")
-    body = f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: {site_base}/sitemap.xml\n"
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /admin\n"
+        "Disallow: /api/\n"
+        "Disallow: /old-site/\n"
+        "Disallow: /old-site\n"
+        f"Sitemap: {site_base}/sitemap.xml\n"
+    )
     return Response(body, mimetype="text/plain; charset=utf-8")
 
 
