@@ -691,7 +691,7 @@
     if (f.includes("Taiwan-invention-patent")) return "台灣發明專利證書（TW Invention Patent）";
     if (f.includes("Utility-model-patent")) return "一體成型無膠紙吸管・新型專利證書";
     if (f.includes("PEFC")) return "PEFC 永續森林管理驗證報告";
-    if (f.includes("PFAS")) return "SGS 無 PFAS 氟化物安全檢驗報告";
+    if (f.includes("PFAS")) return "無 PFAS 氟化物安全檢驗報告";
     if (f.includes("FDA")) return "美國 FDA 食品接觸安全認證報告";
     if (f.includes("BIO")) return "歐盟 BIO 生物分解與堆肥檢驗報告";
     if (f.includes("_37_") || f.includes("_39_") || f.includes("_40_")) return "國際第三方食品安全與無毒檢驗報告";

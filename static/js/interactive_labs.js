@@ -302,7 +302,7 @@
       { icon: "♻️", label: "FLUSTIX", bg: "#d1fae5", bgDeep: "#6ee7b7", border: "#047857", info: "FLUSTIX 歐洲減塑無塑認證：經權威驗證不含塑膠淋膜與塑化劑。" },
       { icon: "🇺🇸", label: "FDA", bg: "#dbeafe", bgDeep: "#93c5fd", border: "#1d4ed8", info: "美國 FDA 食品接觸安全認證：符合國際最高等級食品級接觸材料規範。" },
       { icon: "🌲", label: "PEFC", bg: "#ecfccb", bgDeep: "#bef264", border: "#4d7c0f", info: "PEFC 國際永續森林原紙認證：原紙來自永續管理林業，兼顧地球生態。" },
-      { icon: "🧪", label: "PFAS 0%", bg: "#fef9c3", bgDeep: "#fde047", border: "#b45309", info: "SGS PFAS-Free 無毒檢測：未檢出含氟化合物 PFAS、螢光劑與重金屬。" },
+      { icon: "🧪", label: "PFAS 0%", bg: "#fef9c3", bgDeep: "#fde047", border: "#b45309", info: "PFAS-Free 無毒檢測：未檢出含氟化合物 PFAS、螢光劑與重金屬。" },
       { icon: "🛡️", label: "ISO22000", bg: "#e0e7ff", bgDeep: "#a5b4fc", border: "#4338ca", info: "ISO 22000 國際食品安全管理系統認證工廠生產。" },
       { icon: "✅", label: "HACCP", bg: "#f0fdf4", bgDeep: "#bbf7d0", border: "#16a34a", info: "HACCP 危害分析重要管制點驗證，全程把關食安衛生。" },
       { icon: "☪️", label: "HALAL", bg: "#fef3c7", bgDeep: "#fcd34d", border: "#d97706", info: "印尼 MUI 清真認證（Halal）：助品牌無障礙進軍東南亞與穆斯林市場。" },

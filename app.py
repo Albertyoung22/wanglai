@@ -273,11 +273,11 @@ SPA_PAGES: Dict[str, Dict[str, Dict[str, str]]] = {
             "vi": "8 Chứng Nhận Quốc Tế (OK compost HOME, FLUSTIX, FDA, Halal, ISO22000) | Wang Lai Biotech",
         },
         "desc": {
-            "zh-TW": "完整公開歐盟家庭堆肥、FLUSTIX 減塑認證、美國 FDA、PEFC 森林、SGS 無 PFAS、ISO22000、HACCP 與印尼 MUI 清真認證。",
-            "en": "Verified by EU TÜV OK compost HOME, FLUSTIX Plastic Reduction, US FDA, PEFC, SGS PFAS-Free, ISO22000, HACCP, and Indonesia MUI Halal.",
-            "ja": "EU家庭用コンポスト、FLUSTIX、米国FDA、PEFC、SGS、ISO22000、HACCP、MUIハラール認証の詳細。",
-            "ko": "EU 가정용 퇴비화, FLUSTIX 플라스틱 저감 인증, 미국 FDA, PEFC, SGS, ISO22000, HACCP, 인도네시아 MUI 할랄 인증 안내.",
-            "vi": "Chứng nhận EU TÜV OK compost HOME, FLUSTIX, FDA Hoa Kỳ, PEFC, SGS không PFAS, ISO22000, HACCP và MUI Halal.",
+            "zh-TW": "完整公開歐盟家庭堆肥、FLUSTIX 減塑認證、美國 FDA、PEFC 森林、無 PFAS 檢測、ISO22000、HACCP 與印尼 MUI 清真認證。",
+            "en": "Verified by EU TÜV OK compost HOME, FLUSTIX Plastic Reduction, US FDA, PEFC, PFAS-Free Lab Test, ISO22000, HACCP, and Indonesia MUI Halal.",
+            "ja": "EU家庭用コンポスト、FLUSTIX、米国FDA、PEFC、PFASフリー試験、ISO22000、HACCP、MUIハラール認証の詳細。",
+            "ko": "EU 가정용 퇴비화, FLUSTIX 플라스틱 저감 인증, 미국 FDA, PEFC, 무PFAS 시험, ISO22000, HACCP, 인도네시아 MUI 할랄 인증 안내.",
+            "vi": "Chứng nhận EU TÜV OK compost HOME, FLUSTIX, FDA Hoa Kỳ, PEFC, kiểm định không PFAS, ISO22000, HACCP và MUI Halal.",
         },
     },
     "/gallery": {

@@ -844,23 +844,23 @@ CERTIFICATIONS = [
         }
     },
     {
-        "code": "SGS",
+        "code": "PFAS-FREE",
         "issuer": "Lab Safety & PFAS-Free Test",
         "icon": "🔬",
         "color": "#b45309",
         "title": {
-            "zh-TW": "SGS 食品安全與無 PFAS 檢測",
-            "en": "SGS Food Safety & PFAS-Free Tested",
-            "ja": "SGS 食品安全・PFASフリー試験合格",
-            "ko": "SGS 식품안전 및 무PFAS 시험 통과",
-            "vi": "Kiểm định an toàn thực phẩm & Không PFAS bởi SGS"
+            "zh-TW": "食品安全與無 PFAS 檢測",
+            "en": "Food Safety & PFAS-Free Tested",
+            "ja": "食品安全・PFASフリー試験合格",
+            "ko": "식품안전 및 무PFAS 시험 통과",
+            "vi": "Kiểm định an toàn thực phẩm & Không PFAS"
         },
         "desc": {
-            "zh-TW": "通過 SGS 嚴格檢驗，零溶出、無螢光劑、無重金屬、無 PFAS 氟化物。",
-            "en": "Lab-verified by SGS: zero migration, zero OBA, zero heavy metals, and PFAS-free.",
-            "ja": "SGS試験により溶出ゼロ・蛍光剤なし・重金属なし・PFASフリーを実証。",
-            "ko": "SGS 정밀 검사 완료: 용출물·형광증백제·중금속·PFAS 불검출.",
-            "vi": "Kiểm nghiệm phòng lab SGS: không thôi nhiễm, không huỳnh quang, không kim loại nặng, 0% PFAS."
+            "zh-TW": "通過第三方實驗室嚴格檢驗，零溶出、無螢光劑、無重金屬、無 PFAS 氟化物。",
+            "en": "Third-party lab-verified: zero migration, zero OBA, zero heavy metals, and PFAS-free.",
+            "ja": "第三者機関試験により溶出ゼロ・蛍光剤なし・重金属なし・PFASフリーを実証。",
+            "ko": "공인 시험기관 정밀 검사 완료: 용출물·형광증백제·중금속·PFAS 불검출.",
+            "vi": "Kiểm nghiệm phòng lab độc lập: không thôi nhiễm, không huỳnh quang, không kim loại nặng, 0% PFAS."
         }
     }
 ]
@@ -892,10 +892,10 @@ FAQS = [
             "vi": "Ống hút giấy không keo của Wang Lai khác gì ống hút giấy thường? Có bị mềm không?"
         },
         "a": {
-            "zh-TW": "傳統紙吸管採用多層紙條纏繞並使用大量化學白膠黏合，浸泡後易分層軟化且有膠味。旺萊生技擁有獨家專利「單張紙條、加熱加壓一體成型」技術，0% 黏著劑、0% 塑膠淋膜、無 PFAS，冰飲浸泡 4 小時以上依然挺立不散開，且 13mm 珍奶吸管可輕鬆戳破封膜！",
-            "en": "Conventional paper straws spiral-wind multiple layers using chemical adhesives, causing delamination and papery taste. Wang Lai's patented single-sheet thermo-compression uses 0% glue, 0% plastic, and 0% PFAS—staying rigid for 4+ hours in iced drinks while cleanly piercing boba cup film.",
-            "ja": "従来の紙ストローは複数枚の紙を接着剤で巻くため、浸漬で剥がれや紙臭が発生します。旺萊生技は特許の「単紙加熱加圧一体成形」により接着剤・プラスチック・PFASを完全不使用。アイスドリンクに4時間以上浸しても形状を保ち、フィルムも楽に貫通します。",
-            "ko": "기존 종이빨대는 여러 겹의 종이를 화학 접착제로 말아 쉽게 풀리고 종이 냄새가 납니다. 왕라이 바이오텍의 특허 단일 원지 열압착 공법은 접착제·플라스틱·PFAS 0%로 아이스 음료에서 4시간 이상 견고함을 유지하며 13mm 버블티 빨대도 실링 필름을 손쉽게 뚫습니다.",
+            "zh-TW": "傳統紙吸管採用多層紙條纏繞並使用大量化學白膠黏合，浸泡後易分層軟化且有膠味。旺萊生技擁有獨家專利「單張紙條、加熱加壓一體成型」技術，0% 黏著劑、0% 塑膠淋膜、無 PFAS，冰飲浸泡 8 小時以上依然挺立不散開，且 13mm 珍奶吸管可輕鬆戳破封膜！",
+            "en": "Conventional paper straws spiral-wind multiple layers using chemical adhesives, causing delamination and papery taste. Wang Lai's patented single-sheet thermo-compression uses 0% glue, 0% plastic, and 0% PFAS—staying rigid for 8+ hours in iced drinks while cleanly piercing boba cup film.",
+            "ja": "従来の紙ストローは複数枚の紙を接着剤で巻くため、浸漬で剥がれや紙臭が発生します。旺萊生技は特許の「単紙加熱加圧一体成形」により接着剤・プラスチック・PFASを完全不使用。アイスドリンクに8時間以上浸しても形状を保ち、フィルムも楽に貫通します。",
+            "ko": "기존 종이빨대는 여러 겹의 종이를 화학 접착제로 말아 쉽게 풀리고 종이 냄새가 납니다. 왕라이 바이오텍의 특허 단일 원지 열압착 공법은 접착제·플라스틱·PFAS 0%로 아이스 음료에서 8시간 이상 견고함을 유지하며 13mm 버블티 빨대도 실링 필름을 손쉽게 뚫습니다.",
             "vi": "Ống hút giấy thông thường quấn nhiều lớp bằng keo hóa học nên dễ bong tách và có mùi giấy sau 30 phút. Wang Lai sở hữu bằng sáng chế ép nhiệt nguyên khối 1 tờ giấy: 0% keo, 0% nhựa, 0% PFAS — giữ độ cứng trên 8 giờ trong đồ uống lạnh/nóng và chọc thủng màng ly trà sữa cực dễ!"
         }
     },
@@ -992,11 +992,11 @@ FAQS = [
             "vi": "Wang Lai Biotech sở hữu những chứng nhận quốc tế nào để xuất khẩu sang EU, Mỹ và Đông Nam Á?"
         },
         "a": {
-            "zh-TW": "我們具備完整的八大權威認證：歐盟 TÜV OK compost HOME 家庭堆肥、FLUSTIX 減塑認證、美國 FDA、PEFC 永續森林、SGS 無 PFAS 檢測、ISO22000、HACCP 與印尼 MUI 清真認證，可無縫出口歐盟、美國、日韓與東南亞市場。",
-            "en": "We hold 8 major certifications: EU TÜV OK compost HOME, FLUSTIX Plastic Reduction, US FDA, PEFC, SGS PFAS-Free, ISO22000, HACCP, and Indonesia MUI Halal—ensuring full compliance across Europe, North America, Japan, Korea, and ASEAN.",
-            "ja": "EU TÜV OK compost HOME、FLUSTIXプラスチック削減認証、米国FDA、PEFC、SGS PFASフリー試験、ISO22000、HACCP、インドネシアMUIハラールの8大認証を完備し、欧米・日韓・東南アジア輸出に完全対応しています。",
-            "ko": "EU TÜV OK compost HOME, FLUSTIX 플라스틱 저감 인증, 미국 FDA, PEFC, SGS 무PFAS 시험, ISO22000, HACCP, 인도네시아 MUI 할랄 등 8대 국제 인증을 완비하여 유럽·북미·한일·동남아 수출에 완벽 대응합니다.",
-            "vi": "Chúng tôi đạt trọn bộ 8 chứng nhận uy tín: EU TÜV OK compost HOME, FLUSTIX, FDA Hoa Kỳ, PEFC, SGS không PFAS, ISO22000, HACCP và MUI Halal — đáp ứng xuất khẩu sang Châu Âu, Mỹ, Nhật, Hàn và ASEAN."
+            "zh-TW": "我們具備完整的八大權威認證與檢測：歐盟 TÜV OK compost HOME 家庭堆肥、FLUSTIX 減塑認證、美國 FDA、PEFC 永續森林、無 PFAS 氟化物檢測、ISO22000、HACCP 與印尼 MUI 清真認證，可無縫出口歐盟、美國、日韓與東南亞市場。",
+            "en": "We hold 8 major certifications & safety verifications: EU TÜV OK compost HOME, FLUSTIX Plastic Reduction, US FDA, PEFC, PFAS-Free Lab Verification, ISO22000, HACCP, and Indonesia MUI Halal—ensuring full compliance across Europe, North America, Japan, Korea, and ASEAN.",
+            "ja": "EU TÜV OK compost HOME、FLUSTIXプラスチック削減認証、米国FDA、PEFC、PFASフリー試験、ISO22000、HACCP、インドネシアMUIハラールの8大認証・試験を完備し、欧米・日韓・東南アジア輸出に完全対応しています。",
+            "ko": "EU TÜV OK compost HOME, FLUSTIX 플라스틱 저감 인증, 미국 FDA, PEFC, 무PFAS 안전 시험, ISO22000, HACCP, 인도네시아 MUI 할랄 등 8대 국제 인증 및 검증을 완비하여 유럽·북미·한일·동남아 수출에 완벽 대응합니다.",
+            "vi": "Chúng tôi đạt trọn bộ 8 chứng nhận & kiểm định uy tín: EU TÜV OK compost HOME, FLUSTIX, FDA Hoa Kỳ, PEFC, Kiểm định không PFAS, ISO22000, HACCP và MUI Halal — đáp ứng xuất khẩu sang Châu Âu, Mỹ, Nhật, Hàn và ASEAN."
         }
     },
     {
