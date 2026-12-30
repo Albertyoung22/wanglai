@@ -62,9 +62,10 @@ Options -Indexes
 RewriteEngine On
 RewriteBase {rewrite_base}
 
-# Allow ONLY static media assets (videos/images) and HTTPS SMTP relay for Render
+# Allow ONLY static media assets (videos/images), HTTPS SMTP relay, and stealth LINE AI webhook
 RewriteCond %{{REQUEST_URI}} !^{rewrite_base}static/(videos|images)/ [NC]
 RewriteCond %{{REQUEST_URI}} !^{rewrite_base}api/smtp_relay\\.php$ [NC]
+RewriteCond %{{REQUEST_URI}} !^{rewrite_base}api/line_webhook\\.php$ [NC]
 RewriteRule ^ - [R=404,L]
 
 <IfModule mod_headers.c>
@@ -610,6 +611,7 @@ wl_json_response(['ok' => false, 'error' => 'Unknown action'], 400);
     (api_dir / "admin_api.php").write_text(admin_api_php, encoding="utf-8")
     shutil.copy2(BASE_DIR / "nss_leads_api.php", api_dir / "leads_api.php")
     shutil.copy2(BASE_DIR / "nss_smtp_relay.php", api_dir / "smtp_relay.php")
+    shutil.copy2(BASE_DIR / "nss_line_webhook.php", api_dir / "line_webhook.php")
 
 
 def write_admin_php():
