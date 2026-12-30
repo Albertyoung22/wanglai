@@ -38,6 +38,7 @@ BUILTIN_MEDIA_LABELS = {
     "static/videos/cg_noodles.mp4": "🍜 關廟五道日曬養生蕎麥麵影片",
     "static/videos/cg_sake_aging.mp4": "🍶 24 個月果醋與液體醇化科技影片",
     "static/videos/yiqizui_sake_15.mp4": "🍶 一起醉 147 香米清酒 15度750ml 形象片（20秒）",
+    "static/videos/spinning_sufi_aging.mp4": "🌀 旋轉蘇菲專利液體醇化系統形象片（20秒）",
     "static/videos/cg_certifications.mp4": "🏆 八大國際權威認證介紹影片",
     "static/images/original/eco-friendly-paper-straws-the-sustainable-choice-for-a-better-planet_22_paper_straws_comparison_en.png": "📊 旺萊 vs 傳統紙吸管實測對比圖",
     "static/images/original/about-us_54_bossway_paper_straws.jpg": "📸 Bossway 一體成型紙吸管實品照",
