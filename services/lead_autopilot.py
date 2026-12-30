@@ -31,6 +31,7 @@ PRODUCT_LINE_LABELS = {
     "straw": "🧋 無膠防水紙吸管 (8mm / 13mm)",
     "noodles": "🍜 關廟日曬養生麵",
     "vinegar": "🍍 24個月純釀鮮果果醋",
+    "spirits": "🍶 職人酒品與醇化科技",
 }
 
 INDUSTRY_LABELS = {
@@ -55,6 +56,10 @@ INDUSTRY_LABELS = {
     "wellness_channel": "🌿 保健飲品與生活通路",
     "resort_spa": "🏝️ 度假飯店迎賓飲與伴手禮",
     "duty_free_gift": "🛍️ 免稅百貨與企業禮盒採購",
+    # Spirits
+    "spirits_dist": "🥃 酒商代理與菸酒專賣通路",
+    "hotel_bar": "🍸 星級飯店酒水部／餐酒館",
+    "duty_free_spirits": "✈️ 免稅酒品與企業禮賓贈禮",
 }
 
 INDUSTRY_TO_PRODUCT_LINE = {
@@ -76,6 +81,9 @@ INDUSTRY_TO_PRODUCT_LINE = {
     "wellness_channel": "vinegar",
     "resort_spa": "vinegar",
     "duty_free_gift": "vinegar",
+    "spirits_dist": "spirits",
+    "hotel_bar": "spirits",
+    "duty_free_spirits": "spirits",
 }
 
 # Verified Real B2B Prospects across ALL 4 Wang Lai Product Lines
@@ -1184,6 +1192,117 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "pain_point": "日本「台灣フェア（台灣展）」極度熱銷鳳梨、芒果、荔枝等台灣果物飲品與健康黑醋／果醋。",
         "recommended_product": "24-Month Aged Taiwan Pineapple & Mango Fruit Vinegar (Japan Import / OEM)",
     },
+    # ==================== 5. 🍶 職人酒品與醇化科技 (10) ====================
+    {
+        "product_line": "spirits",
+        "company_name": "橡木桶洋酒股份有限公司 (Drinks.com.tw)",
+        "industry_key": "spirits_dist",
+        "region": "台北／全台連鎖酒專",
+        "website": "https://www.drinks.com.tw",
+        "contact_email": "service@drinks.com.tw",
+        "contact_phone": "02-2536-8261",
+        "pain_point": "全台最大連鎖洋酒專賣通路，尋求具高度台灣風土差異化、話題性強的特色清酒與在地風味威士忌。",
+        "recommended_product": "一起醉・台灣 147 香米清酒 ＋ 強蒡威士忌 ＋ Spinning Sufi 專利液體醇化裝置",
+    },
+    {
+        "product_line": "spirits",
+        "company_name": "酒條通洋酒股份有限公司 (609 洋酒連鎖)",
+        "industry_key": "spirits_dist",
+        "region": "台北／全台逾 60 門市",
+        "website": "https://www.609.com.tw",
+        "contact_email": "service@609.com.tw",
+        "contact_phone": "02-2523-0609",
+        "pain_point": "連鎖酒專門市客群對高 CP 值特色清酒與台灣在地風味威士忌接受度高，需要具故事性與品飲亮點的新品。",
+        "recommended_product": "一起醉 147 香米清酒（五段果香層次）＋ 強蒡牛蒡威士忌",
+    },
+    {
+        "product_line": "spirits",
+        "company_name": "台北圓山大飯店（餐飲酒水部）",
+        "industry_key": "hotel_bar",
+        "region": "台北／國宴指標五星飯店",
+        "website": "https://www.grand-hotel.org",
+        "contact_email": "service@grand-hotel.org",
+        "contact_phone": "02-2886-8888",
+        "pain_point": "接待國際貴賓與中式宴席極重視「台灣風土代表性酒款」與專屬聯名紀念酒禮盒。",
+        "recommended_product": "一起醉・台灣 147 香米清酒 ＋ 強蒡威士忌（國宴佐餐／專屬聯名酒標 OEM）",
+    },
+    {
+        "product_line": "spirits",
+        "company_name": "台北萬豪酒店（餐飲與酒水採購部）",
+        "industry_key": "hotel_bar",
+        "region": "台北大直／國際五星飯店",
+        "website": "https://www.taipeimarriott.com.tw",
+        "contact_email": "info@taipeimarriott.com.tw",
+        "contact_phone": "02-8502-9999",
+        "pain_point": "高空酒吧 INGE'S 與日料／中餐廳持續尋求台灣在地精品酒款與桌邊品酒體驗亮點。",
+        "recommended_product": "一起醉 147 香米清酒 ＋ Spinning Sufi 桌邊液體醇化展演合作",
+    },
+    {
+        "product_line": "spirits",
+        "company_name": "乾杯股份有限公司（酒水採購部）",
+        "industry_key": "hotel_bar",
+        "region": "台北／全台燒肉與日料集團",
+        "website": "https://www.kanpai.com.tw",
+        "contact_email": "service@kanpai.com.tw",
+        "contact_phone": "02-2776-3460",
+        "pain_point": "旗下老乾杯、和牛47與黑毛屋重視清酒與威士忌搭餐體驗，台灣 147 香米清酒與牛蒡威士忌極具佐餐賣點。",
+        "recommended_product": "一起醉 147 香米清酒（搭海鮮／和牛）＋ 強蒡威士忌（Highball 專屬）",
+    },
+    {
+        "product_line": "spirits",
+        "company_name": "昇恆昌免稅商店（酒類商品採購部）",
+        "industry_key": "duty_free_spirits",
+        "region": "台北／桃園機場免稅酒專",
+        "website": "https://www.everrich.com",
+        "contact_email": "service@everrich.com.tw",
+        "contact_phone": "0800-098-668",
+        "pain_point": "機場免稅酒類區最缺具台灣在地農產故事（高雄147香米、台南牛蒡）且獲 TWSA 肯定的精品伴手酒。",
+        "recommended_product": "一起醉 147 香米清酒 ＋ 強蒡威士忌（機場免稅精裝禮盒）",
+    },
+    {
+        "product_line": "spirits",
+        "company_name": "采盟免稅店（酒品與禮賓採購部）",
+        "industry_key": "duty_free_spirits",
+        "region": "桃園機場第二航廈／免稅酒區",
+        "website": "https://www.tasameng.com.tw",
+        "contact_email": "service@tasameng.com.tw",
+        "contact_phone": "0800-001-699",
+        "pain_point": "國際旅客鍾愛台灣特色烈酒與清酒禮盒，同時對創新物理醇化醒酒器充滿好奇與送禮需求。",
+        "recommended_product": "強蒡威士忌 ＋ 一起醉 147 香米清酒 ＋ Spinning Sufi 醇化禮盒組",
+    },
+    {
+        "product_line": "spirits",
+        "company_name": "遠東都會 city'super（酒窖與酒類採購部）",
+        "industry_key": "spirits_dist",
+        "region": "台北／全台高端百貨酒窖",
+        "website": "https://www.citysuper.com.tw",
+        "contact_email": "service@citysuper.com.tw",
+        "contact_phone": "0809-070-010",
+        "pain_point": "百貨頂級酒窖客群偏好小批量職人釀造、具明確品飲層次與台灣風土故事的清酒及特色威士忌。",
+        "recommended_product": "一起醉・台灣 147 香米清酒 ＋ 強蒡威士忌（百貨酒窖選品）",
+    },
+    {
+        "product_line": "spirits",
+        "company_name": "微風超市 Breeze Super（酒類採購部）",
+        "industry_key": "spirits_dist",
+        "region": "台北／精品百貨酒水專區",
+        "website": "https://www.breezesuper.com",
+        "contact_email": "service@breeze.com.tw",
+        "contact_phone": "02-6600-8888",
+        "pain_point": "高端自飲與商務送禮客群重視獨特風味與質感包裝，Spinning Sufi 現場醇化試飲活動轉單率高。",
+        "recommended_product": "一起醉 147 香米清酒 ＋ 強蒡威士忌 ＋ Spinning Sufi 現場品評專案",
+    },
+    {
+        "product_line": "spirits",
+        "company_name": "晶華國際酒店（餐飲酒水部）",
+        "industry_key": "hotel_bar",
+        "region": "台北／五星飯店酒吧與日料",
+        "website": "https://www.regenttaiwan.com",
+        "contact_email": "rsvn@regenttaipei.com",
+        "contact_phone": "02-2523-8000",
+        "pain_point": "三燔本家、晶華軒與上庭酒廊持續尋找具台灣代表性的佐餐清酒與特色威士忌聯名酒款。",
+        "recommended_product": "一起醉 147 香米清酒 ＋ 強蒡威士忌 ＋ Spinning Sufi 醇化科技",
+    },
 ]
 
 
@@ -1310,6 +1429,45 @@ def generate_outreach_email(lead: Dict[str, Any]) -> Dict[str, str]:
       <a href="https://lin.ee/uocyRne" style="display:inline-block;background:#06c755;color:#ffffff;text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:bold;font-size:14px;">💬 官方 LINE (@742mmdwz)</a>
     </p>
     <hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0;" />
+    <p style="font-size:13px;color:#475569;margin:0;">
+      <strong>台灣旺萊生技股份有限公司</strong>｜董事長 黃淇笙（建明）｜手機：0975-929905｜電話：06-6528528<br/>
+      台南市佳里區六安里佳北路161號5F ｜ 信箱：tw09090911@gmail.com
+    </p>
+  </div>
+</div>
+""".strip()
+        return {"subject": subject, "body_html": body_html}
+
+    if pl == "spirits":
+        pain = lead.get("pain_point") or "酒類通路與星級餐飲持續尋找具備台灣在地風土故事、高辨識度與差異化品飲體驗的特色清酒、威士忌與醇化科技。"
+        rec = lead.get("recommended_product") or "一起醉・台灣 147 香米清酒 ＋ 強蒡威士忌 ＋ Spinning Sufi 專利液體醇化裝置"
+        subject = f"【台灣職人精釀・預約品評】一起醉 147 香米清酒 × 強蒡威士忌 × 專利液體醇化合作提案 — 致 {comp} 酒品採購團隊"
+        body_html = f"""
+<div style="font-family:'Microsoft JhengHei','Segoe UI',Arial,sans-serif;max-width:650px;margin:0 auto;color:#1e293b;line-height:1.75;border:1px solid #d4a84f;border-radius:14px;overflow:hidden;">
+  <div style="background:linear-gradient(135deg,#0c1714,#1a332b);color:#f3d692;padding:24px 28px;border-bottom:2px solid #d4a84f;">
+    <div style="font-size:11px;letter-spacing:1.2px;opacity:.9;">TAIWAN WANG LAI BIOTECH · 職人酒品與專利液體醇化事業部</div>
+    <h2 style="margin:6px 0 0;font-size:20px;color:#ffffff;">🍶 一起醉 147 香米清酒 × 🥃 強蒡威士忌 × 🌀 物理醇化科技</h2>
+  </div>
+  <div style="padding:24px 26px;background:#ffffff;">
+    <p style="margin-top:0;"><strong>{comp} 酒品暨餐飲採購團隊 您好：</strong></p>
+    <p>我們是深耕台灣台南、擁有 <strong>30 年台・日・比利時跨國釀造技術底蘊</strong> 的<strong>台灣旺萊生技股份有限公司</strong>（作品獲 TWSA 台灣酒類盲飲評鑑肯定）。特此向貴司酒類部門呈上我們最具台灣風土差異化的三大主力品項：</p>
+    <div style="background:#fdf8ec;border-left:4px solid #b8862b;padding:12px 16px;border-radius:6px;margin:14px 0;font-size:14px;color:#5c400a;">
+      <strong>🎯 合作切入點：</strong>{pain}<br/>
+      <strong>✨ 推薦評估品項：</strong>{rec}
+    </div>
+    <ul style="padding-left:20px;margin:10px 0 18px;">
+      <li><strong>🍶 一起醉・台灣 147 香米清酒：</strong>嚴選高雄大寮 147 號香米與金磁化水單一酵母精釀，展現「清梨 → 蘋果、荔枝、白桃 → 柔和梅香」五段果香層次，冰飲／溫飲皆宜，絕配日料與台菜海鮮。</li>
+      <li><strong>🥃 強蒡威士忌（台南在地牛蒡精釀）：</strong>將富含菊粉與天然多酚的台南黃金牛蒡精華融入經典熟成威士忌，入口溫潤不嗆辣、極具市場差異化與禮賓話題度。</li>
+      <li><strong>🌀 Spinning Sufi 專利液體醇化裝置：</strong>100% 純物理動能旋轉（澤爾多維奇效應），附實驗室醇化前後數據報告，適合酒吧／飯店桌邊展演與提升酒液圓潤度。</li>
+      <li><strong>🎁 彈性 B2B 合作：</strong>支援通路批發、星級飯店酒單、機場免稅伴手禮、企業節慶專屬酒標與聯名 OEM 開發。</li>
+    </ul>
+    <p>我們已備妥專屬酒品介紹專頁（含實拍酒款、風味筆記、TWSA 得獎紀錄與實驗室數據），誠摯邀請貴司酒類部門<strong>預約品評試飲</strong>：</p>
+    <p style="margin:18px 0;">
+      <a href="https://wanglai.onrender.com/spirits" style="display:inline-block;background:#0c1714;color:#f3d692;text-decoration:none;padding:11px 22px;border-radius:999px;font-weight:bold;font-size:14px;margin-right:8px;border:1px solid #d4a84f;">🍶 檢視職人酒品與醇化專頁 →</a>
+      <a href="https://lin.ee/uocyRne" style="display:inline-block;background:#06c755;color:#ffffff;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:bold;font-size:14px;">💬 官方 LINE (@742mmdwz)</a>
+    </p>
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:18px 0;" />
+    <p style="font-size:12px;color:#b91c1c;font-weight:bold;margin:0 0 8px;">🔞 禁止酒駕 ｜ 未滿十八歲請勿飲酒 ｜ 飲酒過量，有害健康</p>
     <p style="font-size:13px;color:#475569;margin:0;">
       <strong>台灣旺萊生技股份有限公司</strong>｜董事長 黃淇笙（建明）｜手機：0975-929905｜電話：06-6528528<br/>
       台南市佳里區六安里佳北路161號5F ｜ 信箱：tw09090911@gmail.com
@@ -1562,6 +1720,7 @@ class LeadAutopilotService:
             "straw": "8mm / 13mm 無膠專利防水紙吸管（耐泡 8 小時）",
             "noodles": "旺萊 3Q 關廟五道日曬養生麵（蕎麥／紅藜／黑芝麻）",
             "vinegar": "旺萊 24 個月陶甕純釀六大鮮果果醋",
+            "spirits": "一起醉・台灣 147 香米清酒 ＋ 強蒡威士忌 ＋ Spinning Sufi 醇化裝置",
         }
         now_s = _tw_now_str()
         draft = generate_outreach_email(
@@ -1804,9 +1963,9 @@ class LeadAutopilotService:
         else:
             buckets = {
                 pl: [p for p in PROSPECT_POOL if p["product_line"] == pl and (p["company_name"], p["product_line"]) not in existing_keys]
-                for pl in ("machine", "straw", "noodles", "vinegar")
+                for pl in ("machine", "straw", "noodles", "vinegar", "spirits")
             }
-            order = ["machine", "straw", "noodles", "vinegar"]
+            order = ["machine", "straw", "noodles", "vinegar", "spirits"]
             while len(picked) < count_target and any(buckets.values()):
                 for pl in order:
                     if len(picked) >= count_target:
@@ -2008,7 +2167,7 @@ class LeadAutopilotService:
                 conn.close()
 
         added = 0
-        counts = {"machine": 0, "straw": 0, "noodles": 0, "vinegar": 0}
+        counts = {"machine": 0, "straw": 0, "noodles": 0, "vinegar": 0, "spirits": 0}
         for p in PROSPECT_POOL:
             key = (p["company_name"], p["product_line"])
             if key in existing_keys:
@@ -2020,8 +2179,8 @@ class LeadAutopilotService:
 
         now_s = _tw_now_str()
         summary = (
-            f"已同步四大產品線目標名單（保留既有聯絡紀錄）：本次新增 {added} 家"
-            f"（成型機 +{counts['machine']}、紙吸管 +{counts['straw']}、關廟麵 +{counts['noodles']}、鮮果醋 +{counts['vinegar']}）"
+            f"已同步五大產品線目標名單（保留既有聯絡紀錄）：本次新增 {added} 家"
+            f"（成型機 +{counts['machine']}、紙吸管 +{counts['straw']}、關廟麵 +{counts['noodles']}、鮮果醋 +{counts['vinegar']}、職人酒品 +{counts['spirits']}）"
         )
         with self._lock:
             conn = self._conn()

@@ -690,6 +690,19 @@ def route_rfq():
     return _render_spa_page("/rfq")
 
 
+@app.route("/spirits")
+@app.route("/spirits/")
+def route_spirits():
+    _record_visit("/spirits", _resolve_lang(), page_title="🍶 職人酒品與醇化專頁")
+    return render_template(
+        "spirits.html",
+        company=COMPANY_INFO,
+        tracking=_get_tracking_ctx(),
+        canonical_url=f"{Config.SITE_URL}/spirits",
+        media_base=Config.MEDIA_CDN_BASE,
+    )
+
+
 @app.route("/en/straws")
 @app.route("/en/straws/")
 def route_en_straws():
@@ -814,7 +827,7 @@ def sitemap_xml():
     site_base = (request.url_root or Config.SITE_URL).rstrip("/")
     today = time.strftime("%Y-%m-%d", time.gmtime())
     urls = []
-    for route_path in list(SPA_PAGES.keys()) + ["/en/straws", "/en/machine"]:
+    for route_path in list(SPA_PAGES.keys()) + ["/spirits", "/en/straws", "/en/machine"]:
         loc = f"{site_base}{route_path if route_path != '/' else '/'}"
         prio = "1.0" if route_path == "/" else ("0.9" if route_path.startswith("/en/") else "0.8")
         urls.append(f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>{prio}</priority></url>")

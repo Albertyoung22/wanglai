@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>職人酒品與專利液體醇化科技｜一起醉 147 香米清酒・強蒡威士忌・Spinning Sufi｜台灣旺萊生技</title>
+  <meta name="description" content="台灣旺萊生技職人酒品事業部：30年跨國釀造工藝，打造一起醉高雄147香米清酒、台南在地強蒡威士忌與Spinning Sufi專利液體醇化裝置。歡迎飯店酒水部、精品通路、免稅伴手禮與企業聯名OEM洽詢品評。" />
+  <link rel="canonical" href="{{ canonical_url }}" />
+  <meta property="og:title" content="台灣旺萊生技｜職人酒品與專利液體醇化科技（B2B 採購與品評專頁）" />
+  <meta property="og:description" content="一起醉 147 香米清酒 × 強蒡牛蒡威士忌 × Spinning Sufi 物理醇化裝置。支援飯店酒單、免稅伴手禮與企業 OEM 聯名。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  {% if tracking.ga4_id or tracking.ads_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ tracking.ga4_id or tracking.ads_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    {% if tracking.ga4_id %}gtag('config', '{{ tracking.ga4_id }}');{% endif %}
+    {% if tracking.ads_id %}gtag('config', '{{ tracking.ads_id }}');{% endif %}
+  </script>
+  {% endif %}
+  <style>
+    :root {
+      --bg: #0c1714;
+      --bg-soft: #12221d;
+      --card: #162923;
+      --cream: #fbfaf5;
+      --gold: #d4a84f;
+      --gold-light: #f3d692;
+      --emerald: #15803d;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --line: rgba(212, 168, 79, 0.24);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", "Plus Jakarta Sans", -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      padding-bottom: 58px;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav */
+    .sp-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(12, 23, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .sp-nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 12px; flex-wrap: wrap;
+    }
+    .sp-brand { display: flex; align-items: center; gap: 10px; }
+    .sp-brand strong { font-family: "Noto Serif TC", serif; font-size: 1.08rem; color: var(--gold-light); letter-spacing: 0.5px; }
+    .sp-brand span { display: block; font-size: 0.72rem; color: #94a3b8; }
+    .sp-nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+    .sp-nav-links a:hover { color: var(--gold-light); }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #d4a84f, #b8862b);
+      color: #0c1714; font-weight: 800; padding: 10px 20px; border-radius: 999px;
+      border: none; cursor: pointer; font-size: 0.9rem; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(212, 168, 79, 0.35); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--line); color: var(--gold-light);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      background: rgba(212, 168, 79, 0.08);
+    }
+    .btn-outline:hover { background: rgba(212, 168, 79, 0.18); }
+
+    /* Hero */
+    .sp-hero {
+      padding: 58px 0 48px;
+      background: radial-gradient(circle at 80% 15%, rgba(212, 168, 79, 0.16), transparent 48%),
+                  radial-gradient(circle at 10% 80%, rgba(21, 128, 61, 0.16), transparent 50%);
+      border-bottom: 1px solid var(--line);
+    }
+    .sp-hero-grid { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 36px; align-items: center; }
+    .sp-eyebrow {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(212, 168, 79, 0.12);
+      color: var(--gold-light); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 16px;
+    }
+    .sp-hero h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.28; color: #ffffff; margin-bottom: 16px;
+    }
+    .sp-hero h1 em { font-style: normal; color: var(--gold-light); }
+    .sp-hero p.lead { color: var(--muted); font-size: 1.02rem; margin-bottom: 22px; }
+    .sp-hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 26px;
+    }
+    .sp-stat {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    }
+    .sp-stat strong { display: block; font-size: 1.25rem; color: var(--gold-light); }
+    .sp-stat span { font-size: 0.78rem; color: #cbd5e1; }
+    .sp-video-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .sp-video-card video { width: 100%; display: block; background: #000; }
+    .sp-video-cap { padding: 12px 16px; font-size: 0.82rem; color: var(--gold-light); display: flex; justify-content: space-between; align-items: center; }
+
+    /* Sections */
+    .sp-section { padding: 60px 0; }
+    .sp-section.alt { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    .sec-head .tag { color: var(--gold-light); font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .sec-head h2 { font-family: "Noto Serif TC", serif; font-size: clamp(1.55rem, 2.8vw, 2.15rem); margin: 8px 0 10px; }
+    .sec-head p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Product Showcase */
+    .sp-product-row {
+      display: grid; grid-template-columns: 0.9fr 1.15fr; gap: 32px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px;
+      margin-bottom: 26px;
+    }
+    .sp-product-row.reverse { grid-template-columns: 1.15fr 0.9fr; }
+    .sp-product-img {
+      background: radial-gradient(circle, rgba(212,168,79,0.16), rgba(12,23,20,0.9));
+      border-radius: 16px; padding: 18px; display: flex; align-items: center; justify-content: center;
+      min-height: 280px; border: 1px solid rgba(255,255,255,0.06);
+    }
+    .sp-product-img img { max-height: 320px; object-fit: contain; border-radius: 10px; }
+    .sp-pill {
+      display: inline-block; padding: 3px 12px; border-radius: 999px;
+      background: rgba(212, 168, 79, 0.16); color: var(--gold-light);
+      font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .sp-product-body h3 { font-family: "Noto Serif TC", serif; font-size: 1.48rem; color: #fff; margin-bottom: 8px; }
+    .sp-product-body .en-sub { font-size: 0.86rem; color: var(--gold); margin-bottom: 14px; display: block; }
+    .sp-product-body p { color: var(--muted); margin-bottom: 14px; font-size: 0.94rem; }
+    .tasting-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+    .tasting-box {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.84rem;
+    }
+    .tasting-box strong { display: block; color: var(--gold-light); font-size: 0.78rem; margin-bottom: 3px; }
+    .spec-ul { list-style: none; display: grid; gap: 6px; font-size: 0.88rem; color: #e2e8f0; margin-top: 12px; }
+    .spec-ul li::before { content: "✦ "; color: var(--gold); }
+
+    /* Heritage & Lab Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .info-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+    }
+    .info-card h3 { font-family: "Noto Serif TC", serif; font-size: 1.15rem; color: var(--gold-light); margin-bottom: 10px; }
+    .info-card p { font-size: 0.9rem; color: var(--muted); }
+    .lab-img { border-radius: 12px; border: 1px solid var(--line); margin-top: 14px; cursor: zoom-in; background: #fff; padding: 6px; }
+
+    /* B2B Form */
+    .rfq-card {
+      max-width: 780px; margin: 0 auto;
+      background: var(--cream); color: #0f2c22;
+      border-radius: 22px; padding: 32px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .rfq-card h2 { font-family: "Noto Serif TC", serif; font-size: 1.55rem; color: #0f3d2e; margin-bottom: 6px; }
+    .rfq-card .sub { color: #527065; font-size: 0.9rem; margin-bottom: 20px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: #0f3d2e; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cde0d5;
+      font-family: inherit; font-size: 0.92rem; background: #fff; color: #0f2c22;
+    }
+    .check-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .check-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: 999px; border: 1.5px solid #cde0d5; background: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .check-pill:has(input:checked) { border-color: #15803d; background: #ecfdf5; color: #0f3d2e; }
+    .rfq-feedback { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; }
+    .rfq-feedback.ok { background: #dcfce7; color: #14532d; }
+    .rfq-feedback.err { background: #fee2e2; color: #991b1b; }
+
+    /* Statutory Alcohol Warning Bar (Taiwan Law Required) */
+    .alcohol-warning-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 99;
+      background: #000000; color: #f8fafc;
+      border-top: 2px solid var(--gold);
+      text-align: center; padding: 11px 16px;
+      font-size: 0.92rem; font-weight: 800; letter-spacing: 1.5px;
+    }
+    .alcohol-warning-bar span { color: var(--gold-light); }
+
+    @media (max-width: 900px) {
+      .sp-hero-grid, .sp-product-row, .sp-product-row.reverse, .grid-2, .grid-4, .form-grid, .tasting-grid {
+        grid-template-columns: 1fr;
+      }
+      .sp-hero-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sp-nav">
+    <div class="container sp-nav-inner">
+      <a href="/" class="sp-brand">
+        <div>
+          <strong>台灣旺萊生技 · 職人酒品與醇化事業部</strong>
+          <span>TAIWAN WANG LAI BIOTECH · ARTISAN SPIRITS &amp; LIQUID AGING</span>
+        </div>
+      </a>
+      <nav class="sp-nav-links">
+        <a href="#sake">147 香米清酒</a>
+        <a href="#whisky">強蒡威士忌</a>
+        <a href="#sufi">Spinning Sufi 醇化科技</a>
+        <a href="#b2b">B2B 合作方案</a>
+        <a href="/" class="btn-outline">← 返回官網首頁</a>
+        <a href="#tasting-rfq" class="btn-gold">📩 預約品評／索取報價</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="sp-hero">
+    <div class="container sp-hero-grid">
+      <div>
+        <span class="sp-eyebrow">🏆 30 年台・日・比利時跨國釀造底蘊｜TWSA 盲飲評鑑獲獎</span>
+        <h1>台灣風土職人酒品<br /><em>× 專利物理液體醇化科技</em></h1>
+        <p class="lead">
+          自 1994 年深耕製麴與釀造工藝，台灣旺萊生技嚴選高雄大寮 147 號香米與台南在地牛蒡，結合獨家「Spinning Sufi 旋轉蘇菲」物理醇化技術，打造專為星級飯店酒單、精品通路、免稅伴手禮與企業聯名客製而生的高辨識度台灣佳釀。
+        </p>
+        <div class="sp-hero-stats">
+          <div class="sp-stat"><strong>30+ 年</strong><span>台・日・比三國釀造技術傳承</span></div>
+          <div class="sp-stat"><strong>TWSA 獲獎</strong><span>台灣威士忌與烈酒盲飲評鑑肯定</span></div>
+          <div class="sp-stat"><strong>OEM / ODM</strong><span>支援飯店專屬酒標與企業禮盒客製</span></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#tasting-rfq" class="btn-gold">🍶 預約酒類部門品評試飲</a>
+          <a href="{{ company.line_url }}" target="_blank" rel="noopener" class="btn-outline">💬 官方 LINE 專人對接 ({{ company.line_id }})</a>
+        </div>
+      </div>
+
+      <div class="sp-video-card">
+        <video src="{{ media_base }}/static/videos/cg_sake_aging.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="sp-video-cap">
+          <span>🎬 職人精釀 × Spinning Sufi 物理醇化展示</span>
+          <span>ISO 22000 · HACCP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Core Offerings -->
+  <section class="sp-section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">SIGNATURE PORTFOLIO</span>
+        <h2>三大核心酒品與醇化科技主力產品</h2>
+        <p>具備極高市場差異化與台灣在地風土故事，協助通路與餐飲品牌創造高毛利酒水亮點。</p>
+      </div>
+
+      <!-- 1. Yi-Qi-Zui 147 Sake -->
+      <article id="sake" class="sp-product-row">
+        <div class="sp-product-img">
+          <img src="{{ media_base }}/static/images/original/alcohol_16_Get_Drunk_Together_Sake.png" alt="一起醉・台灣 147 香米清酒" loading="lazy" />
+        </div>
+        <div class="sp-product-body">
+          <span class="sp-pill">🍶 台灣職人清酒 · SKU: WL-SP-147SAKE</span>
+          <h3>一起醉・台灣 147 香米清酒</h3>
+          <span class="en-sub">Yi-Qi-Zui Taiwanese No.147 Fragrant Rice Sake</span>
+          <p>
+            嚴選榮獲多項稻米競賽肯定的「高雄大寮 147 號芋香米」，搭配金磁化水與單一精選酵母低溫發酵，經精密脫臭脫脂過濾工藝，完美保留台灣香米清雅吟釀花果香。
+          </p>
+          <div class="tasting-grid">
+            <div class="tasting-box">
+              <strong>🍐 五段品飲風味層次</strong>
+              前調清梨 → 中調蘋果、玉荷包荔枝、白桃 → 尾韻柔和梅香回甘
+            </div>
+            <div class="tasting-box">
+              <strong>🍣 餐飲搭餐與飲法建議</strong>
+              冰飲（8–10°C）清冽芬芳；溫飲（40–45°C）圓潤飽滿。絕配日料生魚片、台菜海鮮與粵式蒸鮮
+            </div>
+          </div>
+          <ul class="spec-ul">
+            <li>核心原料：高雄大寮 147 號香米、金磁化水、單一酵母精釀</li>
+            <li>適用通路：星級飯店日料／中菜酒單、百貨精品超市、機場免稅伴手禮</li>
+            <li>合作彈性：支援 B2B 批發進貨、企業尾牙／節慶客製酒標與品牌聯名 OEM</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 2. Strong Burdock Whisky -->
+      <article id="whisky" class="sp-product-row reverse">
+        <div class="sp-product-body">
+          <span class="sp-pill">🥃 在地草本精釀 · SKU: WL-SP-BURDOCK</span>
+          <h3>強蒡威士忌（台南牛蒡風味威士忌）</h3>
+          <span class="en-sub">Strong Burdock Infused Whisky</span>
+          <p>
+            將譽為「東洋人參」的台南在地天然黃金牛蒡精華（蘊含天然菊粉、多酚與多種礦物質）精萃融入熟成威士忌酒體，並結合獨家物理醇化技術，創造市場罕見、入口極度溫潤滑順的台灣特色威士忌。
+          </p>
+          <div class="tasting-grid">
+            <div class="tasting-box">
+              <strong>🌿 獨特風味筆記</strong>
+              橡木桶焦糖香氣交織大地牛蒡甘韻，入口圓潤不嗆辣、尾韻溫暖綿長
+            </div>
+            <div class="tasting-box">
+              <strong>🥩 餐飲搭餐與調酒應用</strong>
+              純飲、加冰球（On the Rocks）或高球調飲（Highball）皆極具記憶點，絕配牛排、燒肉與台式燉補料理
+            </div>
+          </div>
+          <ul class="spec-ul">
+            <li>差異化賣點：全市場少見「台灣在地牛蒡 × 威士忌」跨界精釀，話題度與禮品價值極高</li>
+            <li>適用通路：餐酒館、威士忌酒吧、高端商務贈禮、地方創生與觀光伴手禮通路</li>
+            <li>合作彈性：支援專案批發、VIP 企業客製禮盒與聯名酒款開發</li>
+          </ul>
+        </div>
+        <div class="sp-product-img">
+          <img src="{{ media_base }}/static/images/original/alcohol_17_Strong_Burdock_Whisky.png" alt="強蒡威士忌" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- 3. Spinning Sufi Liquid Aging Device -->
+      <article id="sufi" class="sp-product-row">
+        <div class="sp-product-img">
+          <img src="{{ media_base }}/static/images/original/liquid-aging-device_00_spinning_sufi_product.jpg" alt="Spinning Sufi 專利液體醇化裝置" loading="lazy" />
+        </div>
+        <div class="sp-product-body">
+          <span class="sp-pill">🌀 物理專利科技 · SKU: WL-TC-VORTEX</span>
+          <h3>Spinning Sufi 專利液體醇化裝置</h3>
+          <span class="en-sub">Patented Vortex Liquid Aging Device (Zel'dovich Kinetic Effect)</span>
+          <p>
+            靈感源自土耳其蘇菲旋轉儀式與英國南安普敦大學驗證之物理學「澤爾多維奇效應」。透過特殊精密容器引導酒液進行可控逆時針動能旋轉，**100% 純物理、零化學添加**，數分鐘即可讓年輕烈酒與葡萄酒呈現如自然陳年般的圓潤層次。
+          </p>
+          <div class="tasting-grid">
+            <div class="tasting-box">
+              <strong>🔬 實驗室數據驗證</strong>
+              有效細化水酒分子團、柔化辛辣刺激與雜醇油感，同步放大果香酯類香氣
+            </div>
+            <div class="tasting-box">
+              <strong>🍷 廣泛適用液體</strong>
+              威士忌、高粱、紅白酒、清酒、白蘭地，亦可應用於頂級醬油與精品茶湯
+            </div>
+          </div>
+          <ul class="spec-ul">
+            <li>現場吸睛體驗：星級飯店吧台、餐酒館與品酒會可於桌邊實演「醇化前後盲飲對比」，大幅提升開瓶率</li>
+            <li>適用客戶：酒莊、釀酒廠、威士忌酒吧、高端餐飲集團與藏酒家</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Heritage, Award & Lab Data -->
+  <section class="sp-section alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">CREDENTIALS &amp; LAB DATA</span>
+        <h2>30 年跨國釀造履歷 × 實證數據與得獎紀錄</h2>
+        <p>不是貼牌代工貿易商——從製麴、發酵到物理醇化，全部源自台灣旺萊生技三十年的深厚技術積累。</p>
+      </div>
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>🏆 TWSA 盲飲評鑑獲獎 × 跨國釀酒師承</h3>
+          <p>
+            董事長黃淇笙自 1994 年投入製酒技術，曾師承台灣菸酒製麴與高粱工藝，遠赴日本研習清酒與啤酒釀造、赴比利時鑽研葡萄酒工藝，作品屢獲 TWSA 台灣酒類盲飲評鑑銀獎與優等肯定。
+          </p>
+          <img src="{{ media_base }}/static/images/original/alcohol_award_03_twsa2019_onion_wine_excellent.jpg" alt="TWSA 2019 盲飲評鑑獲獎獎狀" class="lab-img" loading="lazy" />
+        </div>
+        <div class="info-card">
+          <h3>📊 Spinning Sufi 實驗室醇化前後數據報告</h3>
+          <p>
+            針對醇化前後酒液進行精密分析，數據明確顯示經 Spinning Sufi 物理動能處理後，口感刺激度下降、香氣分子融合度顯著提升，歡迎酒類採購與品酒師預約現場盲飲實測。
+          </p>
+          <img src="{{ media_base }}/static/images/original/liquid-aging-device_01_Pre-and-Post-Treatment-Data-Comparison-s.png" alt="Spinning Sufi 醇化前後實驗室數據對比" class="lab-img" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B Cooperation Models -->
+  <section id="b2b" class="sp-section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">B2B PARTNERSHIP</span>
+        <h2>四大酒類通路與企業合作模式</h2>
+      </div>
+      <div class="grid-4">
+        <div class="info-card">
+          <h3>🏨 飯店餐飲酒單</h3>
+          <p>提供星級飯店中／日餐廳、宴會廳與酒吧獨家台灣清酒、牛蒡威士忌與桌邊醇化展演合作。</p>
+        </div>
+        <div class="info-card">
+          <h3>🛍️ 精品超市與免稅</h3>
+          <p>完整中文／英／日文故事包裝與在地風土賣點，契合機場免稅、百貨選品與高端酒專通路。</p>
+        </div>
+        <div class="info-card">
+          <h3>🎁 企業贈禮與聯名</h3>
+          <p>支援中秋、春節、週年慶與 VIP 禮賓專屬酒標設計、燙金精裝禮盒與客製化雷射雕刻。</p>
+        </div>
+        <div class="info-card">
+          <h3>🏭 品牌 OEM / ODM</h3>
+          <p>可依通路需求量身研發風味酒款、小批量客製釀造或導入 Spinning Sufi 醇化技術合作。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Spirits Tasting & Quote Form -->
+  <section id="tasting-rfq" class="sp-section alt">
+    <div class="container">
+      <div class="rfq-card">
+        <h2>📩 預約酒類品評試飲／索取 B2B 批發與 OEM 報價</h2>
+        <p class="sub">填寫後由台灣旺萊生技酒品事業部專人於 1 個工作天內聯繫，安排樣品品評與通路專案報價。</p>
+        <form id="spirits-rfq-form">
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
+          <div class="form-grid">
+            <div class="field">
+              <label>公司／飯店／通路名稱 *</label>
+              <input type="text" id="sp-company" required placeholder="例如：OO 酒店酒水採購部 / OO 精品超市" />
+            </div>
+            <div class="field">
+              <label>聯絡人與職稱 *</label>
+              <input type="text" id="sp-contact" required placeholder="例如：王經理" />
+            </div>
+            <div class="field">
+              <label>公司信箱 Email *</label>
+              <input type="email" id="sp-email" required placeholder="buyer@company.com" />
+            </div>
+            <div class="field">
+              <label>聯絡電話 *</label>
+              <input type="text" id="sp-phone" required placeholder="02-... / 09..." />
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px;">
+            <label>欲評估品項（可複選）</label>
+            <div class="check-pills">
+              <label class="check-pill"><input type="checkbox" name="sp_item" value="一起醉・台灣 147 香米清酒 (WL-SP-147SAKE)" checked /> 🍶 一起醉 147 香米清酒</label>
+              <label class="check-pill"><input type="checkbox" name="sp_item" value="強蒡威士忌 (WL-SP-BURDOCK)" checked /> 🥃 強蒡威士忌</label>
+              <label class="check-pill"><input type="checkbox" name="sp_item" value="Spinning Sufi 專利液體醇化裝置 (WL-TC-VORTEX)" /> 🌀 Spinning Sufi 醇化裝置</label>
+              <label class="check-pill"><input type="checkbox" name="sp_item" value="企業禮盒／品牌聯名酒款 OEM" /> 🎁 聯名 OEM 客製</label>
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px;">
+            <label>需求說明（合作模式、預計通路、希望預約品評時間等）</label>
+            <textarea id="sp-msg" rows="3" placeholder="例如：我們是飯店酒水採購部，想預約試飲一起醉 147 香米清酒與強蒡威士忌並了解批發報價..."></textarea>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+            <button type="submit" id="sp-submit-btn" class="btn-gold">🚀 送出酒品品評與報價申請</button>
+            <span style="font-size:0.82rem;color:#527065;">專線：{{ company.phone }} ｜ {{ company.email }}</span>
+          </div>
+          <div id="sp-feedback" class="rfq-feedback" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statutory Alcohol Warning Footer Bar -->
+  <div class="alcohol-warning-bar" role="note" aria-label="法定飲酒警語">
+    🔞 <span>禁止酒駕</span> ｜ <span>未滿十八歲請勿飲酒</span> ｜ 飲酒過量，有害健康
+  </div>
+
+  <script>
+    document.getElementById("spirits-rfq-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("sp-submit-btn");
+      const fb = document.getElementById("sp-feedback");
+      const checked = Array.from(document.querySelectorAll('input[name="sp_item"]:checked')).map((el) => ({
+        sku: "WL-SPIRITS",
+        name: el.value,
+        qty: 1,
+      }));
+      btn.disabled = true;
+      btn.textContent = "送出中...";
+      fb.hidden = true;
+      try {
+        const res = await fetch("/api/rfq", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            lang: "zh-TW",
+            company: document.getElementById("sp-company").value.trim(),
+            contact_name: document.getElementById("sp-contact").value.trim(),
+            email: document.getElementById("sp-email").value.trim(),
+            phone: document.getElementById("sp-phone").value.trim(),
+            country: "Taiwan",
+            items: checked,
+            message: "[酒品專頁 /spirits] " + document.getElementById("sp-msg").value.trim(),
+            website_url: document.querySelector('#spirits-rfq-form input[name="website_url"]').value,
+          }),
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          fb.className = "rfq-feedback ok";
+          fb.textContent = `✅ 已收到您的酒品評估申請（單號：${data.id}）！酒品事業部專員將於 1 個工作天內與您聯繫安排品評。`;
+          fb.hidden = false;
+          e.target.reset();
+        } else {
+          fb.className = "rfq-feedback err";
+          fb.textContent = "✕ " + (data.error || "送出失敗，請確認欄位填寫完整。");
+          fb.hidden = false;
+        }
+      } catch (err) {
+        fb.className = "rfq-feedback err";
+        fb.textContent = "✕ 網路連線異常，請稍後再試或直接聯繫官方 LINE (@742mmdwz)。";
+        fb.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 送出酒品品評與報價申請";
+      }
+    });
+  </script>
+</body>
+</html>

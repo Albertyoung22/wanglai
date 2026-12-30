@@ -55,6 +55,7 @@ PATH_LABELS = {
     "/gallery": "🖼️ 產品與實拍圖庫",
     "/about": "🏢 關於旺萊生技",
     "/rfq": "📩 線上詢價單",
+    "/spirits": "🍶 職人酒品與醇化專頁",
     "/en/straws": "🇺🇸 EN 紙吸管專頁",
     "/en/machine": "🇺🇸 EN 成型機專頁",
     "/thank-you": "🎉 詢價完成頁",

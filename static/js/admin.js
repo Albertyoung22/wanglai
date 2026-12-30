@@ -553,6 +553,7 @@
     straw: { label: "🧋 無膠紙吸管", bg: "#dcfce7", fg: "#15803d" },
     noodles: { label: "🍜 關廟日曬麵", bg: "#fef3c7", fg: "#b45309" },
     vinegar: { label: "🍍 純釀鮮果醋", bg: "#ffedd5", fg: "#c2410c" },
+    spirits: { label: "🍶 職人酒品", bg: "#f3e8ff", fg: "#7e22ce" },
   };
 
   async function loadLeads() {
@@ -591,7 +592,7 @@
     const smtpPill = document.getElementById("autopilot-smtp-pill");
     if (smtpPill) {
       const byPl = kpi.by_product_line || {};
-      const plSummary = `⚙️機台 ${byPl.machine || 0} · 🧋吸管 ${byPl.straw || 0} · 🍜關廟麵 ${byPl.noodles || 0} · 🍍果醋 ${byPl.vinegar || 0}`;
+      const plSummary = `⚙️機台 ${byPl.machine || 0} · 🧋吸管 ${byPl.straw || 0} · 🍜關廟麵 ${byPl.noodles || 0} · 🍍果醋 ${byPl.vinegar || 0} · 🍶酒品 ${byPl.spirits || 0}`;
       smtpPill.textContent = cfg.smtp_ready
         ? `✅ SMTP 就緒｜${plSummary}`
         : `⚠️ 尚未設定 SMTP｜${plSummary}`;
