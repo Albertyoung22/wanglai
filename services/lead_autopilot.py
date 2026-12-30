@@ -1463,8 +1463,9 @@ def generate_outreach_email(lead: Dict[str, Any]) -> Dict[str, str]:
     </ul>
     <p>我們已備妥專屬酒品介紹專頁（含實拍酒款、風味筆記、TWSA 得獎紀錄與實驗室數據），誠摯邀請貴司酒類部門<strong>預約品評試飲</strong>：</p>
     <p style="margin:18px 0;">
-      <a href="https://wanglai.onrender.com/spirits" style="display:inline-block;background:#0c1714;color:#f3d692;text-decoration:none;padding:11px 22px;border-radius:999px;font-weight:bold;font-size:14px;margin-right:8px;border:1px solid #d4a84f;">🍶 檢視職人酒品與醇化專頁 →</a>
-      <a href="https://lin.ee/uocyRne" style="display:inline-block;background:#06c755;color:#ffffff;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:bold;font-size:14px;">💬 官方 LINE (@742mmdwz)</a>
+      <a href="https://wanglai.onrender.com/spirits" style="display:inline-block;background:#0c1714;color:#f3d692;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:bold;font-size:14px;margin:0 6px 8px 0;border:1px solid #d4a84f;">🍶 檢視職人酒品與醇化專頁 →</a>
+      <a href="https://youtube.com/shorts/sfqb0z2oV0o" style="display:inline-block;background:#dc2626;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:999px;font-weight:bold;font-size:14px;margin:0 6px 8px 0;">▶ 觀看一起醉 20 秒實拍影片</a>
+      <a href="https://lin.ee/uocyRne" style="display:inline-block;background:#06c755;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:999px;font-weight:bold;font-size:14px;margin:0 0 8px 0;">💬 官方 LINE (@742mmdwz)</a>
     </p>
     <hr style="border:none;border-top:1px solid #e2e8f0;margin:18px 0;" />
     <p style="font-size:12px;color:#b91c1c;font-weight:bold;margin:0 0 8px;">🔞 禁止酒駕 ｜ 未滿十八歲請勿飲酒 ｜ 飲酒過量，有害健康</p>

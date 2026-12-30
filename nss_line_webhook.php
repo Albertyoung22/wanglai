@@ -260,6 +260,7 @@ function wl_build_ai_reply($query, $cfg) {
             . "• 強蒡威士忌（43度 / 700ml）：台南在地黃金牛蒡精華融合熟成威士忌，溫潤滑順\n"
             . "• Spinning Sufi 專利液體醇化裝置：純物理動能旋轉，數分鐘展現陳年圓潤口感\n\n"
             . "🌐 職人酒品專頁與預約品評：https://wanglai.onrender.com/spirits\n"
+            . "🎬 一起醉清酒 20 秒實拍片：https://youtube.com/shorts/sfqb0z2oV0o\n"
             . "🔞 禁止酒駕｜未滿十八歲請勿飲酒";
     }
 
