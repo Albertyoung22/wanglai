@@ -124,6 +124,14 @@
       }
       activateRoute("/rfq", true);
     }
+    const jumpUrlCard = e.target.closest("[data-jump-url]");
+    if (jumpUrlCard && !e.target.closest(".video-sound-toggle")) {
+      const targetUrl = jumpUrlCard.getAttribute("data-jump-url");
+      if (targetUrl) {
+        window.location.href = targetUrl;
+        return;
+      }
+    }
     const pillar = e.target.closest("[data-jump-cat]");
     if (pillar) {
       state.category = pillar.getAttribute("data-jump-cat");
