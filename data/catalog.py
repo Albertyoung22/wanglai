@@ -531,30 +531,35 @@ PRODUCTS = [
         },
         "specs": {
             "zh-TW": [
+                "產品規格：酒精濃度 15% ABV（15度）｜容量 750ml",
                 "原料工藝：高雄大寮 147 號香米、金磁化水、單一酵母精密脫臭脫脂過濾",
                 "風味層次：前調清梨 → 中調蘋果・荔枝・白桃 → 尾韻柔和梅香",
                 "適飲方式：冰飲清冽芬芳、溫飲層次更顯圓潤迷人",
                 "溫馨提醒：未滿十八歲禁止飲酒・酒後不開車（支援 B2B 客製貼牌）"
             ],
             "en": [
+                "Specs: 15% ABV | 750ml bottle",
                 "Craft: Kaohsiung #147 fragrant rice, gold-magnetic water, single yeast precision filtration",
                 "Tasting Arc: Crisp pear → apple, lychee, white peach → mellow plum finish",
                 "Serving: Luminous served chilled or gently warmed",
                 "Notice: Legal drinking age only. Do not drink and drive. B2B OEM available"
             ],
             "ja": [
+                "仕様：アルコール度数 15%｜容量 750ml",
                 "製法：高雄147号香り米、金磁化水、単一酵母精密ろ過",
                 "香り：洋梨→林檎・ライチ・白桃→柔らかな梅の余韻",
                 "飲み方：冷酒でもぬる燗でも豊かな香味が開きます",
                 "ご注意：20歳未満飲酒禁止。B2Bプライベートブランド製造対応"
             ],
             "ko": [
+                "규격: 알코올 도수 15% ABV | 용량 750ml",
                 "공법: 가오슝 147호 향미, 금자화수, 단일 효모 정밀 여과",
                 "테이스팅: 신선한 배 → 사과·리치·백도 → 은은한 매실 여운",
                 "음용법: 차갑게 또는 따뜻하게 즐겨도 깊은 풍미 유지",
                 "안내: 19세 미만 음주 금지. B2B OEM 지원"
             ],
             "vi": [
+                "Quy cách: Nồng độ 15% ABV | Dung tích 750ml",
                 "Nguyên liệu: Gạo thơm Cao Hùng 147 tuyển chọn",
                 "Hương vị: Êm mượt, thơm thanh, hậu vị ngọt sâu",
                 "Giải thưởng: Đạt nhiều huy chương Bạc & Ưu tú tại cuộc thi nếm mù TWSA 2019",
@@ -600,30 +605,35 @@ PRODUCTS = [
         },
         "specs": {
             "zh-TW": [
+                "產品規格：酒精濃度 43% ABV（43度）｜容量 700ml",
                 "核心原料：台南在地天然牛蒡精華 × 經典熟成威士忌",
                 "營養植化素：蘊含膳食纖維來源菊粉、天然多酚及鈣磷鐵鎂鋅等礦物質",
                 "品飲特色：入口滑順不嗆辣，帶有獨特大地草本溫潤尾韻",
                 "溫馨提醒：未滿十八歲禁止飲酒・酒後不開車（支援企業贈禮與 OEM）"
             ],
             "en": [
+                "Specs: 43% ABV | 700ml bottle",
                 "Ingredients: Local Tainan burdock essence × classic aged whisky",
                 "Botanicals: Rich in natural inulin, polyphenols, and essential minerals",
                 "Palate: Smooth, mellow, and layered with subtle earthy warmth",
                 "Notice: Legal drinking age only. Corporate gifting & OEM available"
             ],
             "ja": [
+                "仕様：アルコール度数 43%｜容量 700ml",
                 "原料：地元天然ごぼうエキス×熟成ウイスキー",
                 "成分：イヌリン、ポリフェノール、必須ミネラル含有",
                 "味わい：まろやかで奥行きのある余韻",
                 "ご注意：20歳未満飲酒禁止。OEM製造対応"
             ],
             "ko": [
+                "규격: 알코올 도수 43% ABV | 용량 700ml",
                 "원료: 타이난 천연 우엉 에센스 × 숙성 위스키",
                 "성분: 천연 이눌린, 폴리페놀, 필수 미네랄 함유",
                 "풍미: 자극 없이 부드럽고 깊은 여운",
                 "안내: 19세 미만 음주 금지. 기업 선물·OEM 지원"
             ],
             "vi": [
+                "Quy cách: Nồng độ 43% ABV | Dung tích 700ml",
                 "Thành phần: Mạch nha chưng cất & chiết xuất ngưu bàng tuyển chọn Đài Nam",
                 "Đặc trưng: Hương gỗ sồi hòa quyện thảo mộc dịu nhẹ, không gắt cổ",
                 "Công nghệ: Ứng dụng quy trình ủ mềm Spinning Sufi nâng tầm độ êm",
