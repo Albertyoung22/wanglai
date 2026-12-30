@@ -25,16 +25,17 @@
   {% endif %}
   <style>
     :root {
-      --bg: #0c1714;
-      --bg-soft: #12221d;
-      --card: #162923;
+      --bg: #fbfaf5;
+      --bg-soft: #f2f7f3;
+      --card: #ffffff;
       --cream: #fbfaf5;
-      --gold: #d4a84f;
-      --gold-light: #f3d692;
+      --gold: #eab308;
+      --gold-deep: #b45309;
+      --emerald-deep: #0f3d2e;
       --emerald: #15803d;
-      --ink: #f8fafc;
-      --muted: #cbd5e1;
-      --line: rgba(212, 168, 79, 0.24);
+      --ink: #0f2c22;
+      --muted: #4b655a;
+      --line: #d8e6dd;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -49,10 +50,10 @@
     img { max-width: 100%; display: block; }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    /* Top Nav */
+    /* Top Nav (matches Homepage light glass header) */
     .sp-nav {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(12, 23, 20, 0.92);
+      background: rgba(251, 250, 245, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -61,66 +62,68 @@
       padding: 14px 0; gap: 12px; flex-wrap: wrap;
     }
     .sp-brand { display: flex; align-items: center; gap: 10px; }
-    .sp-brand strong { font-family: "Noto Serif TC", serif; font-size: 1.08rem; color: var(--gold-light); letter-spacing: 0.5px; }
-    .sp-brand span { display: block; font-size: 0.72rem; color: #94a3b8; }
-    .sp-nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
-    .sp-nav-links a:hover { color: var(--gold-light); }
+    .sp-brand strong { font-family: "Noto Serif TC", serif; font-size: 1.08rem; color: var(--emerald-deep); letter-spacing: 0.4px; }
+    .sp-brand span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .sp-nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; font-weight: 600; color: var(--emerald-deep); }
+    .sp-nav-links a:hover { color: var(--emerald); }
     .btn-gold {
       display: inline-flex; align-items: center; gap: 6px;
-      background: linear-gradient(135deg, #d4a84f, #b8862b);
-      color: #0c1714; font-weight: 800; padding: 10px 20px; border-radius: 999px;
+      background: linear-gradient(135deg, #0f3d2e, #15803d);
+      color: #ffffff; font-weight: 800; padding: 10px 20px; border-radius: 999px;
       border: none; cursor: pointer; font-size: 0.9rem; transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(212, 168, 79, 0.35); }
+    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(15, 61, 46, 0.24); color: #ffffff; }
     .btn-outline {
       display: inline-flex; align-items: center; gap: 6px;
-      border: 1px solid var(--line); color: var(--gold-light);
-      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
-      background: rgba(212, 168, 79, 0.08);
+      border: 1.5px solid #cde0d5; color: var(--emerald-deep);
+      padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      background: #ffffff;
     }
-    .btn-outline:hover { background: rgba(212, 168, 79, 0.18); }
+    .btn-outline:hover { background: #ecfdf5; border-color: var(--emerald); color: var(--emerald-deep); }
 
-    /* Hero */
+    /* Hero (matches Homepage bright warm cream & subtle emerald/gold aura) */
     .sp-hero {
       padding: 58px 0 48px;
-      background: radial-gradient(circle at 80% 15%, rgba(212, 168, 79, 0.16), transparent 48%),
-                  radial-gradient(circle at 10% 80%, rgba(21, 128, 61, 0.16), transparent 50%);
+      background: radial-gradient(circle at 82% 14%, rgba(234, 179, 8, 0.16), transparent 46%),
+                  radial-gradient(circle at 12% 85%, rgba(21, 128, 61, 0.10), transparent 50%),
+                  var(--bg);
       border-bottom: 1px solid var(--line);
     }
     .sp-hero-grid { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 36px; align-items: center; }
     .sp-eyebrow {
       display: inline-block; padding: 5px 14px; border-radius: 999px;
-      border: 1px solid var(--line); background: rgba(212, 168, 79, 0.12);
-      color: var(--gold-light); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 16px;
+      border: 1px solid #d5e6dc; background: #ecfdf5;
+      color: var(--emerald); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 16px;
     }
     .sp-hero h1 {
       font-family: "Noto Serif TC", serif;
       font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-      line-height: 1.28; color: #ffffff; margin-bottom: 16px;
+      line-height: 1.28; color: var(--emerald-deep); margin-bottom: 16px;
     }
-    .sp-hero h1 em { font-style: normal; color: var(--gold-light); }
+    .sp-hero h1 em { font-style: normal; color: var(--gold-deep); }
     .sp-hero p.lead { color: var(--muted); font-size: 1.02rem; margin-bottom: 22px; }
     .sp-hero-stats {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 26px;
     }
     .sp-stat {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+      background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px;
+      box-shadow: 0 6px 18px rgba(15, 61, 46, 0.05);
     }
-    .sp-stat strong { display: block; font-size: 1.25rem; color: var(--gold-light); }
-    .sp-stat span { font-size: 0.78rem; color: #cbd5e1; }
+    .sp-stat strong { display: block; font-size: 1.22rem; color: var(--emerald-deep); }
+    .sp-stat span { font-size: 0.78rem; color: var(--muted); }
     .sp-video-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      background: #ffffff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+      box-shadow: 0 18px 44px rgba(15, 61, 46, 0.12);
     }
-    .sp-video-card video { width: 100%; display: block; background: #000; }
-    .sp-video-cap { padding: 12px 16px; font-size: 0.82rem; color: var(--gold-light); display: flex; justify-content: space-between; align-items: center; }
+    .sp-video-card video { width: 100%; display: block; background: #0f2c22; }
+    .sp-video-cap { padding: 12px 16px; font-size: 0.82rem; font-weight: 700; color: var(--emerald-deep); background: #f8fbf9; display: flex; justify-content: space-between; align-items: center; }
 
     /* Sections */
-    .sp-section { padding: 60px 0; }
+    .sp-section { padding: 60px 0; background: var(--bg); }
     .sp-section.alt { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
-    .sec-head .tag { color: var(--gold-light); font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-    .sec-head h2 { font-family: "Noto Serif TC", serif; font-size: clamp(1.55rem, 2.8vw, 2.15rem); margin: 8px 0 10px; }
+    .sec-head .tag { color: var(--emerald); font-size: 0.82rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .sec-head h2 { font-family: "Noto Serif TC", serif; font-size: clamp(1.55rem, 2.8vw, 2.15rem); color: var(--emerald-deep); margin: 8px 0 10px; }
     .sec-head p { color: var(--muted); font-size: 0.96rem; }
 
     /* Product Showcase */
@@ -128,47 +131,50 @@
       display: grid; grid-template-columns: 0.9fr 1.15fr; gap: 32px; align-items: center;
       background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px;
       margin-bottom: 26px;
+      box-shadow: 0 12px 32px rgba(15, 61, 46, 0.06);
     }
     .sp-product-row.reverse { grid-template-columns: 1.15fr 0.9fr; }
     .sp-product-img {
-      background: radial-gradient(circle, rgba(212,168,79,0.16), rgba(12,23,20,0.9));
-      border-radius: 16px; padding: 18px; display: flex; align-items: center; justify-content: center;
-      min-height: 280px; border: 1px solid rgba(255,255,255,0.06);
+      background: radial-gradient(circle, #fef9e7, #f3f8f4);
+      border-radius: 16px; padding: 20px; display: flex; align-items: center; justify-content: center;
+      min-height: 280px; border: 1px solid #e2ede6;
     }
     .sp-product-img img { max-height: 320px; object-fit: contain; border-radius: 10px; }
     .sp-pill {
-      display: inline-block; padding: 3px 12px; border-radius: 999px;
-      background: rgba(212, 168, 79, 0.16); color: var(--gold-light);
-      font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: #fef9c3; color: #92400e; border: 1px solid #fde68a;
+      font-size: 0.78rem; font-weight: 800; margin-bottom: 10px;
     }
-    .sp-product-body h3 { font-family: "Noto Serif TC", serif; font-size: 1.48rem; color: #fff; margin-bottom: 8px; }
-    .sp-product-body .en-sub { font-size: 0.86rem; color: var(--gold); margin-bottom: 14px; display: block; }
+    .sp-product-body h3 { font-family: "Noto Serif TC", serif; font-size: 1.48rem; color: var(--emerald-deep); margin-bottom: 6px; }
+    .sp-product-body .en-sub { font-size: 0.86rem; color: var(--emerald); font-weight: 700; margin-bottom: 14px; display: block; }
     .sp-product-body p { color: var(--muted); margin-bottom: 14px; font-size: 0.94rem; }
     .tasting-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
     .tasting-box {
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px; padding: 10px 12px; font-size: 0.84rem;
+      background: #f6faf7; border: 1px solid #dce9e1;
+      border-radius: 12px; padding: 11px 13px; font-size: 0.84rem; color: var(--ink);
     }
-    .tasting-box strong { display: block; color: var(--gold-light); font-size: 0.78rem; margin-bottom: 3px; }
-    .spec-ul { list-style: none; display: grid; gap: 6px; font-size: 0.88rem; color: #e2e8f0; margin-top: 12px; }
-    .spec-ul li::before { content: "✦ "; color: var(--gold); }
+    .tasting-box strong { display: block; color: var(--emerald-deep); font-size: 0.8rem; margin-bottom: 3px; }
+    .spec-ul { list-style: none; display: grid; gap: 6px; font-size: 0.88rem; color: var(--ink); margin-top: 12px; }
+    .spec-ul li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
 
     /* Heritage & Lab Grid */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .info-card {
       background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 61, 46, 0.05);
     }
-    .info-card h3 { font-family: "Noto Serif TC", serif; font-size: 1.15rem; color: var(--gold-light); margin-bottom: 10px; }
+    .info-card h3 { font-family: "Noto Serif TC", serif; font-size: 1.12rem; color: var(--emerald-deep); margin-bottom: 10px; }
     .info-card p { font-size: 0.9rem; color: var(--muted); }
-    .lab-img { border-radius: 12px; border: 1px solid var(--line); margin-top: 14px; cursor: zoom-in; background: #fff; padding: 6px; }
+    .lab-img { border-radius: 12px; border: 1px solid var(--line); margin-top: 14px; background: #fff; padding: 6px; }
 
     /* B2B Form */
     .rfq-card {
       max-width: 780px; margin: 0 auto;
-      background: var(--cream); color: #0f2c22;
+      background: #ffffff; color: #0f2c22;
+      border: 1px solid var(--line);
       border-radius: 22px; padding: 32px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      box-shadow: 0 18px 44px rgba(15, 61, 46, 0.08);
     }
     .rfq-card h2 { font-family: "Noto Serif TC", serif; font-size: 1.55rem; color: #0f3d2e; margin-bottom: 6px; }
     .rfq-card .sub { color: #527065; font-size: 0.9rem; margin-bottom: 20px; }
@@ -188,15 +194,15 @@
     .rfq-feedback.ok { background: #dcfce7; color: #14532d; }
     .rfq-feedback.err { background: #fee2e2; color: #991b1b; }
 
-    /* Statutory Alcohol Warning Bar (Taiwan Law Required) */
+    /* Statutory Alcohol Warning Bar (Taiwan Law Required, brand emerald) */
     .alcohol-warning-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 99;
-      background: #000000; color: #f8fafc;
-      border-top: 2px solid var(--gold);
+      background: #0f3d2e; color: #f8fafc;
+      border-top: 2px solid #eab308;
       text-align: center; padding: 11px 16px;
       font-size: 0.92rem; font-weight: 800; letter-spacing: 1.5px;
     }
-    .alcohol-warning-bar span { color: var(--gold-light); }
+    .alcohol-warning-bar span { color: #fde047; }
 
     @media (max-width: 900px) {
       .sp-hero-grid, .sp-product-row, .sp-product-row.reverse, .grid-2, .grid-4, .form-grid, .tasting-grid {
@@ -279,7 +285,7 @@
             preload="metadata"
             style="width:100%;max-width:290px;aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 16px 36px rgba(0,0,0,0.5);border:1px solid rgba(212,168,79,0.35);"
           ></video>
-          <span style="font-size:0.78rem;color:var(--gold-light);letter-spacing:0.4px;">🎬 一起醉 147 香米清酒 20 秒形象實拍片（點擊可開啟聲音）</span>
+          <span style="font-size:0.78rem;font-weight:700;color:var(--emerald-deep);letter-spacing:0.3px;">🎬 一起醉 147 香米清酒 20 秒形象實拍片（點擊可開啟聲音）</span>
           <a href="https://youtube.com/shorts/sfqb0z2oV0o" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 14px;font-size:0.78rem;">▶ 在 YouTube Shorts 觀看／分享 ↗</a>
         </div>
         <div class="sp-product-body">
