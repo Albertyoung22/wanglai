@@ -242,11 +242,11 @@
       flag: "🇪🇺",
       name: { "zh-TW": "歐盟認證", en: "European Union", ja: "EU 市場", ko: "유럽연합(EU)", vi: "Liên minh Châu Âu" },
       desc: {
-        "zh-TW": "通過歐盟 TÜV OK compost HOME 家庭堆肥與 FLUSTIX 減塑認證，完全符合歐洲無塑與無 PFAS 規範。",
-        en: "Certified by EU TÜV OK compost HOME & FLUSTIX—100% compliant with European plastic-free & PFAS-free laws.",
+        "zh-TW": "通過歐盟 TÜV OK compost HOME 家庭堆肥與 FLUSTIX 減塑認證，完全符合歐洲減塑與無 PFAS 規範。",
+        en: "Certified by EU TÜV OK compost HOME & FLUSTIX—100% compliant with European plastic-reduction & PFAS-free laws.",
         ja: "EU TÜV OK compost HOME・FLUSTIX認証取得、欧州の脱プラ・PFAS規制に完全適合。",
         ko: "EU TÜV OK compost HOME 및 FLUSTIX 인증으로 유럽 탈플라스틱·무PFAS 규제 완벽 대응.",
-        vi: "Đạt chứng nhận EU TÜV OK compost HOME & FLUSTIX — tuân thủ 100% quy định không nhựa & không PFAS Châu Âu.",
+        vi: "Đạt chứng nhận EU TÜV OK compost HOME & FLUSTIX — tuân thủ 100% quy định giảm nhựa & không PFAS Châu Âu.",
       },
     },
     {

@@ -279,14 +279,14 @@ function wl_build_ai_reply($query, $cfg) {
         if ($lang === 'en') {
             return "🏅 Wang Lai 8 International Certifications & Verifications:\n"
                 . "• EU TÜV OK compost HOME (100% home compostable)\n"
-                . "• FLUSTIX Plastic-Free & US FDA food-contact\n"
+                . "• FLUSTIX Plastic-Reduced & US FDA food-contact\n"
                 . "• PEFC sustainable forest & PFAS-Free Lab Test\n"
                 . "• ISO 22000, HACCP & Indonesia MUI Halal\n\n"
                 . "📄 View certificates: https://wanglai.onrender.com/certifications";
         }
         return "🏅 台灣旺萊完整【八大國際認證與安全檢測】：\n"
             . "• 歐盟 TÜV OK compost HOME 家庭堆肥認證\n"
-            . "• FLUSTIX 無塑認證 & 美國 FDA 食品接觸認證\n"
+            . "• FLUSTIX 減塑認證 & 美國 FDA 食品接觸認證\n"
             . "• PEFC 永續森林 & 無 PFAS 氟化物安全檢測\n"
             . "• ISO 22000、HACCP 與印尼 MUI 清真認證\n\n"
             . "📄 線上檢視證書正本：https://wanglai.onrender.com/certifications";

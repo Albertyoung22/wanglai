@@ -61,10 +61,10 @@ COMPANY_INFO = {
         "en": "Glue-Free Patented Paper Straws & Artisan Taiwanese Biotech — Pure Taste, Zero Plastic",
         "ja": "接着剤不使用の特許紙ストローと台湾バイオ技術で、純粋な味わいと地球の未来を守る",
         "ko": "무접착제 특허 종이빨대와 대만 로컬 바이오 기술로 순수한 맛과 지구의 지속가능성을 지킵니다",
-        "vi": "Ống hút giấy không keo đạt bằng sáng chế & Công nghệ sinh học Đài Loan — Thuần khiết, Không nhựa"
+        "vi": "Ống hút giấy không keo đạt bằng sáng chế & Công nghệ sinh học Đài Loan — Thuần khiết, Giảm nhựa"
     },
     "tts_intro": {
-        "zh-TW": "您好！歡迎蒞臨台灣旺萊生技股份有限公司。我們位於台南佳里，專注於全球獨創的單張紙一體成型無膠專利紙吸管，耐浸泡長達八小時以上、零膠水、零塑膠、無PFAS；同時研發僅需一千兩百瓦低功耗、佔地僅七百乘一百五十公分的專利高速成型機，支援全球整廠授權。此外，我們深耕台南在地農產，打造五道古法日曬關廟蕎麥麵、陳釀逾二十四個月的六大鮮果純釀果醋、高雄147香米一起醉清酒、強蒡威士忌，以及運用澤爾多維奇旋轉物理原理的專利液體醇化裝置。全系列通過歐盟家庭堆肥、無塑認證、美國FDA與ISO22000等八大國際認證，歡迎使用線上試算與智慧詢價！",
+        "zh-TW": "您好！歡迎蒞臨台灣旺萊生技股份有限公司。我們位於台南佳里，專注於全球獨創的單張紙一體成型無膠專利紙吸管，耐浸泡長達八小時以上、零膠水、零塑膠、無PFAS；同時研發僅需一千兩百瓦低功耗、佔地僅七百乘一百五十公分的專利高速成型機，支援全球整廠授權。此外，我們深耕台南在地農產，打造五道古法日曬關廟蕎麥麵、陳釀逾二十四個月的六大鮮果純釀果醋、高雄147香米一起醉清酒、強蒡威士忌，以及運用澤爾多維奇旋轉物理原理的專利液體醇化裝置。全系列通過歐盟家庭堆肥、FLUSTIX 減塑認證、美國FDA與ISO22000等八大國際認證，歡迎使用線上試算與智慧詢價！",
         "en": "Welcome to Taiwan Wang Lai Biotech Co., Ltd. in Tainan, Taiwan. We pioneer patented single-sheet glue-free and PFAS-free paper straws that stay rigid for over 8 hours, alongside our 1200-watt compact forming machine with a 700 by 150 centimeter footprint for global turnkey licensing. We also craft 5-step sun-dried Guanmiao buckwheat noodles, 24-month aged raw fruit vinegars in six seasonal flavors, Kaohsiung No. 147 aromatic rice sake, burdock whisky, and our Spinning Sufi patented liquid aging device. Certified by OK compost HOME, FLUSTIX, FDA, ISO22000, HACCP, and MUI Halal!",
         "ja": "台湾旺萊生技株式会社へようこそ。台南佳里を拠点に、8時間以上ふやけない接着剤ゼロ・PFASフリーの一体型特許紙ストローと、消費電力わずか1200W・省スペース設計の特許高速成形機を開発しています。さらに5工程の天日干し関廟そば、6種類の24ヶ月熟成天然果実酢、台湾147号香り米清酒、強蒡ウイスキー、特許液体熟成装置を展開。OK compost HOMEやFDA、ISO22000など8大国際認証を取得しています。",
         "ko": "대만 왕라이 바이오텍에 오신 것을 환영합니다. 타이난 자리구에 본사를 두고 8시간 이상 견고한 무접착·무PFAS 일체형 특허 종이빨대와 1200W 초저전력 콤팩트 성형기를 선도합니다. 또한 5단계 햇볕 건조 관먀오 메밀국수, 6가지 제철 과일로 24개월 발효한 천연 과일식초, 대만 147 향미 사케, 우엉 위스키 및 특허 액체 숙성 장치를 선보입니다.",
@@ -743,7 +743,7 @@ CERTIFICATIONS = [
             "en": "FLUSTIX Plastic Reduction Certification",
             "ja": "FLUSTIX EUプラスチック削減認証",
             "ko": "FLUSTIX 유럽 플라스틱 저감 인증",
-            "vi": "Chứng nhận không nhựa / giảm nhựa FLUSTIX Châu Âu"
+            "vi": "Chứng nhận giảm nhựa FLUSTIX Châu Âu"
         },
         "desc": {
             "zh-TW": "經歐洲權威檢測確認產品零塑膠淋膜、零微塑膠釋出。",

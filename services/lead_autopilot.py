@@ -472,7 +472,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "website": "https://www.85cafe.com",
         "contact_email": "service@85cafe.com",
         "contact_phone": "04-2358-5358",
-        "pain_point": "台灣、美國與澳洲皆有龐大門市，需符合跨國無塑與 PFAS-Free 法規的穩定吸管供應商。",
+        "pain_point": "台灣、美國與澳洲皆有龐大門市，需符合跨國減塑與 PFAS-Free 法規的穩定吸管供應商。",
         "recommended_product": "8mm / 13mm 國際認證無膠紙吸管（支援整櫃出口）",
     },
     {
@@ -582,7 +582,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "website": "https://hechaloutea.com.tw",
         "contact_email": "service@hechaloutea.com.tw",
         "contact_phone": "02-2776-1101",
-        "pain_point": "復古質感紅茶與粉粿飲品需高強度粗吸管，同時提升品牌無塑 ESG 價值。",
+        "pain_point": "復古質感紅茶與粉粿飲品需高強度粗吸管，同時提升品牌減塑 ESG 價值。",
         "recommended_product": "13mm 強化斜口無膠防水紙吸管（粉粿／珍珠暢吸不軟塌）",
     },
     {
@@ -626,7 +626,7 @@ PROSPECT_POOL: List[Dict[str, str]] = [
         "website": "https://www.ttfb.com",
         "contact_email": "service@ttfb.com",
         "contact_phone": "02-8227-1228",
-        "pain_point": "泰式奶茶、摩摩喳喳與冰沙飲品豐富，上市集團重視 ESG 減塑採購與無塑認證文件。",
+        "pain_point": "泰式奶茶、摩摩喳喳與冰沙飲品豐富，上市集團重視 ESG 減塑採購與 FLUSTIX 減塑認證文件。",
         "recommended_product": "8mm / 13mm 無膠防水紙吸管（附八大國際認證＋ESG 報表數據）",
     },
     {

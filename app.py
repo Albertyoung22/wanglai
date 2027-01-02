@@ -483,7 +483,7 @@ EN_LANDING_PAGES = {
         "faqs": [
             {
                 "q": "Are they home compostable?",
-                "a": "Yes. Our straws are made from 100% food-grade paper with zero glue and zero plastic lining, certified to EU OK compost HOME and FLUSTIX plastic-free standards.",
+                "a": "Yes. Our straws are made from 100% food-grade paper with zero glue and zero plastic lining, certified to EU OK compost HOME and FLUSTIX plastic-reduced standards.",
             },
             {
                 "q": "Do they contain PFAS or plastic lining?",
