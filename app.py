@@ -1023,15 +1023,52 @@ def api_submit_rfq():
 
 
 # ---------------------------------------------------------------------------
-# Admin CRM API Endpoints (HMAC Protected)
+# Admin CRM API Endpoints (HMAC Protected + Brute-Force Lockout + Optional IP Allowlist)
 # ---------------------------------------------------------------------------
+_ADMIN_LOGIN_FAILS: Dict[str, list] = {}
+_ADMIN_LOCKOUT_MAX = 5
+_ADMIN_LOCKOUT_WINDOW = 900  # 15 minutes
+
+
+def _get_client_ip() -> str:
+    return (
+        request.headers.get("CF-Connecting-IP")
+        or request.headers.get("True-Client-IP")
+        or (request.headers.get("X-Forwarded-For", "").split(",")[0].strip())
+        or (request.remote_addr or "")
+    ).strip()
+
+
+def _is_admin_ip_allowed(ip: str) -> bool:
+    raw = os.environ.get("ADMIN_IP_ALLOWLIST", "").strip()
+    if not raw:
+        return True
+    allowed = {x.strip() for x in raw.split(",") if x.strip()}
+    return ip in allowed
+
+
 @app.route("/api/admin/login", methods=["POST"])
 def api_admin_login():
+    ip = _get_client_ip()
+    if not _is_admin_ip_allowed(ip):
+        return jsonify({"ok": False, "error": "此 IP 不在管理員白名單內"}), 403
+
+    now = time.time()
+    recent_fails = [t for t in _ADMIN_LOGIN_FAILS.get(ip, []) if now - t < _ADMIN_LOCKOUT_WINDOW]
+    _ADMIN_LOGIN_FAILS[ip] = recent_fails
+    if len(recent_fails) >= _ADMIN_LOCKOUT_MAX:
+        wait_min = max(1, int((_ADMIN_LOCKOUT_WINDOW - (now - recent_fails[0])) / 60) + 1)
+        return jsonify({"ok": False, "error": f"密碼錯誤次數過多，請 {wait_min} 分鐘後再試"}), 429
+
     data = request.get_json(silent=True) or {}
     password = data.get("password", "")
     if not hmac.compare_digest(str(password), str(Config.ADMIN_PASSWORD)):
-        return jsonify({"ok": False, "error": "Invalid password"}), 401
+        recent_fails.append(now)
+        _ADMIN_LOGIN_FAILS[ip] = recent_fails
+        rem = max(0, _ADMIN_LOCKOUT_MAX - len(recent_fails))
+        return jsonify({"ok": False, "error": f"密碼錯誤（剩餘嘗試次數：{rem}）"}), 401
 
+    _ADMIN_LOGIN_FAILS.pop(ip, None)
     exp_ts = int(time.time()) + Config.ADMIN_SESSION_TTL
     token = _sign_admin_token(exp_ts)
     resp = make_response(jsonify({"ok": True, "expires_at": exp_ts}))
